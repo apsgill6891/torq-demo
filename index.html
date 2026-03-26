@@ -2329,7 +2329,7 @@
   <header id="site-header" role="banner">
     <div class="header-inner">
 
-      <a class="header-logo" href="#section-landing" aria-label="Torq home">
+      <a class="header-logo" href="#section-overview" aria-label="Torq home">
         <div class="logo-mark" aria-hidden="true">T</div>
         <div class="logo-text">
           <span class="logo-name">TORQ</span>
@@ -2357,11 +2357,11 @@
   ════════════════════════════════════════════ -->
   <nav id="progress-nav" aria-label="Demo progress">
     <div class="progress-nav-inner">
-      <button class="nav-seg current"   data-section="section-landing">
-        <span class="nav-dot"></span>Landing<span class="nav-time">~6min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-overview">
+      <button class="nav-seg current"   data-section="section-overview">
         <span class="nav-dot"></span>Overview<span class="nav-time">~5min</span>
+      </button>
+      <button class="nav-seg upcoming"  data-section="section-landing">
+        <span class="nav-dot"></span>Landing<span class="nav-time">~6min</span>
       </button>
       <button class="nav-seg upcoming"  data-section="section-act1">
         <span class="nav-dot"></span>Act 1<span class="nav-time">~5min</span>
@@ -2388,167 +2388,6 @@
        SECTION CONTAINERS
        Content injected per build step
   ════════════════════════════════════════════ -->
-
-  <section id="section-landing" class="dot-grid" data-nav-label="Landing">
-
-    <!-- ── Impact Numbers ───────────────────────── -->
-    <div class="landing-impact">
-      <div class="container">
-        <div class="landing-impact-head">
-          <div class="eyebrow">WHAT TORQ FOUND THIS WEEK</div>
-        </div>
-        <div class="grid-3col">
-
-          <div class="impact-card accent-amber">
-            <div class="lm-num" id="lm-hours" style="color:var(--amber);">0</div>
-            <div class="lm-unit">hrs</div>
-            <div class="lm-label">setup time recovered this week</div>
-            <div class="lm-sub" id="lm-sub-hours">from 22 work orders · PrecisionWorks CNC</div>
-          </div>
-
-          <div class="impact-card accent-teal">
-            <div class="lm-num" id="lm-weekly" style="color:var(--teal);">$0</div>
-            <div class="lm-unit">this week</div>
-            <div class="lm-label">recoverable value</div>
-            <div class="lm-sub" id="lm-sub-weekly">at $178 per shop hour</div>
-          </div>
-
-          <div class="impact-card accent-blue">
-            <div class="lm-num" id="lm-annual" style="color:var(--blue);">$0</div>
-            <div class="lm-unit">per year</div>
-            <div class="lm-label">annualised impact</div>
-            <div class="lm-sub">before overtime savings factored in</div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Before/After + What this is not ─────── -->
-    <div class="container landing-ba">
-      <div class="grid-2col-equal">
-
-        <!-- Left: What changes -->
-        <div>
-          <h2 class="ba-col-head">What changes on Monday morning</h2>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Manual scheduling — 2–3 hours</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> AI-assisted plan — 8 minutes</div>
-            <div class="ba-context">From ERP export to actionable schedule</div>
-          </div>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Setup savings hidden in ERP totals</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> Every saving surfaced and quantified</div>
-            <div class="ba-context">Same/Similar scores all job pairs weekly</div>
-          </div>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> W14 crunch discovered Wednesday</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> W14 risk flagged Monday morning</div>
-            <div class="ba-context">3-week load forecast always visible</div>
-          </div>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Knowledge walks out when Dave retires</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> Decisions recorded and reusable</div>
-            <div class="ba-context">Institutional memory in the system</div>
-          </div>
-        </div>
-
-        <!-- Right: What this is not -->
-        <div>
-          <h2 class="ba-col-head">What this is not</h2>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a scheduling autopilot</div>
-            <div class="not-body">Every decision stays with your planner</div>
-          </div>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not another ERP module</div>
-            <div class="not-body">Works above your existing Global Shop Systems</div>
-          </div>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a 6-month implementation</div>
-            <div class="not-body">First weekly review pack in under one week</div>
-          </div>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a black box</div>
-            <div class="not-body">Every recommendation shows its reasoning</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ── Shop Profile Form ─────────────────────── -->
-    <div class="container">
-      <div class="landing-profile-wrap">
-        <h2 class="profile-heading">Personalise your results</h2>
-        <p class="profile-sub">30 seconds. We calculate your specific numbers.</p>
-
-        <div class="profile-inputs">
-          <div class="profile-field">
-            <label for="prof-size">Shop size</label>
-            <div class="select-wrap">
-              <select id="prof-size">
-                <option value="5-10">5–10 operators</option>
-                <option value="11-20">11–20 operators</option>
-                <option value="21-40">21–40 operators</option>
-                <option value="40+">40+ operators</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="profile-field">
-            <label for="prof-wc">Work centres</label>
-            <div class="select-wrap">
-              <select id="prof-wc">
-                <option value="4-6">4–6 machines</option>
-                <option value="7-10" selected>7–10 machines</option>
-                <option value="11-15">11–15 machines</option>
-                <option value="16+">16+ machines</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="profile-field">
-            <label for="prof-wo">Weekly work orders</label>
-            <div class="select-wrap">
-              <select id="prof-wo">
-                <option value="10-20">10–20 WOs</option>
-                <option value="21-40">21–40 WOs</option>
-                <option value="41-60">41–60 WOs</option>
-                <option value="60+">60+ WOs</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="profile-field">
-            <label for="prof-rate">Shop rate $/hr</label>
-            <input type="number" id="prof-rate" placeholder="178" min="50" max="500" value="178">
-          </div>
-        </div>
-
-        <div class="profile-actions">
-          <button class="btn-primary" id="btn-start-demo">START THE DEMO →</button>
-          <button class="btn-skip" id="btn-skip-profile">Skip — use demo defaults</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Credibility Bar ───────────────────────── -->
-    <div class="landing-cred">
-      <div class="landing-cred-inner" id="cred-bar-text">
-        22 Work Orders · 18 Engineering Drawings · 10 Operators · 8 Work Centres · 3 Modules
-      </div>
-    </div>
-
-  </section>
 
   <section id="section-overview" class="dot-grid-2" data-nav-label="Overview">
 
@@ -2725,7 +2564,168 @@
       <div class="container">
         <h2 class="ov-trans-head">See it run on a real Monday morning.</h2>
         <p class="ov-trans-sub">PrecisionWorks CNC. 10 operators. 8 work centres. 22 open orders. MILL-B down.<br>4 new orders arrived Sunday night.</p>
-        <button class="btn-primary" onclick="scrollToSection('section-act1')">SEE MONDAY MORNING →</button>
+        <button class="btn-primary" onclick="scrollToSection('section-landing')">PERSONALISE YOUR RESULTS →</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="section-landing" class="dot-grid" data-nav-label="Landing">
+
+    <!-- ── Impact Numbers ───────────────────────── -->
+    <div class="landing-impact">
+      <div class="container">
+        <div class="landing-impact-head">
+          <div class="eyebrow">WHAT TORQ FOUND THIS WEEK</div>
+        </div>
+        <div class="grid-3col">
+
+          <div class="impact-card accent-amber">
+            <div class="lm-num" id="lm-hours" style="color:var(--amber);">0</div>
+            <div class="lm-unit">hrs</div>
+            <div class="lm-label">setup time recovered this week</div>
+            <div class="lm-sub" id="lm-sub-hours">from 22 work orders · PrecisionWorks CNC</div>
+          </div>
+
+          <div class="impact-card accent-teal">
+            <div class="lm-num" id="lm-weekly" style="color:var(--teal);">$0</div>
+            <div class="lm-unit">this week</div>
+            <div class="lm-label">recoverable value</div>
+            <div class="lm-sub" id="lm-sub-weekly">at $178 per shop hour</div>
+          </div>
+
+          <div class="impact-card accent-blue">
+            <div class="lm-num" id="lm-annual" style="color:var(--blue);">$0</div>
+            <div class="lm-unit">per year</div>
+            <div class="lm-label">annualised impact</div>
+            <div class="lm-sub">before overtime savings factored in</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Before/After + What this is not ─────── -->
+    <div class="container landing-ba">
+      <div class="grid-2col-equal">
+
+        <!-- Left: What changes -->
+        <div>
+          <h2 class="ba-col-head">What changes on Monday morning</h2>
+
+          <div class="ba-row">
+            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Manual scheduling — 2–3 hours</div>
+            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> AI-assisted plan — 8 minutes</div>
+            <div class="ba-context">From ERP export to actionable schedule</div>
+          </div>
+
+          <div class="ba-row">
+            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Setup savings hidden in ERP totals</div>
+            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> Every saving surfaced and quantified</div>
+            <div class="ba-context">Same/Similar scores all job pairs weekly</div>
+          </div>
+
+          <div class="ba-row">
+            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> W14 crunch discovered Wednesday</div>
+            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> W14 risk flagged Monday morning</div>
+            <div class="ba-context">3-week load forecast always visible</div>
+          </div>
+
+          <div class="ba-row">
+            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Knowledge walks out when Dave retires</div>
+            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> Decisions recorded and reusable</div>
+            <div class="ba-context">Institutional memory in the system</div>
+          </div>
+        </div>
+
+        <!-- Right: What this is not -->
+        <div>
+          <h2 class="ba-col-head">What this is not</h2>
+
+          <div class="not-row">
+            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a scheduling autopilot</div>
+            <div class="not-body">Every decision stays with your planner</div>
+          </div>
+
+          <div class="not-row">
+            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not another ERP module</div>
+            <div class="not-body">Works above your existing Global Shop Systems</div>
+          </div>
+
+          <div class="not-row">
+            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a 6-month implementation</div>
+            <div class="not-body">First weekly review pack in under one week</div>
+          </div>
+
+          <div class="not-row">
+            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a black box</div>
+            <div class="not-body">Every recommendation shows its reasoning</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Shop Profile Form ─────────────────────── -->
+    <div class="container">
+      <div class="landing-profile-wrap">
+        <h2 class="profile-heading">Personalise your results</h2>
+        <p class="profile-sub">30 seconds. We calculate your specific numbers.</p>
+
+        <div class="profile-inputs">
+          <div class="profile-field">
+            <label for="prof-size">Shop size</label>
+            <div class="select-wrap">
+              <select id="prof-size">
+                <option value="5-10">5–10 operators</option>
+                <option value="11-20">11–20 operators</option>
+                <option value="21-40">21–40 operators</option>
+                <option value="40+">40+ operators</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profile-field">
+            <label for="prof-wc">Work centres</label>
+            <div class="select-wrap">
+              <select id="prof-wc">
+                <option value="4-6">4–6 machines</option>
+                <option value="7-10" selected>7–10 machines</option>
+                <option value="11-15">11–15 machines</option>
+                <option value="16+">16+ machines</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profile-field">
+            <label for="prof-wo">Weekly work orders</label>
+            <div class="select-wrap">
+              <select id="prof-wo">
+                <option value="10-20">10–20 WOs</option>
+                <option value="21-40">21–40 WOs</option>
+                <option value="41-60">41–60 WOs</option>
+                <option value="60+">60+ WOs</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="profile-field">
+            <label for="prof-rate">Shop rate $/hr</label>
+            <input type="number" id="prof-rate" placeholder="178" min="50" max="500" value="178">
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="btn-primary" id="btn-start-demo">START THE DEMO →</button>
+          <button class="btn-skip" id="btn-skip-profile">Skip — use demo defaults</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Credibility Bar ───────────────────────── -->
+    <div class="landing-cred">
+      <div class="landing-cred-inner" id="cred-bar-text">
+        22 Work Orders · 18 Engineering Drawings · 10 Operators · 8 Work Centres · 3 Modules
       </div>
     </div>
 
@@ -3448,7 +3448,7 @@
 
     /* ── Tour State ──────────────────────────────────────── */
     const tourState = {
-      currentSection: 'section-landing',
+      currentSection: 'section-overview',
       shopProfile: {
         shopSize:    '5-10',
         workCentres: '7-10',
@@ -3476,8 +3476,8 @@
 
     /* ── Nav segment ordering ────────────────────────────── */
     const NAV_SECTIONS = [
-      'section-landing',
       'section-overview',
+      'section-landing',
       'section-act1',
       'section-act2',
       'section-act3',
@@ -3522,7 +3522,7 @@
     }
 
     /* ── IntersectionObserver — progress nav ─────────────── */
-    var _activeSection = 'section-landing';
+    var _activeSection = 'section-overview';
     const sectionObserver = new IntersectionObserver(function(entries) {
       // Pick the most visible intersecting section
       var best = null;
@@ -3682,17 +3682,26 @@
       if (subHours)  subHours.textContent  = 'from ' + totalWOs + ' work orders · PrecisionWorks CNC';
       if (subWeekly) subWeekly.textContent = 'at $' + shopRate + ' per shop hour';
 
-      // ── Count-up animations — fire on page load ────────
+      // ── Count-up animations — fire when landing section enters view ──
       var elHours  = document.getElementById('lm-hours');
       var elWeekly = document.getElementById('lm-weekly');
       var elAnnual = document.getElementById('lm-annual');
-
-      // Small delay so fonts are painted before numbers start
-      setTimeout(function() {
-        if (elHours)  countUp(elHours,  hrs,       1200, { decimals: 1 });
-        if (elWeekly) countUp(elWeekly, weeklyVal, 1200, { prefix: '$' });
-        if (elAnnual) countUp(elAnnual, annualVal, 1400, { prefix: '$' });
-      }, 120);
+      var landingFired = false;
+      var landingSec   = document.getElementById('section-landing');
+      if (landingSec) {
+        var landingObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting && !landingFired) {
+              landingFired = true;
+              if (elHours)  countUp(elHours,  hrs,       1200, { decimals: 1 });
+              if (elWeekly) countUp(elWeekly, weeklyVal, 1200, { prefix: '$' });
+              if (elAnnual) countUp(elAnnual, annualVal, 1400, { prefix: '$' });
+              landingObs.disconnect();
+            }
+          });
+        }, { threshold: 0.2 });
+        landingObs.observe(landingSec);
+      }
 
       // ── Profile form handlers ──────────────────────────
       function saveProfile() {
@@ -3711,19 +3720,33 @@
         tourState.startTime = Date.now();
       }
 
+      // ── Live profile → results wiring ─────────────────
+      function liveUpdateProfile() {
+        saveProfile();
+        resultsCalc = calculateResults();
+        buildResultsStatic(resultsCalc);
+        setResultsDirect(resultsCalc);
+      }
+      ['prof-size', 'prof-wc', 'prof-wo'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', liveUpdateProfile);
+      });
+      var rateInput = document.getElementById('prof-rate');
+      if (rateInput) rateInput.addEventListener('input', liveUpdateProfile);
+
       var btnStart = document.getElementById('btn-start-demo');
       var btnSkip  = document.getElementById('btn-skip-profile');
 
       if (btnStart) {
         btnStart.addEventListener('click', function() {
           saveProfile();
-          scrollToSection('section-overview');
+          scrollToSection('section-act1');
         });
       }
       if (btnSkip) {
         btnSkip.addEventListener('click', function() {
           tourState.startTime = Date.now();
-          scrollToSection('section-overview');
+          scrollToSection('section-act1');
         });
       }
     }
@@ -4662,14 +4685,29 @@
   }
 
   function restartDemo() {
-    tourState.currentSection    = 'section-landing';
+    tourState.currentSection    = 'section-overview';
     tourState.completedSections = [];
     tourState.profileComplete   = false;
     act3Fired = false;
     act5Fired = false;
     resultsFired = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(function() { updateNav('section-landing'); }, 400);
+    setTimeout(function() { updateNav('section-overview'); }, 400);
+  }
+
+  function setResultsDirect(calc) {
+    var heroEl = document.getElementById('results-annual-num');
+    if (heroEl) heroEl.textContent = '$' + Math.round(calc.annualSaving).toLocaleString();
+    var rmSetup    = document.getElementById('rm-setup');
+    var rmWeekly   = document.getElementById('rm-weekly');
+    var rmOt       = document.getElementById('rm-ot');
+    var rmPairs    = document.getElementById('rm-pairs');
+    var rmFiveYear = document.getElementById('rm-fiveyear');
+    if (rmSetup)    rmSetup.textContent    = calc.setupSaved.toFixed(1) + ' hrs';
+    if (rmWeekly)   rmWeekly.textContent   = '$' + Math.round(calc.weeklySaving).toLocaleString();
+    if (rmOt)       rmOt.textContent       = calc.otSaved + ' hrs';
+    if (rmPairs)    rmPairs.textContent    = calc.pairs;
+    if (rmFiveYear) rmFiveYear.textContent = '$' + Math.round(calc.fiveYear).toLocaleString();
   }
 
   function initResults() {
