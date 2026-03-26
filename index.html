@@ -3,95 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Torq — Manufacturing Intelligence Demo</title>
+  <title>Torq — Manufacturing Intelligence for CNC Job Shops</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Data files — loaded before any JS runs -->
-  <script src="./data/work_orders.js.txt"></script>
-  <script src="./data/new_orders.js.txt"></script>
-  <script src="./data/machine.js.txt"></script>
-  <script src="./data/operators.js.txt"></script>
-  <script src="./data/similarity.js.txt"></script>
-  <script src="./data/actuals.js.txt"></script>
-
   <style>
     /* ════════════════════════════════════════
-       CSS CUSTOM PROPERTIES
+       TOKENS
     ════════════════════════════════════════ */
     :root {
-      --bg:         #0b0d12;
-      --bg2:        #0f1118;
-      --surface:    #13161f;
-      --surface2:   #181c28;
-      --surface3:   #1e2333;
-      --surface4:   #242840;
+      --bg:      #09090f;
+      --bg2:     #0d0d14;
+      --bg3:     #111118;
 
-      --b1:         #1e2333;
-      --b2:         #262c3d;
-      --b3:         #2e3650;
-      --b4:         #3a4260;
+      --s1:      #141420;
+      --s2:      #1a1a28;
+      --s3:      #1f1f30;
 
-      --amber:      #f0a500;
-      --amber2:     #d4900a;
-      --amber3:     #b87800;
-      --amber-08:   rgba(240,165,0,0.08);
-      --amber-15:   rgba(240,165,0,0.15);
-      --amber-25:   rgba(240,165,0,0.25);
-      --amber-40:   rgba(240,165,0,0.40);
+      --b1:      #1e1e2e;
+      --b2:      #252535;
+      --b3:      #2d2d42;
 
-      --teal:       #0fb896;
-      --teal2:      #0a9478;
-      --teal-08:    rgba(15,184,150,0.08);
-      --teal-15:    rgba(15,184,150,0.15);
+      --amber:   #f0a500;
+      --amber2:  #d4900a;
+      --amber3:  #b87800;
+      --amber08: rgba(240,165,0,0.08);
+      --amber15: rgba(240,165,0,0.15);
+      --amber40: rgba(240,165,0,0.40);
 
-      --red:        #e5383b;
-      --red-08:     rgba(229,56,59,0.08);
-      --red-15:     rgba(229,56,59,0.15);
+      --w100: rgba(255,255,255,1.00);
+      --w80:  rgba(255,255,255,0.80);
+      --w55:  rgba(255,255,255,0.55);
+      --w30:  rgba(255,255,255,0.30);
+      --w12:  rgba(255,255,255,0.12);
+      --w06:  rgba(255,255,255,0.06);
 
-      --blue:       #2d8cf0;
-      --blue-08:    rgba(45,140,240,0.08);
-      --blue-15:    rgba(45,140,240,0.15);
+      --sans: 'IBM Plex Sans', sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
 
-      --orange:     #f07030;
-      --orange-08:  rgba(240,112,48,0.08);
-
-      --t1:         #eceef4;
-      --t2:         #9aa0b4;
-      --t3:         #5c6480;
-      --t4:         #363c52;
-
-      --sans:       'IBM Plex Sans', sans-serif;
-      --mono:       'IBM Plex Mono', monospace;
-
-      --r1: 2px;
       --r2: 4px;
       --r3: 6px;
-      --r4: 12px;
     }
 
     /* ════════════════════════════════════════
-       RESET & BASE
+       RESET
     ════════════════════════════════════════ */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 92px; /* header 54px + nav 36px + 2px */
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
-      color: var(--t2);
+      color: var(--w55);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -99,4807 +66,804 @@
     }
 
     /* ════════════════════════════════════════
-       BUTTON SYSTEM
+       LAYOUT
+    ════════════════════════════════════════ */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 56px;
+    }
+    @media (max-width: 900px)  { .container { padding: 0 32px; } }
+    @media (max-width: 480px)  { .container { padding: 0 20px; } }
+
+    /* ════════════════════════════════════════
+       BUTTONS
     ════════════════════════════════════════ */
     .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       background: var(--amber);
       color: #000;
-      padding: 13px 28px;
+      padding: 15px 32px;
       border: none;
       border-radius: var(--r2);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 150ms ease;
       text-decoration: none;
+      transition: background 150ms ease;
+      white-space: nowrap;
     }
     .btn-primary:hover  { background: var(--amber2); }
     .btn-primary:active { background: var(--amber3); }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--t1);
-      padding: 12px 24px;
-      border: 1px solid var(--b3);
-      border-radius: var(--r2);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      cursor: pointer;
+    .btn-primary-sm {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 150ms ease;
-      text-decoration: none;
-    }
-    .btn-secondary:hover {
-      border-color: var(--b4);
-      background: var(--surface2);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--amber);
-      padding: 8px 16px;
-      border: 1px solid var(--amber-40);
+      background: var(--amber);
+      color: #000;
+      padding: 10px 20px;
+      border: none;
       border-radius: var(--r2);
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
       cursor: pointer;
+      text-decoration: none;
+      transition: background 150ms ease;
+      white-space: nowrap;
+    }
+    .btn-primary-sm:hover { background: var(--amber2); }
+
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 150ms ease;
+      gap: 10px;
+      background: transparent;
+      color: var(--w80);
+      padding: 14px 30px;
+      border: 1px solid var(--b3);
+      border-radius: var(--r2);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
       text-decoration: none;
+      transition: border-color 150ms, color 150ms, background 150ms;
+      white-space: nowrap;
     }
-    .btn-ghost:hover { background: var(--amber-08); }
-
-    /* ════════════════════════════════════════
-       STATUS BADGE
-    ════════════════════════════════════════ */
-    .badge {
-      padding: 2px 8px;
-      border-radius: var(--r1);
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      display: inline-block;
-      line-height: 1.6;
-    }
-    .badge-teal    { color: var(--teal);   background: rgba(15,184,150,0.10);  border: 1px solid rgba(15,184,150,0.35);  }
-    .badge-amber   { color: var(--amber);  background: rgba(240,165,0,0.10);   border: 1px solid rgba(240,165,0,0.35);   }
-    .badge-red     { color: var(--red);    background: rgba(229,56,59,0.10);   border: 1px solid rgba(229,56,59,0.35);   }
-    .badge-orange  { color: var(--orange); background: rgba(240,112,48,0.10);  border: 1px solid rgba(240,112,48,0.35);  }
-    .badge-blue    { color: var(--blue);   background: rgba(45,140,240,0.10);  border: 1px solid rgba(45,140,240,0.35);  }
-    .badge-neutral { color: var(--t3);     background: rgba(92,100,128,0.10);  border: 1px solid rgba(92,100,128,0.35);  }
-
-    /* ════════════════════════════════════════
-       EYEBROW
-    ════════════════════════════════════════ */
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.10em;
+    .btn-ghost:hover {
+      border-color: var(--b3);
+      background: var(--w06);
+      color: var(--w100);
     }
 
     /* ════════════════════════════════════════
-       UTILISATION BAR
-    ════════════════════════════════════════ */
-    .util-bar-wrap {
-      height: 3px;
-      background: var(--b3);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-    .util-bar-fill {
-      height: 100%;
-      border-radius: 2px;
-      width: 0;
-      transition: width 800ms ease-out;
-    }
-    .util-low    { background: var(--teal); }
-    .util-medium { background: var(--amber); }
-    .util-high   { background: var(--red); }
-
-    /* ════════════════════════════════════════
-       DOT GRID BACKGROUNDS
-    ════════════════════════════════════════ */
-    .dot-grid {
-      background-color: var(--bg);
-      background-image: radial-gradient(circle, var(--b2) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    .dot-grid-2 {
-      background-color: var(--bg2);
-      background-image: radial-gradient(circle, var(--b2) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-
-    /* ════════════════════════════════════════
-       LAYOUT HELPERS
-    ════════════════════════════════════════ */
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 48px;
-    }
-    .section-pad {
-      padding: 80px 0;
-    }
-
-    .grid-2col {
-      display: grid;
-      grid-template-columns: 58fr 42fr;
-      gap: 20px;
-    }
-    .grid-2col-52 {
-      display: grid;
-      grid-template-columns: 52fr 48fr;
-      gap: 20px;
-    }
-    .grid-2col-equal {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .grid-3col {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    @media (max-width: 900px) {
-      .container { padding: 0 24px; }
-      .grid-2col,
-      .grid-2col-52,
-      .grid-2col-equal,
-      .grid-3col { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 480px) {
-      .container { padding: 0 16px; }
-    }
-
-    /* ════════════════════════════════════════
-       DATA TABLE
-    ════════════════════════════════════════ */
-    .data-table {
-      border-collapse: collapse;
-      width: 100%;
-    }
-    .data-table thead {
-      background: var(--surface3);
-      border-bottom: 1px solid var(--b3);
-    }
-    .data-table thead th {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 9px 14px;
-      text-align: left;
-    }
-    .data-table tbody td {
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--b1);
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--t1);
-    }
-    .data-table tbody tr:hover { background: var(--surface2); }
-    .col-id     { color: var(--amber); }
-    .col-dim    { color: var(--t3); }
-    .col-pos    { color: var(--teal); }
-    .col-risk   { color: var(--red); }
-
-    /* ════════════════════════════════════════
-       IMPACT CARD BASE
-    ════════════════════════════════════════ */
-    .impact-card {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 24px;
-      transition: border-color 200ms ease;
-    }
-    .impact-card:hover { border-color: var(--b4); }
-    .impact-card.accent-amber { border-left: 3px solid var(--amber); }
-    .impact-card.accent-teal  { border-left: 3px solid var(--teal);  }
-    .impact-card.accent-blue  { border-left: 3px solid var(--blue);  }
-    .impact-card.accent-red   { border-left: 3px solid var(--red);   }
-    .impact-card.accent-orange{ border-left: 3px solid var(--orange);}
-
-    /* ════════════════════════════════════════
-       SECTION FOOTER (next button area)
-    ════════════════════════════════════════ */
-    .section-footer {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      margin-top: 48px;
-      padding-top: 32px;
-      border-top: 1px solid var(--b1);
-    }
-
-    /* ════════════════════════════════════════
-       STICKY HEADER — 54px
+       HEADER
     ════════════════════════════════════════ */
     #site-header {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 0; left: 0; right: 0;
       z-index: 200;
-      height: 54px;
-      background: var(--bg2);
-      border-bottom: 1px solid var(--b2);
-      display: flex;
-      align-items: center;
+      height: 60px;
+      background: rgba(9, 9, 15, 0.88);
+      border-bottom: 1px solid var(--b1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .header-inner {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 48px;
-      width: 100%;
+      padding: 0 56px;
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
-    .header-logo {
+    .logo-link {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
     }
     .logo-mark {
-      width: 32px;
-      height: 32px;
+      width: 34px; height: 34px;
       background: var(--amber);
       border-radius: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-family: var(--mono);
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 18px; font-weight: 700;
       color: #000;
       flex-shrink: 0;
     }
-    .logo-text { display: flex; flex-direction: column; gap: 2px; }
     .logo-name {
       font-family: var(--sans);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--t1);
-      letter-spacing: 0.12em;
+      font-size: 17px; font-weight: 700;
+      color: var(--w100);
+      letter-spacing: 0.14em;
       line-height: 1;
     }
     .logo-sub {
       font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--t3);
+      font-size: 10px; font-weight: 500;
+      color: var(--w30);
       text-transform: uppercase;
       letter-spacing: 0.10em;
       line-height: 1;
+      display: block;
+      margin-top: 3px;
+    }
+    @media (max-width: 640px) {
+      .header-inner { padding: 0 20px; }
+      .logo-sub { display: none; }
     }
 
-    .header-centre {
+    /* ════════════════════════════════════════
+       SECTION 1 — HERO
+    ════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      padding-top: 60px; /* header height */
     }
-    .header-week {
+
+    /* Background SVG drawing — right side */
+    .hero-bg-drawing {
+      position: absolute;
+      top: 50%;
+      right: -4%;
+      transform: translateY(-50%);
+      width: 62%;
+      max-width: 780px;
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      filter: grayscale(1);
+    }
+    @media (max-width: 900px) {
+      .hero-bg-drawing {
+        width: 90%;
+        right: -15%;
+        opacity: 0.05;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+      padding: 80px 0 80px;
+    }
+
+    .hero-eyebrow {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 600;
-      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--w30);
+      margin-bottom: 28px;
     }
-    .header-sep { color: var(--b3); font-size: 12px; }
-    .header-date {
+
+    .hero-headline {
+      margin-bottom: 28px;
+      line-height: 1.1;
+    }
+    .hero-l1 {
+      display: block;
+      font-family: var(--sans);
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--w55);
+      line-height: 1.15;
+    }
+    .hero-l2 {
+      display: block;
+      font-family: var(--sans);
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--w100);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+    @media (max-width: 900px) {
+      .hero-l1 { font-size: 28px; }
+      .hero-l2 { font-size: 44px; }
+    }
+    @media (max-width: 480px) {
+      .hero-l1 { font-size: 22px; }
+      .hero-l2 { font-size: 34px; }
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--w55);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 44px;
+    }
+    @media (max-width: 480px) { .hero-sub { font-size: 15px; } }
+
+    .hero-number-wrap {
+      margin-bottom: 44px;
+    }
+    .hero-number {
+      font-family: var(--mono);
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 480px) { .hero-number { font-size: 40px; } }
+    .hero-number-label {
       font-family: var(--mono);
       font-size: 12px;
-      color: var(--t3);
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulse-dot 2s ease-in-out infinite;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.3; }
-    }
-    .live-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
+      color: var(--w30);
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
-    .live-clock {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--amber);
-    }
 
-    @media (max-width: 640px) {
-      .header-centre { display: none; }
-      .header-inner  { padding: 0 16px; }
-    }
-
-    /* ════════════════════════════════════════
-       PROGRESS NAVIGATION — 36px
-    ════════════════════════════════════════ */
-    #progress-nav {
-      position: sticky;
-      top: 54px;
-      z-index: 199;
-      height: 36px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--b1);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    #progress-nav::-webkit-scrollbar { display: none; }
-
-    .progress-nav-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 48px;
-      height: 100%;
-      display: flex;
-      align-items: stretch;
-    }
-
-    .nav-seg {
+    .hero-cta {
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 0 14px;
-      height: 100%;
-      cursor: pointer;
-      position: relative;
-      white-space: nowrap;
-      border: none;
-      background: transparent;
-      transition: color 150ms ease;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .nav-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transition: background 150ms ease;
-    }
-    .nav-time {
-      font-size: 9px;
-      color: var(--t3);
-      margin-left: 2px;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    /* Upcoming */
-    .nav-seg.upcoming           { color: var(--t4); }
-    .nav-seg.upcoming .nav-dot  { background: var(--t4); }
-
-    /* Current */
-    .nav-seg.current            { color: var(--amber); }
-    .nav-seg.current .nav-dot   { background: var(--amber); }
-    .nav-seg.current::after {
+    /* Subtle dot-grid overlay on entire page */
+    body::before {
       content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--amber);
-    }
-
-    /* Completed */
-    .nav-seg.completed           { color: var(--teal); }
-    .nav-seg.completed .nav-dot  { background: var(--teal); }
-
-    @media (max-width: 640px) {
-      .progress-nav-inner { padding: 0 8px; }
-      .nav-seg { padding: 0 8px; }
-      .nav-time { display: none; }
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
     }
 
     /* ════════════════════════════════════════
-       SECTION PLACEHOLDERS
-       (content filled in subsequent steps)
+       SECTION 2 — THE PROBLEM
     ════════════════════════════════════════ */
-    .section-empty {
-      min-height: 320px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    #problem {
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+      border-top: 1px solid var(--b1);
+      padding: 96px 0;
     }
-    .section-placeholder {
+
+    .section-eyebrow {
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--t4);
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.10em;
-      border: 1px dashed var(--b2);
-      border-radius: var(--r3);
-      padding: 24px 40px;
+      letter-spacing: 0.14em;
+      color: var(--w30);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-family: var(--sans);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--w100);
+      line-height: 1.2;
+      margin-bottom: 56px;
+      max-width: 640px;
+    }
+    @media (max-width: 640px) { .section-heading { font-size: 26px; } }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    @media (max-width: 800px) { .problem-grid { grid-template-columns: 1fr; gap: 2px; } }
+
+    .prob-card {
+      background: var(--s1);
+      padding: 40px 36px;
+    }
+    .prob-card:first-child { border-radius: var(--r3) 0 0 var(--r3); }
+    .prob-card:last-child  { border-radius: 0 var(--r3) var(--r3) 0; }
+    @media (max-width: 800px) {
+      .prob-card:first-child { border-radius: var(--r3) var(--r3) 0 0; }
+      .prob-card:last-child  { border-radius: 0 0 var(--r3) var(--r3); }
+    }
+    .prob-num {
+      font-family: var(--mono);
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .prob-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--w30);
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .prob-body {
+      font-size: 14px;
+      color: var(--w55);
+      line-height: 1.7;
+    }
+
+    /* ════════════════════════════════════════
+       SECTION 3 — THREE MODULES
+    ════════════════════════════════════════ */
+    #modules {
+      position: relative;
+      z-index: 1;
+      background: var(--bg);
+      border-top: 1px solid var(--b1);
+      padding: 96px 0;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 56px;
+    }
+    @media (max-width: 900px) { .modules-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+    .mod-card {
+      background: var(--s1);
+      border: 1px solid var(--b2);
+      border-top: 3px solid var(--amber);
+      border-radius: 0 0 var(--r3) var(--r3);
+      padding: 36px 32px 40px;
+    }
+
+    .mod-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .mod-title {
+      font-family: var(--sans);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--w100);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .mod-timing {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--w30);
+      margin-bottom: 20px;
+    }
+    .mod-divider {
+      height: 1px;
+      background: var(--b2);
+      margin: 20px 0;
+    }
+    .mod-body {
+      font-size: 14px;
+      color: var(--w55);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .mod-proofs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mod-proofs li {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--w30);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .mod-proofs li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--w12);
+    }
+
+    /* ════════════════════════════════════════
+       SECTION 4 — CREDIBILITY BAR
+    ════════════════════════════════════════ */
+    #credibility {
+      position: relative;
+      z-index: 1;
+      background: var(--bg3);
+      border-top: 1px solid var(--b1);
+      border-bottom: 1px solid var(--b1);
+      padding: 0;
+    }
+    .cred-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 56px;
+      text-align: center;
+    }
+    .cred-text {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--w30);
+      letter-spacing: 0.04em;
+      line-height: 2;
+    }
+    .cred-sep {
+      color: var(--w12);
+      margin: 0 6px;
+    }
+    @media (max-width: 640px) {
+      .cred-inner { padding: 40px 20px; }
+      .cred-text { font-size: 12px; }
+    }
+
+    /* ════════════════════════════════════════
+       SECTION 5 — FINAL CTA
+    ════════════════════════════════════════ */
+    #cta {
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+      padding: 120px 0 128px;
+      text-align: center;
+    }
+    .cta-heading {
+      font-family: var(--sans);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--w100);
+      line-height: 1.2;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+    @media (max-width: 640px) { .cta-heading { font-size: 28px; margin-bottom: 36px; } }
+    .cta-footnote {
+      margin-top: 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--w30);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
     }
 
     /* ════════════════════════════════════════
        FOOTER
     ════════════════════════════════════════ */
     #site-footer {
-      background: var(--bg2);
-      border-top: 1px solid var(--b2);
-      padding: 24px 0;
+      position: relative;
+      z-index: 1;
+      background: var(--bg);
+      border-top: 1px solid var(--b1);
+      padding: 28px 0;
     }
     .footer-inner {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 0 48px;
+      padding: 0 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .footer-brand {
       font-family: var(--mono);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--amber);
-      letter-spacing: 0.12em;
-    }
-    .footer-meta {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 3px;
+      letter-spacing: 0.14em;
     }
     .footer-note {
       font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t4);
+      font-size: 11px;
+      color: var(--w30);
       text-align: right;
       line-height: 1.6;
     }
-
     @media (max-width: 600px) {
-      .footer-inner {
-        padding: 0 16px;
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-      }
+      .footer-inner { padding: 0 20px; flex-direction: column; text-align: center; }
       .footer-note { text-align: center; }
     }
 
     /* ════════════════════════════════════════
-       LANDING — METRIC CARDS
+       SCROLL REVEAL
     ════════════════════════════════════════ */
-    .landing-impact {
-      padding: 80px 0 56px;
-    }
-    .landing-impact-head {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-    .lm-num {
-      font-family: var(--mono);
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-    .lm-unit {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--t3);
-      margin-bottom: 10px;
-    }
-    .lm-label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--t1);
-      margin-bottom: 5px;
-    }
-    .lm-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-    }
-
-    /* ════════════════════════════════════════
-       LANDING — BEFORE / AFTER
-    ════════════════════════════════════════ */
-    .landing-ba {
-      padding-bottom: 56px;
-    }
-    .ba-col-head {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 20px;
-    }
-    .ba-row {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--b1);
-    }
-    .ba-row:last-child { border-bottom: none; }
-    .ba-line {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 3px;
-      font-size: 13px;
-    }
-    .ba-before { color: var(--t2); }
-    .ba-after  { color: var(--t1); font-weight: 500; }
-    .ba-context {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      font-style: italic;
-      margin-top: 5px;
-    }
-
-    /* ════════════════════════════════════════
-       LANDING — WHAT THIS IS NOT
-    ════════════════════════════════════════ */
-    .not-row {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--b1);
-    }
-    .not-row:last-child { border-bottom: none; }
-    .not-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 4px;
-    }
-    /* CSS ✕ icon — no icon library */
-    .not-x {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      position: relative;
-    }
-    .not-x::before,
-    .not-x::after {
-      content: '';
-      position: absolute;
-      width: 2px;
-      height: 14px;
-      background: var(--red);
-      border-radius: 1px;
-      top: 0;
-      left: 6px;
-    }
-    .not-x::before { transform: rotate(45deg); }
-    .not-x::after  { transform: rotate(-45deg); }
-    .not-body {
-      font-size: 13px;
-      color: var(--t2);
-      padding-left: 24px;
-      line-height: 1.55;
-    }
-
-    /* ════════════════════════════════════════
-       LANDING — PROFILE FORM
-    ════════════════════════════════════════ */
-    .landing-profile-wrap {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 32px;
-      margin-bottom: 48px;
-    }
-    .profile-heading {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 6px;
-    }
-    .profile-sub {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--t3);
-      margin-bottom: 24px;
-    }
-    .profile-inputs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .profile-field label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-    .select-wrap { position: relative; }
-    .select-wrap::after {
-      content: '';
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 0; height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-top: 5px solid var(--t3);
-      pointer-events: none;
-    }
-    .profile-field select,
-    .profile-field input[type="number"] {
-      width: 100%;
-      background: var(--surface2);
-      border: 1px solid var(--b3);
-      border-radius: var(--r2);
-      color: var(--t1);
-      font-family: var(--sans);
-      font-size: 13px;
-      padding: 10px 14px;
-      outline: none;
-      transition: border-color 150ms ease;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .profile-field select { padding-right: 32px; }
-    .profile-field select:focus,
-    .profile-field input[type="number"]:focus { border-color: var(--amber); }
-    .profile-field select option { background: var(--surface2); color: var(--t1); }
-    .profile-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .btn-skip {
-      background: none;
-      border: none;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 0;
-      transition: color 150ms ease;
-    }
-    .btn-skip:hover { color: var(--t2); }
-
-    @media (max-width: 900px) {
-      .profile-inputs { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 480px) {
-      .profile-inputs { grid-template-columns: 1fr; }
-      .landing-profile-wrap { padding: 20px 16px; }
-    }
-
-    /* ════════════════════════════════════════
-       LANDING — CREDIBILITY BAR
-    ════════════════════════════════════════ */
-    .landing-cred {
-      background: var(--surface);
-      border-top: 1px solid var(--b2);
-      padding: 20px 0;
-    }
-    .landing-cred-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 48px;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      letter-spacing: 0.04em;
-    }
-    @media (max-width: 600px) {
-      .landing-cred-inner { padding: 0 16px; }
-    }
-
-    /* ════════════════════════════════════════
-       OVERVIEW — BRAND STATEMENT
-    ════════════════════════════════════════ */
-    .ov-brand {
-      padding: 80px 0;
-      text-align: center;
-    }
-    .ov-brand-sentence {
-      max-width: 800px;
-      margin: 0 auto 28px;
-    }
-    .ov-brand-l1 {
-      font-family: var(--sans);
-      font-size: 36px;
-      font-weight: 300;
-      color: var(--t2);
-      line-height: 1.2;
-    }
-    .ov-brand-l2 {
-      font-family: var(--sans);
-      font-size: 48px;
-      font-weight: 700;
-      color: var(--t1);
-      line-height: 1.15;
-    }
-    .ov-brand-para {
-      font-family: var(--sans);
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--t2);
-      line-height: 1.75;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    /* ════════════════════════════════════════
-       OVERVIEW — WHY IT EXISTS
-    ════════════════════════════════════════ */
-    .ov-why {
-      background: var(--surface);
-      border-top: 1px solid var(--b2);
-      border-bottom: 1px solid var(--b2);
-      padding: 64px 0;
-    }
-    .ov-why-head {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--t1);
-      line-height: 1.35;
-      margin-bottom: 32px;
-    }
-    .prob-card {
-      background: var(--surface2);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 28px;
-    }
-    .prob-num {
-      font-family: var(--mono);
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .prob-note {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      font-style: italic;
-      margin-bottom: 16px;
-    }
-    .prob-body {
-      font-family: var(--sans);
-      font-size: 13px;
-      color: var(--t2);
-      line-height: 1.65;
-    }
-
-    /* ════════════════════════════════════════
-       OVERVIEW — THREE MODULES
-    ════════════════════════════════════════ */
-    .ov-modules {
-      background: var(--bg);
-      padding: 64px 0;
-    }
-    .ov-mod-head {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 8px;
-    }
-    .ov-mod-sub {
-      font-size: 14px;
-      color: var(--t2);
-      margin-bottom: 28px;
-    }
-    .mod-card {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 28px;
-    }
-    .mod-card-full {
-      padding: 32px;
-      margin-bottom: 20px;
-    }
-    .mod-eyebrow {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.10em;
-      margin-bottom: 8px;
-    }
-    .mod-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 4px;
-    }
-    .mod-sub {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      margin-bottom: 14px;
-    }
-    .mod-body {
-      font-size: 13px;
-      color: var(--t2);
-      line-height: 1.65;
-      margin-bottom: 16px;
-    }
-    .mod-proofs {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mod-proofs li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--t2);
-    }
-    .mod-proofs li::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--amber);
-      flex-shrink: 0;
-      margin-top: 6px;
-    }
-
-    /* Module 0 two-column interior */
-    .mod0-inner {
-      display: grid;
-      grid-template-columns: 55fr 45fr;
-      gap: 40px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .mod0-inner { grid-template-columns: 1fr; }
-    }
-
-    /* CSS data flow diagram */
-    .dataflow {
-      display: flex;
-      flex-direction: column;
-    }
-    .df-box {
-      border-radius: var(--r2);
-      padding: 12px 14px;
-    }
-    .df-box-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .df-box-sub {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      margin-top: 4px;
-    }
-    .df-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 28px;
-      position: relative;
-    }
-    .df-arrow::before {
-      content: '';
-      position: absolute;
-      top: 0; bottom: 0;
-      left: calc(50% - 0.5px);
-      width: 1px;
-      background: var(--b4);
-    }
-    .df-arrow::after {
-      content: '';
-      width: 0; height: 0;
-      border-left: 4px solid transparent;
-      border-right: 4px solid transparent;
-      border-top: 5px solid var(--b4);
-      position: relative;
-      z-index: 1;
-      top: 8px;
-    }
-
-    /* Module 1 mini timeline */
-    .mod-timeline {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin: 14px 0 16px;
-      flex-wrap: nowrap;
-      overflow: hidden;
-    }
-    .tl-pill {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 8px;
-      border-radius: var(--r4);
-      border: 1px solid var(--b3);
-      color: var(--t3);
-      white-space: nowrap;
-    }
-    .tl-pill.tl-current {
-      border-color: var(--amber-40);
-      color: var(--amber);
-      background: var(--amber-08);
-    }
-    .tl-conn {
-      flex: 1;
-      height: 1px;
-      border-top: 1px dashed var(--b3);
-      min-width: 8px;
-    }
-
-    /* Same/Similar visual */
-    .ss-visual {
-      margin: 14px 0 16px;
-      padding: 14px;
-      background: var(--surface2);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-    }
-    .ss-pair-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .ss-line {
-      flex: 1;
-      height: 1px;
-      background: var(--amber-25);
-      min-width: 8px;
-    }
-    .ss-pct {
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--amber);
-      white-space: nowrap;
-    }
-    .ss-saving {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      text-align: center;
-    }
-
-    /* ════════════════════════════════════════
-       OVERVIEW — WEEKLY RHYTHM
-    ════════════════════════════════════════ */
-    .ov-rhythm-outer {
-      background: var(--bg2);
-      padding: 48px 0;
-    }
-    .ov-rhythm-card {
-      background: var(--surface2);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 28px;
-    }
-    .rhythm-head {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 20px;
-    }
-    .rhythm-flow {
-      display: flex;
-      align-items: stretch;
-      overflow-x: auto;
-      scrollbar-width: none;
-      gap: 0;
-    }
-    .rhythm-flow::-webkit-scrollbar { display: none; }
-    .rhythm-step {
-      background: var(--surface3);
-      border: 1px solid var(--b3);
-      border-radius: var(--r2);
-      padding: 12px 16px;
-      flex: 1;
-      min-width: 120px;
-    }
-    .rhythm-step.rhythm-final {
-      background: var(--amber-08);
-      border-color: var(--amber-40);
-    }
-    .rhythm-time {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--amber);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-    .rhythm-action {
-      font-family: var(--sans);
-      font-size: 12px;
-      color: var(--t1);
-      line-height: 1.4;
-    }
-    .rhythm-sep {
-      display: flex;
-      align-items: center;
-      padding: 0 6px;
-      color: var(--b4);
-      font-size: 14px;
-      flex-shrink: 0;
-      font-family: var(--mono);
-    }
-    .rhythm-note {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      text-align: center;
-      margin-top: 16px;
-      font-style: italic;
-    }
-
-    /* ════════════════════════════════════════
-       OVERVIEW — TRANSITION
-    ════════════════════════════════════════ */
-    .ov-transition {
-      padding: 64px 0 80px;
-      text-align: center;
-    }
-    .ov-trans-head {
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 14px;
-    }
-    .ov-trans-sub {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--t2);
-      margin-bottom: 28px;
-      line-height: 1.65;
-    }
-
-    @media (max-width: 480px) {
-      .ov-brand-l1 { font-size: 26px; }
-      .ov-brand-l2 { font-size: 32px; }
-      .ov-brand-para { font-size: 15px; }
-      .prob-num { font-size: 36px; }
-    }
-
-    /* ════════════════════════════════════════
-       ACT 1 — MONDAY MORNING
-    ════════════════════════════════════════ */
-
-    /* CSS grid-line background */
-    .act1-bg {
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(30,35,51,0.10) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30,35,51,0.10) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
-
-    /* Act section header bar */
-    .act-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--b2);
-      padding: 10px 0;
-    }
-    .act-header-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 48px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .act-counter {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--amber);
-      letter-spacing: 0.08em;
-    }
-    .act-hdot { color: var(--b3); font-size: 11px; }
-    .act-title-label {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--t1);
-      text-transform: uppercase;
-      letter-spacing: 0.10em;
-      flex: 1;
-    }
-    .act-time-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-    }
-    @media (max-width: 640px) {
-      .act-header-inner { padding: 0 16px; }
-    }
-
-    /* Column headings inside acts */
-    .act-col-head {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--t1);
-      margin-bottom: 14px;
-      font-family: var(--sans);
-    }
-    .act-sub-head {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--t3);
-      text-transform: uppercase;
-      letter-spacing: 0.10em;
-      margin: 20px 0 8px;
-    }
-
-    /* ── Machine status grid ─────────────────── */
-    .machine-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .mc-card {
-      background: var(--surface2);
-      border: 1px solid var(--b2);
-      border-radius: var(--r2);
-      padding: 12px;
-    }
-    .mc-card.mc-down       { background: var(--red-08);   border-color: var(--red); }
-    .mc-card.mc-overloaded { background: var(--amber-08); border-color: var(--amber); }
-    .mc-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 3px;
-    }
-    .mc-name {
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--amber);
-    }
-    .mc-type {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      margin-bottom: 4px;
-    }
-    .mc-op {
-      font-size: 12px;
-      color: var(--t2);
-      margin-bottom: 8px;
-    }
-    .mc-util-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .mc-util-pct {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t1);
-      flex-shrink: 0;
-      min-width: 28px;
-      text-align: right;
-    }
-    .mc-note {
-      font-family: var(--mono);
-      font-size: 10px;
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-
-    /* ── Operator table ──────────────────────── */
-    .op-table-wrap {
-      border: 1px solid var(--b2);
-      border-radius: var(--r2);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .op-table tbody tr td { padding: 5px 10px; }
-    .op-table tbody tr { height: 32px; }
-    .op-row-down      { background: var(--red-08) !important; }
-    .op-row-displaced { background: var(--amber-08) !important; }
-    .op-row-keyperson { border-left: 2px solid var(--amber); }
-    .op-name {
-      font-size: 12px;
-      color: var(--t1);
-      white-space: nowrap;
-    }
-    .op-role {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-    }
-
-    /* ── Carry-forward alert ─────────────────── */
-    .carry-alert {
-      background: var(--amber-08);
-      border: 1px solid var(--amber-25);
-      border-left: 3px solid var(--amber);
-      border-radius: var(--r2);
-      padding: 12px 16px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-    .carry-num {
-      font-family: var(--mono);
-      font-size: 32px;
-      font-weight: 600;
-      color: var(--amber);
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .carry-items {
-      list-style: none;
-      padding: 0; margin: 4px 0 0;
-    }
-    .carry-items li {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      margin-bottom: 2px;
-    }
-    .carry-items li::before { content: '— '; color: var(--b4); }
-
-    /* ── Email cards ─────────────────────────── */
-    .email-card {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-left-width: 3px;
-      border-radius: var(--r2);
-      padding: 14px 16px;
-      margin-bottom: 10px;
+    .reveal {
       opacity: 0;
-      transform: translateX(16px);
-      transition: opacity 300ms ease, transform 300ms ease;
+      transform: translateY(20px);
+      transition: opacity 600ms ease, transform 600ms ease;
     }
-    .email-card.animated {
+    .reveal.visible {
       opacity: 1;
-      transform: translateX(0);
-    }
-    .email-row1 {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-    .email-sender {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--t1);
-    }
-    .email-time {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-      flex-shrink: 0;
-    }
-    .email-subject {
-      font-size: 13px;
-      color: var(--t2);
-      font-style: italic;
-      margin-bottom: 8px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .email-file-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-    /* CSS document icon — no icon library */
-    .doc-icon {
-      width: 12px;
-      height: 15px;
-      background: var(--amber);
-      border-radius: 1px 3px 1px 1px;
-      position: relative;
-      flex-shrink: 0;
-    }
-    .doc-icon::before {
-      content: '';
-      position: absolute;
-      top: 0; right: 0;
-      width: 5px; height: 5px;
-      background: var(--surface);
-      border-bottom-left-radius: 2px;
-    }
-    .email-filename {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--amber);
-    }
-    .email-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* ── Full-width alert bar ────────────────── */
-    .act1-alert-bar {
-      background: var(--amber-08);
-      border-top: 1px solid var(--amber-25);
-      padding: 12px 0;
-      margin-top: 40px;
-    }
-    .act1-alert-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 48px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .alert-pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-      flex-shrink: 0;
-      animation: pulse-dot 1.5s ease-in-out infinite;
-    }
-    .act1-alert-text {
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--amber);
-    }
-    @media (max-width: 640px) {
-      .act1-alert-inner { padding: 0 16px; }
-      .machine-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ════════════════════════════════════════
-       ACT 2 — DATA INGESTION
-    ════════════════════════════════════════ */
-
-    /* Drawing viewer frame */
-    .dv-frame {
-      background: var(--surface2);
-      border: 1px solid var(--b3);
-      border-radius: var(--r3) var(--r3) 0 0;
-      overflow: hidden;
-      position: relative;
-      aspect-ratio: 4 / 3;
-    }
-
-    /* Amber scan line */
-    .dv-scanline {
-      position: absolute;
-      top: -2px; left: 0;
-      width: 100%; height: 2px;
-      background: var(--amber);
-      z-index: 10;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .dv-scanline.scanning {
-      opacity: 1;
-      animation: scan-down 2200ms linear forwards;
-    }
-    @keyframes scan-down {
-      from { top: -2px; }
-      to   { top: 100%; }
-    }
-
-    /* Annotation tags */
-    .dv-tag {
-      position: absolute;
-      background: var(--surface3);
-      border: 1px solid var(--b3);
-      border-radius: var(--r4);
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t2);
-      padding: 4px 10px;
-      opacity: 0;
-      transition: opacity 300ms ease;
-      white-space: nowrap;
-      z-index: 20;
-      pointer-events: none;
-      max-width: calc(50% - 12px);
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .dv-tag.visible   { opacity: 1; }
-    .dv-tag-amber     { border-left: 3px solid var(--amber); }
-    .dv-tag-blue      { border-left: 3px solid var(--blue);  }
-    .dv-tag-teal      { border-left: 3px solid var(--teal);  }
-
-    /* Tab row below drawing */
-    .dv-tabs {
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--b3);
-      border-top: none;
-      border-radius: 0 0 var(--r3) var(--r3);
-      overflow: hidden;
-      height: 32px;
-    }
-    .dv-tab {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      border-right: 1px solid var(--b2);
-      transition: color 150ms ease, background 150ms ease;
-      position: relative;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0 4px;
-    }
-    .dv-tab:last-child  { border-right: none; }
-    .dv-tab:hover       { color: var(--t2); background: var(--surface2); }
-    .dv-tab.active      { color: var(--amber); }
-    .dv-tab.active::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--amber);
-    }
-
-    /* Terminal window */
-    .terminal {
-      background: var(--bg);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      overflow: hidden;
-    }
-    .term-chrome {
-      background: var(--surface3);
-      border-bottom: 1px solid var(--b2);
-      height: 36px;
-      display: flex;
-      align-items: center;
-      padding: 0 14px;
-      gap: 10px;
-    }
-    .term-dots  { display: flex; gap: 5px; }
-    .term-dot   { width: 8px; height: 8px; border-radius: 50%; }
-    .term-dot-red   { background: var(--red);   }
-    .term-dot-amber { background: var(--amber); }
-    .term-dot-teal  { background: var(--teal);  }
-    .term-title {
-      flex: 1;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--t3);
-    }
-    .term-content {
-      padding: 20px;
-      min-height: 240px;
-    }
-    .term-line {
-      font-family: var(--mono);
-      font-size: 12px;
-      line-height: 1.75;
-      display: flex;
-      gap: 0;
-    }
-    .term-ts  { color: var(--t4); flex-shrink: 0; }
-    .term-txt { color: var(--t2); }
-    .term-hl  { color: var(--amber); }
-    .term-cursor {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--amber);
-      animation: blink-cursor 500ms step-end infinite;
-      margin-left: 2px;
-    }
-    @keyframes blink-cursor {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0; }
-    }
-
-    /* ════════════════════════════════════════
-       ACT 3 — SAME/SIMILAR MATCH
-    ════════════════════════════════════════ */
-
-    /* Three-column match layout */
-    .act3-match-grid {
-      display: grid;
-      grid-template-columns: 38fr 24fr 38fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .act3-match-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Drawing panels */
-    .act3-draw-wrap {
-      background: var(--surface2);
-      border: 1px solid var(--b3);
-      border-radius: var(--r3) var(--r3) 0 0;
-      overflow: hidden;
-      position: relative;
-      aspect-ratio: 4 / 3;
-    }
-    .act3-draw-label {
-      background: var(--surface3);
-      border: 1px solid var(--b3);
-      border-top: none;
-      border-radius: 0 0 var(--r3) var(--r3);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Feature overlay zones */
-    .oz-zone {
-      position: absolute;
-      left: 0; right: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 400ms ease;
-      pointer-events: none;
-    }
-    .oz-zone.visible { opacity: 1; }
-    .oz-material { top: 0;   height: 34%; background: var(--teal-15);  }
-    .oz-route    { bottom: 0; height: 30%; background: var(--amber-15); }
-    .oz-journal  { top: 34%; height: 30%; background: var(--blue-15);  }
-    .oz-pill {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: var(--r4);
-      border: 1px solid;
-      white-space: nowrap;
-    }
-    .oz-teal  { color:var(--teal);  border-color:rgba(15,184,150,0.50); background:var(--teal-08);  }
-    .oz-amber { color:var(--amber); border-color:var(--amber-40);       background:var(--amber-08); }
-    .oz-blue  { color:var(--blue);  border-color:rgba(45,140,240,0.40); background:var(--blue-08);  }
-
-    /* Score arc column */
-    .act3-score-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding-top: 8px;
-    }
-    .score-arc-wrap {
-      position: relative;
-      width: 120px;
-      height: 120px;
-      flex-shrink: 0;
-    }
-    .score-arc-counter {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-family: var(--mono);
-      font-size: 26px;
-      font-weight: 600;
-      color: var(--amber);
-      pointer-events: none;
-    }
-    .match-pill {
-      opacity: 0;
-      transition: opacity 300ms ease;
-    }
-    .match-pill.visible { opacity: 1; }
-
-    /* Section B — save panels */
-    .save-panel {
-      border-radius: var(--r3);
-      padding: 18px 20px;
-    }
-    .save-panel-red  {
-      background: var(--red-08);
-      border: 1px solid rgba(229,56,59,0.20);
-      border-top: 3px solid var(--red);
-    }
-    .save-panel-teal {
-      background: var(--teal-08);
-      border: 1px solid rgba(15,184,150,0.20);
-      border-top: 3px solid var(--teal);
-    }
-    .save-panel-head {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.10em;
-      margin-bottom: 12px;
-    }
-    .save-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 5px 0;
-      border-bottom: 1px solid var(--b1);
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--t2);
-    }
-    .save-total {
-      display: flex;
-      justify-content: space-between;
-      padding-top: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .save-delta {
-      font-family: var(--mono);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--amber);
-      margin-top: 10px;
-      text-align: center;
-    }
-
-    /* Cascade rows */
-    .cascade-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--b1);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 300ms ease, transform 300ms ease;
-    }
-    .cascade-row.visible { opacity: 1; transform: translateY(0); }
-    .cascade-family {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--amber);
-      min-width: 110px;
-    }
-    .cascade-detail {
-      font-size: 12px;
-      color: var(--t2);
-      flex: 1;
-    }
-    .cascade-hrs {
-      font-family: var(--mono);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--teal);
-      min-width: 48px;
-      text-align: right;
-    }
-    .cascade-wc {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      min-width: 64px;
-      text-align: right;
-    }
-    .cascade-total-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 0 4px;
-      border-top: 1px solid var(--b2);
-      margin-top: 4px;
-      opacity: 0;
-      transition: opacity 400ms ease;
-    }
-    .cascade-total-row.visible { opacity: 1; }
-    .cascade-total-num {
-      font-family: var(--mono);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--amber);
-    }
-    .cascade-total-sub {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--t3);
-      margin-top: 3px;
-    }
-
-    /* Section C — all matches table */
-    .matches-table-wrap {
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      overflow: hidden;
-    }
-    .score-mini-bar-wrap {
-      height: 2px;
-      background: var(--b3);
-      border-radius: 1px;
-      margin-top: 3px;
-    }
-    .score-mini-bar {
-      height: 100%;
-      border-radius: 1px;
-    }
-
-    /* ════════════════════════════════════════
-       ACT 4 — THREE MODULES
-    ════════════════════════════════════════ */
-    .mod-cards-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 960px) {
-      .mod-cards-grid { grid-template-columns: 1fr; }
-    }
-
-    .module-card {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 22px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .module-card-amber { border-left: 3px solid var(--amber); }
-    .module-card-teal  { border-left: 3px solid var(--teal);  }
-    .module-card-blue  { border-left: 3px solid var(--blue);  }
-
-    .mod-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .mod-card-name {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      color: var(--t1);
-    }
-    .mod-badge {
-      font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      border-radius: var(--r4);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .mod-badge-green {
-      background: rgba(15,184,150,0.12);
-      color: var(--teal);
-      border: 1px solid rgba(15,184,150,0.30);
-    }
-    .mod-badge-amber {
-      background: var(--amber-15);
-      color: var(--amber);
-      border: 1px solid var(--amber-40);
-    }
-    .pulse-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--amber);
-      animation: pulse-ring 1.4s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-    @keyframes pulse-ring {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.4; transform: scale(0.7); }
-    }
-
-    .mod-divider {
-      height: 1px;
-      background: var(--b1);
-    }
-
-    /* Metrics list */
-    .mod-metric {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--t2);
-      line-height: 1.4;
-      padding: 2px 0;
-    }
-    .mod-metric-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-      margin-top: 4px;
-    }
-
-    /* Expandable steps */
-    .expand-toggle {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--t3);
-      background: none;
-      border: 1px solid var(--b3);
-      border-radius: var(--r2);
-      padding: 5px 12px;
-      cursor: pointer;
-      transition: color 200ms, border-color 200ms;
-      width: 100%;
-      text-align: left;
-    }
-    .expand-toggle:hover { color: var(--t1); border-color: var(--b4); }
-    .expand-panel {
-      overflow: hidden;
-      max-height: 0;
-      transition: max-height 350ms ease;
-    }
-    .expand-panel.open { max-height: 300px; }
-    .step-list {
-      padding: 10px 0 4px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--t2);
-    }
-    .step-item::before {
-      content: '';
-      display: block;
-      width: 14px; height: 14px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: var(--teal-08);
-      border: 1px solid rgba(15,184,150,0.30);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6l2.5 2.5 4.5-5' stroke='%230fb896' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-size: 10px;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    /* Mini Load Chart */
-    .mlc-wrap {
-      overflow-x: auto;
-    }
-    .mlc-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--mono);
-      font-size: 10px;
-      min-width: 220px;
-    }
-    .mlc-th {
-      padding: 4px 6px;
-      text-align: center;
-      color: var(--t3);
-      font-size: 9px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .mlc-wc {
-      padding: 4px 8px 4px 0;
-      color: var(--t2);
-      font-size: 10px;
-      white-space: nowrap;
-    }
-    .mlc-cell {
-      padding: 3px 6px;
-      text-align: center;
-      vertical-align: middle;
-    }
-    .mlc-bar-wrap {
-      height: 4px;
-      background: var(--b2);
-      border-radius: 2px;
-      margin-bottom: 3px;
-      overflow: hidden;
-    }
-    .mlc-bar {
-      height: 100%;
-      border-radius: 2px;
-    }
-    .mlc-pct { color: var(--t2); }
-    .mlc-down-label {
-      font-size: 8px;
-      font-weight: 600;
-      color: var(--red);
-      letter-spacing: 0.04em;
-    }
-
-    /* Similarity Matrix */
-    .sim-matrix {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
-      font-family: var(--mono);
-      font-size: 9px;
-    }
-    .sim-header-cell {
-      padding: 4px 2px;
-      text-align: center;
-      color: var(--t3);
-      font-weight: 600;
-      font-size: 9px;
-      letter-spacing: 0.04em;
-    }
-    .sim-row-label {
-      padding: 4px 6px 4px 0;
-      color: var(--t3);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      display: flex;
-      align-items: center;
-    }
-    .sim-cell {
-      border-radius: var(--r1);
-      padding: 5px 2px;
-      text-align: center;
-      font-size: 9px;
-      font-weight: 600;
-    }
-    .sim-cell-diag   { background: var(--b2); }
-    .sim-cell-match  { background: var(--amber-15); color: var(--amber); }
-    .sim-cell-empty  { background: var(--b1); }
-
-    /* Module SS total */
-    .mod-ss-total {
-      font-family: var(--mono);
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--amber);
-      text-align: center;
-      padding: 6px 0 2px;
-    }
-    .mod-ss-sub {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      text-align: center;
-    }
-
-    /* ════════════════════════════════════════
-       ACT 5 — TOTAL IMPACT
-    ════════════════════════════════════════ */
-    @keyframes amber-flash {
-      0%, 100% { background: transparent; }
-      35%       { background: var(--amber-15); }
-    }
-    .ba-table { width: 100%; border-collapse: collapse; }
-    .ba-hdr {
-      padding: 12px 18px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border-bottom: 1px solid var(--b2);
-    }
-    .ba-row td { border-bottom: 1px solid var(--b1); }
-    .ba-label {
-      padding: 0 18px;
-      font-size: 13px;
-      color: var(--t2);
-      width: 36%;
-    }
-    .ba-without {
-      padding: 0 18px;
-      font-family: var(--mono);
-      font-size: 15px;
-      text-align: center;
-      height: 56px;
-      vertical-align: middle;
-    }
-    .ba-arrow-td {
-      padding: 0 6px;
-      text-align: center;
-      vertical-align: middle;
-      color: var(--teal);
-      font-size: 18px;
-      width: 28px;
-    }
-    .ba-with {
-      padding: 0 18px;
-      font-family: var(--mono);
-      font-size: 15px;
-      text-align: center;
-      height: 56px;
-      vertical-align: middle;
-    }
-    .ba-with.flashed { animation: amber-flash 700ms ease-out; }
-    .act5-annual-wrap {
-      text-align: center;
-      padding: 56px 0 0;
-    }
-    .act5-annual-num {
-      font-family: var(--mono);
-      font-size: 72px;
-      font-weight: 700;
-      color: var(--amber);
-      line-height: 1;
-    }
-    @media (max-width: 640px) {
-      .act5-annual-num { font-size: 48px; }
-    }
-
-    /* ════════════════════════════════════════
-       RESULTS — PERSONALISED
-    ════════════════════════════════════════ */
-    .results-hero { text-align: center; padding: 56px 32px 48px; }
-    .results-annual-num {
-      font-family: var(--mono);
-      font-size: 80px;
-      font-weight: 700;
-      color: var(--amber);
-      line-height: 1;
-      margin: 18px 0 12px;
-    }
-    @media (max-width: 640px) {
-      .results-annual-num { font-size: 52px; }
-    }
-    .results-metric-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 720px) {
-      .results-metric-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .results-metric-card {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-top: 3px solid var(--b3);
-      border-radius: var(--r3);
-      padding: 20px 18px;
-    }
-    .rmc-amber { border-top-color: var(--amber); }
-    .rmc-teal  { border-top-color: var(--teal);  }
-    .rmc-blue  { border-top-color: var(--blue);  }
-    .results-metric-num {
-      font-family: var(--mono);
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--t1);
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .results-metric-label {
-      font-size: 12px;
-      color: var(--t2);
-      line-height: 1.4;
-    }
-    .results-metric-sub {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--t3);
-      margin-top: 4px;
-    }
-    .qual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 640px) { .qual-grid { grid-template-columns: 1fr; } }
-    .qual-card {
-      background: var(--surface);
-      border: 1px solid var(--b2);
-      border-radius: var(--r3);
-      padding: 24px;
-    }
-    .qual-icon {
-      width: 40px; height: 40px;
-      border-radius: var(--r3);
-      margin-bottom: 14px;
-      background-size: 22px;
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-    .qi-amber  { background-color: var(--amber-08); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0a500' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h12M6 22h12M7 2v5l5 5-5 5v5M17 2v5l-5 5 5 5v5'/%3E%3C/svg%3E"); }
-    .qi-teal   { background-color: var(--teal-08);  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230fb896' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L3 6v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V6z'/%3E%3C/svg%3E"); }
-    .qi-blue   { background-color: var(--blue-08);  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232d8cf0' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Cpath d='M2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2'/%3E%3Ccircle cx='17' cy='8' r='2'/%3E%3Cpath d='M22 21v-2a3 3 0 00-3-3.8'/%3E%3C/svg%3E"); }
-    .qi-orange { background-color: var(--orange-08); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f07030' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='12' width='4' height='8' rx='1'/%3E%3Crect x='10' y='7' width='4' height='13' rx='1'/%3E%3Crect x='17' y='4' width='4' height='16' rx='1'/%3E%3C/svg%3E"); }
-    .qual-title { font-size: 14px; font-weight: 600; color: var(--t1); margin-bottom: 8px; }
-    .qual-body  { font-size: 13px; color: var(--t2); line-height: 1.65; }
-    .csq-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--b1);
-      font-size: 13px;
-    }
-    .csq-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--red);
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-    .csq-label { color: var(--t2); flex: 1; }
-    .csq-val   { font-family: var(--mono); font-weight: 600; color: var(--red); white-space: nowrap; }
-    .cta-box {
-      background: var(--surface2);
-      border: 1px solid var(--b3);
-      border-radius: var(--r3);
-      padding: 48px 40px;
-      text-align: center;
-    }
-    .share-flash {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--teal);
-      margin-top: 10px;
-      min-height: 18px;
-    }
-    .results-footer {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 20px;
-      padding: 24px 0 0;
-      border-top: 1px solid var(--b2);
-      margin-top: 48px;
-    }
+      transform: translateY(0);
+    }
+    .reveal-d1 { transition-delay: 100ms; }
+    .reveal-d2 { transition-delay: 200ms; }
+    .reveal-d3 { transition-delay: 300ms; }
   </style>
 </head>
 <body>
 
-  <!-- ════════════════════════════════════════════
-       STICKY HEADER
-  ════════════════════════════════════════════ -->
-  <header id="site-header" role="banner">
+  <!-- ════════════════════════════════════
+       HEADER
+  ════════════════════════════════════ -->
+  <header id="site-header">
     <div class="header-inner">
-
-      <a class="header-logo" href="#section-overview" aria-label="Torq home">
+      <a class="logo-link" href="#" aria-label="Torq home">
         <div class="logo-mark" aria-hidden="true">T</div>
-        <div class="logo-text">
+        <div>
           <span class="logo-name">TORQ</span>
           <span class="logo-sub">Manufacturing Intelligence</span>
         </div>
       </a>
-
-      <div class="header-centre" aria-label="Current week">
-        <span class="header-week">W13-2026</span>
-        <span class="header-sep" aria-hidden="true">·</span>
-        <span class="header-date">Mar 23–27 2026</span>
-      </div>
-
-      <div class="header-right">
-        <div class="live-dot" aria-hidden="true"></div>
-        <span class="live-label" aria-hidden="true">Live</span>
-        <span class="live-clock" id="live-clock" aria-live="off">00:00:00</span>
-      </div>
-
+      <a class="btn-primary-sm" href="demo.html">RUN THE DEMO</a>
     </div>
   </header>
 
-  <!-- ════════════════════════════════════════════
-       PROGRESS NAVIGATION
-  ════════════════════════════════════════════ -->
-  <nav id="progress-nav" aria-label="Demo progress">
-    <div class="progress-nav-inner">
-      <button class="nav-seg current"   data-section="section-overview">
-        <span class="nav-dot"></span>Overview<span class="nav-time">~5min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-landing">
-        <span class="nav-dot"></span>Landing<span class="nav-time">~6min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-act1">
-        <span class="nav-dot"></span>Act 1<span class="nav-time">~5min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-act2">
-        <span class="nav-dot"></span>Act 2<span class="nav-time">~4min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-act3">
-        <span class="nav-dot"></span>Act 3<span class="nav-time">~3min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-act4">
-        <span class="nav-dot"></span>Act 4<span class="nav-time">~2min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-act5">
-        <span class="nav-dot"></span>Act 5<span class="nav-time">~1min</span>
-      </button>
-      <button class="nav-seg upcoming"  data-section="section-results">
-        <span class="nav-dot"></span>Results
-      </button>
-    </div>
-  </nav>
+  <!-- ════════════════════════════════════
+       SECTION 1 — HERO
+  ════════════════════════════════════ -->
+  <section id="hero">
 
-  <!-- ════════════════════════════════════════════
-       SECTION CONTAINERS
-       Content injected per build step
-  ════════════════════════════════════════════ -->
+    <!-- Background drawing -->
+    <img
+      class="hero-bg-drawing"
+      src="./drawings/drawing_shaft_T24-16585C.svg"
+      alt=""
+      aria-hidden="true">
 
-  <section id="section-overview" class="dot-grid-2" data-nav-label="Overview">
-
-    <!-- ── Brand Statement ──────────────────────── -->
-    <div class="ov-brand">
-      <div class="container">
-        <div class="eyebrow" style="margin-bottom:28px;">WHAT TORQ IS</div>
-        <div class="ov-brand-sentence">
-          <div class="ov-brand-l1">We build the</div>
-          <div class="ov-brand-l2">AI intelligence layer for CNC job shops.</div>
-        </div>
-        <p class="ov-brand-para">CNC shops run on tribal knowledge, Friday meetings, and one experienced planner holding everything together. Torq does not replace that. It gives that planner a structured memory — capturing decisions, surfacing patterns, and flagging risks so Monday morning starts with clarity instead of chaos.</p>
-      </div>
-    </div>
-
-    <!-- ── Why It Exists ────────────────────────── -->
-    <div class="ov-why">
-      <div class="container">
-        <h2 class="ov-why-head">The scheduling problem every CNC shop has.<br>And nobody talks about.</h2>
-        <div class="grid-3col">
-
-          <div class="prob-card" style="border-left:3px solid var(--red);">
-            <div class="prob-num" style="color:var(--red);">73%</div>
-            <div class="prob-note">of scheduling decisions never recorded</div>
-            <div class="prob-body">When your best planner goes on leave the shop slows down. Not because the machines stopped. Because the knowledge that runs them is in one person's head. Every shop knows this. Nobody has fixed it.</div>
-          </div>
-
-          <div class="prob-card" style="border-left:3px solid var(--orange);">
-            <div class="prob-num" style="color:var(--orange);">3 weeks</div>
-            <div class="prob-note">average lag before a capacity crunch is visible</div>
-            <div class="prob-body">The GRIND bottleneck that kills your W14 delivery was visible in the W11 data. But nobody was looking three weeks ahead. The ERP records what happened. It does not warn what is coming.</div>
-          </div>
-
-          <div class="prob-card" style="border-left:3px solid var(--amber);">
-            <div class="prob-num" style="color:var(--amber);">40%</div>
-            <div class="prob-note">of setup time is theoretically recoverable</div>
-            <div class="prob-body">Your planner knows the Cornell shaft and the Belmont shaft are the same family. Under Monday morning pressure with 18 open orders that connection gets missed. Every week.</div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Three Modules ────────────────────────── -->
-    <div class="ov-modules">
-      <div class="container">
-        <h2 class="ov-mod-head">Three modules. One system.</h2>
-        <p class="ov-mod-sub">An intelligence layer above your existing ERP that makes it smarter.</p>
-
-        <!-- Module 0 — full width -->
-        <div class="mod-card mod-card-full" style="border-top:3px solid var(--amber);">
-          <div class="mod0-inner">
-
-            <div>
-              <div class="mod-eyebrow" style="color:var(--amber);">MODULE 0</div>
-              <div class="mod-title">Canonical Foundation</div>
-              <div class="mod-sub">Runs before every weekly planning meeting</div>
-              <div class="mod-body">Before Torq can help you plan it needs to understand your shop completely. Module 0 reads every open work order, every routing operation, every operator record, and every machine status. It creates a locked versioned snapshot of your shop reality — the canonical truth layer — that every other module builds on.</div>
-              <ul class="mod-proofs">
-                <li>Ingests ERP exports — no API needed</li>
-                <li>Flags data gaps explicitly</li>
-                <li>Locks data model before planning begins</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="dataflow">
-                <div class="df-box" style="background:var(--surface3);border:1px solid var(--b3);">
-                  <div class="df-box-title" style="color:var(--t2);">ERP Data</div>
-                  <div class="df-box-sub">Work orders · Routing · Operators</div>
-                </div>
-                <div class="df-arrow"></div>
-                <div class="df-box" style="background:var(--amber-08);border:1px solid var(--amber-25);">
-                  <div class="df-box-title" style="color:var(--amber);">Module 0</div>
-                  <div class="df-box-sub">Normalise · Validate · Lock</div>
-                </div>
-                <div class="df-arrow"></div>
-                <div class="df-box" style="background:var(--teal-08);border:1px solid rgba(15,184,150,0.25);">
-                  <div class="df-box-title" style="color:var(--teal);">Canonical Truth Layer</div>
-                  <div class="df-box-sub">Frozen · Versioned · Ready</div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Modules 1 and Same/Similar -->
-        <div class="grid-2col-equal">
-
-          <div class="mod-card" style="border-top:3px solid var(--teal);">
-            <div class="mod-eyebrow" style="color:var(--teal);">MODULE 1</div>
-            <div class="mod-title">Weekly Review Pack</div>
-            <div class="mod-sub">Post-week actuals · Forward planning</div>
-            <div class="mod-body">Every Friday the plan meets reality. Module 1 compares what was scheduled against what happened, surfaces every deviation, and builds the forward view. The planner arrives at Monday meeting with the analysis already done.</div>
-            <div class="mod-timeline">
-              <div class="tl-pill">W12 Actuals</div>
-              <div class="tl-conn"></div>
-              <div class="tl-pill tl-current">This Week</div>
-              <div class="tl-conn"></div>
-              <div class="tl-pill">W13–W15 Forecast</div>
-            </div>
-            <ul class="mod-proofs">
-              <li>Prior week vs plan comparison</li>
-              <li>Setup overrun root cause visibility</li>
-              <li>3-week capacity load forecast</li>
-            </ul>
-          </div>
-
-          <div class="mod-card" style="border-top:3px solid var(--blue);">
-            <div class="mod-eyebrow" style="color:var(--blue);">SAME/SIMILAR</div>
-            <div class="mod-title">Setup Intelligence</div>
-            <div class="mod-sub">Router-based · All jobs scored weekly</div>
-            <div class="mod-body">Every job has a routing — a sequence of operations. Jobs with similar routings can share setups. Torq scores every possible pairing every week and surfaces the ones worth batching with the exact saving in hours.</div>
-            <div class="ss-visual">
-              <div class="ss-pair-row">
-                <span class="badge badge-amber">T24-SHAFT</span>
-                <div class="ss-line"></div>
-                <span class="ss-pct">91%</span>
-                <div class="ss-line"></div>
-                <span class="badge badge-amber">T24-SHAFT</span>
-              </div>
-              <div class="ss-saving">Setup saving: 1.0 hr at LATHE-A</div>
-            </div>
-            <ul class="mod-proofs">
-              <li>Scores all pairs not just obvious ones</li>
-              <li>Shows saving in hours and dollars</li>
-              <li>Updates every week with new orders</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Weekly Rhythm Diagram ─────────────────── -->
-    <div class="ov-rhythm-outer">
-      <div class="container">
-        <div class="ov-rhythm-card">
-          <div class="rhythm-head">The weekly rhythm</div>
-          <div class="rhythm-flow">
-            <div class="rhythm-step">
-              <div class="rhythm-time">Sunday Night</div>
-              <div class="rhythm-action">New orders arrive</div>
-            </div>
-            <div class="rhythm-sep" aria-hidden="true">→</div>
-            <div class="rhythm-step">
-              <div class="rhythm-time">Mon 07:00</div>
-              <div class="rhythm-action">Module 0 runs, ERP locked</div>
-            </div>
-            <div class="rhythm-sep" aria-hidden="true">→</div>
-            <div class="rhythm-step">
-              <div class="rhythm-time">Mon 07:06</div>
-              <div class="rhythm-action">Same/Similar scores, pairs found</div>
-            </div>
-            <div class="rhythm-sep" aria-hidden="true">→</div>
-            <div class="rhythm-step">
-              <div class="rhythm-time">Mon 07:45</div>
-              <div class="rhythm-action">Module 1 complete, pack ready</div>
-            </div>
-            <div class="rhythm-sep" aria-hidden="true">→</div>
-            <div class="rhythm-step rhythm-final">
-              <div class="rhythm-time">Mon 08:00</div>
-              <div class="rhythm-action">Floor meeting — human decides</div>
-            </div>
-          </div>
-          <div class="rhythm-note">Modules 0 and Same/Similar run automatically. Every decision remains with the planner.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Transition to Demo ────────────────────── -->
-    <div class="ov-transition">
-      <div class="container">
-        <h2 class="ov-trans-head">See it run on a real Monday morning.</h2>
-        <p class="ov-trans-sub">PrecisionWorks CNC. 10 operators. 8 work centres. 22 open orders. MILL-B down.<br>4 new orders arrived Sunday night.</p>
-        <button class="btn-primary" onclick="scrollToSection('section-landing')">PERSONALISE YOUR RESULTS →</button>
-      </div>
-    </div>
-
-  </section>
-
-  <section id="section-landing" class="dot-grid" data-nav-label="Landing">
-
-    <!-- ── Impact Numbers ───────────────────────── -->
-    <div class="landing-impact">
-      <div class="container">
-        <div class="landing-impact-head">
-          <div class="eyebrow">WHAT TORQ FOUND THIS WEEK</div>
-        </div>
-        <div class="grid-3col">
-
-          <div class="impact-card accent-amber">
-            <div class="lm-num" id="lm-hours" style="color:var(--amber);">0</div>
-            <div class="lm-unit">hrs</div>
-            <div class="lm-label">setup time recovered this week</div>
-            <div class="lm-sub" id="lm-sub-hours">from 22 work orders · PrecisionWorks CNC</div>
-          </div>
-
-          <div class="impact-card accent-teal">
-            <div class="lm-num" id="lm-weekly" style="color:var(--teal);">$0</div>
-            <div class="lm-unit">this week</div>
-            <div class="lm-label">recoverable value</div>
-            <div class="lm-sub" id="lm-sub-weekly">at $178 per shop hour</div>
-          </div>
-
-          <div class="impact-card accent-blue">
-            <div class="lm-num" id="lm-annual" style="color:var(--blue);">$0</div>
-            <div class="lm-unit">per year</div>
-            <div class="lm-label">annualised impact</div>
-            <div class="lm-sub">before overtime savings factored in</div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Before/After + What this is not ─────── -->
-    <div class="container landing-ba">
-      <div class="grid-2col-equal">
-
-        <!-- Left: What changes -->
-        <div>
-          <h2 class="ba-col-head">What changes on Monday morning</h2>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Manual scheduling — 2–3 hours</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> AI-assisted plan — 8 minutes</div>
-            <div class="ba-context">From ERP export to actionable schedule</div>
-          </div>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Setup savings hidden in ERP totals</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> Every saving surfaced and quantified</div>
-            <div class="ba-context">Same/Similar scores all job pairs weekly</div>
-          </div>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> W14 crunch discovered Wednesday</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> W14 risk flagged Monday morning</div>
-            <div class="ba-context">3-week load forecast always visible</div>
-          </div>
-
-          <div class="ba-row">
-            <div class="ba-line ba-before"><span class="badge badge-red">Before</span> Knowledge walks out when Dave retires</div>
-            <div class="ba-line ba-after"><span class="badge badge-teal">After</span> Decisions recorded and reusable</div>
-            <div class="ba-context">Institutional memory in the system</div>
-          </div>
-        </div>
-
-        <!-- Right: What this is not -->
-        <div>
-          <h2 class="ba-col-head">What this is not</h2>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a scheduling autopilot</div>
-            <div class="not-body">Every decision stays with your planner</div>
-          </div>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not another ERP module</div>
-            <div class="not-body">Works above your existing Global Shop Systems</div>
-          </div>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a 6-month implementation</div>
-            <div class="not-body">First weekly review pack in under one week</div>
-          </div>
-
-          <div class="not-row">
-            <div class="not-title"><span class="not-x" aria-hidden="true"></span>Not a black box</div>
-            <div class="not-body">Every recommendation shows its reasoning</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ── Shop Profile Form ─────────────────────── -->
     <div class="container">
-      <div class="landing-profile-wrap">
-        <h2 class="profile-heading">Personalise your results</h2>
-        <p class="profile-sub">30 seconds. We calculate your specific numbers.</p>
+      <div class="hero-content">
 
-        <div class="profile-inputs">
-          <div class="profile-field">
-            <label for="prof-size">Shop size</label>
-            <div class="select-wrap">
-              <select id="prof-size">
-                <option value="5-10">5–10 operators</option>
-                <option value="11-20">11–20 operators</option>
-                <option value="21-40">21–40 operators</option>
-                <option value="40+">40+ operators</option>
-              </select>
-            </div>
-          </div>
+        <div class="hero-eyebrow">Manufacturing Intelligence</div>
 
-          <div class="profile-field">
-            <label for="prof-wc">Work centres</label>
-            <div class="select-wrap">
-              <select id="prof-wc">
-                <option value="4-6">4–6 machines</option>
-                <option value="7-10" selected>7–10 machines</option>
-                <option value="11-15">11–15 machines</option>
-                <option value="16+">16+ machines</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="profile-field">
-            <label for="prof-wo">Weekly work orders</label>
-            <div class="select-wrap">
-              <select id="prof-wo">
-                <option value="10-20">10–20 WOs</option>
-                <option value="21-40">21–40 WOs</option>
-                <option value="41-60">41–60 WOs</option>
-                <option value="60+">60+ WOs</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="profile-field">
-            <label for="prof-rate">Shop rate $/hr</label>
-            <input type="number" id="prof-rate" placeholder="178" min="50" max="500" value="178">
-          </div>
+        <div class="hero-headline">
+          <span class="hero-l1">We build the</span>
+          <span class="hero-l2">AI intelligence layer</span>
+          <span class="hero-l2">for CNC job shops.</span>
         </div>
 
-        <div class="profile-actions">
-          <button class="btn-primary" id="btn-start-demo">START THE DEMO →</button>
-          <button class="btn-skip" id="btn-skip-profile">Skip — use demo defaults</button>
-        </div>
-      </div>
-    </div>
+        <p class="hero-sub">
+          CNC shops run on tribal knowledge and one experienced planner
+          holding everything together. Torq gives that planner a
+          structured memory — capturing decisions, surfacing patterns,
+          and flagging risks before they become problems.
+        </p>
 
-    <!-- ── Credibility Bar ───────────────────────── -->
-    <div class="landing-cred">
-      <div class="landing-cred-inner" id="cred-bar-text">
-        22 Work Orders · 18 Engineering Drawings · 10 Operators · 8 Work Centres · 3 Modules
+        <div class="hero-number-wrap">
+          <div class="hero-number">$76,827</div>
+          <div class="hero-number-label">average recoverable per year per shop</div>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn-primary" href="demo.html">RUN THE DEMO →</a>
+          <a class="btn-ghost" href="#modules">See how it works</a>
+        </div>
+
       </div>
     </div>
 
   </section>
 
-  <section id="section-act1" class="act1-bg" data-nav-label="Act 1">
-
-    <!-- Act header bar -->
-    <div class="act-header">
-      <div class="act-header-inner">
-        <span class="act-counter">01 / 05</span>
-        <span class="act-hdot" aria-hidden="true">·</span>
-        <span class="act-title-label">Monday Morning</span>
-        <span class="act-time-label">~5 min</span>
-      </div>
-    </div>
-
-    <!-- Main two-column content -->
-    <div class="container" style="padding:48px 48px 0;">
-      <div class="grid-2col" style="align-items:start;">
-
-        <!-- ── LEFT: Shop Status ──────────────── -->
-        <div>
-          <h2 class="act-col-head">Shop Status — Monday 07:04 AM</h2>
-
-          <!-- Machine grid — built by JS from MACHINES -->
-          <div class="machine-grid" id="machine-grid"></div>
-
-          <!-- Operator table -->
-          <div class="act-sub-head">Operators</div>
-          <div class="op-table-wrap">
-            <table class="data-table op-table">
-              <thead>
-                <tr>
-                  <th>Name / Role</th>
-                  <th>WC</th>
-                  <th>Status</th>
-                  <th>Load</th>
-                </tr>
-              </thead>
-              <tbody id="op-tbody"></tbody>
-            </table>
-          </div>
-
-          <!-- Carry-forward alert -->
-          <div class="carry-alert" id="carry-alert"></div>
-        </div>
-
-        <!-- ── RIGHT: Sunday Night Inbox ─────── -->
-        <div>
-          <h2 class="act-col-head">Sunday Night Inbox</h2>
-          <!-- Email cards — built by JS from NEW_ORDERS -->
-          <div id="email-cards"></div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Full-width pulsing alert bar -->
-    <div class="act1-alert-bar">
-      <div class="act1-alert-inner">
-        <div class="alert-pulse" aria-hidden="true"></div>
-        <span class="act1-alert-text" id="act1-alert-text">
-          Floor meeting in 54 minutes · 4 new orders · 18 jobs in progress · MILL-B still down
-        </span>
-      </div>
-    </div>
-
-    <!-- Next button -->
+  <!-- ════════════════════════════════════
+       SECTION 2 — THE PROBLEM
+  ════════════════════════════════════ -->
+  <section id="problem">
     <div class="container">
-      <div class="section-footer" style="padding-bottom:48px;">
-        <button class="btn-primary" onclick="scrollToSection('section-act2')">
-          SEE THE NEW ORDERS ARRIVE →
-        </button>
-      </div>
-    </div>
 
+      <div class="section-eyebrow reveal">The problem</div>
+      <h2 class="section-heading reveal">
+        The scheduling problem every CNC shop has.<br>
+        And nobody talks about.
+      </h2>
+
+      <div class="problem-grid">
+
+        <div class="prob-card reveal">
+          <div class="prob-num">73%</div>
+          <div class="prob-note">of scheduling decisions never recorded</div>
+          <div class="prob-body">
+            When your best planner goes on leave the shop slows down.
+            Not because the machines stopped — because the knowledge
+            that runs them is in one person's head. Every shop knows
+            this. Nobody has fixed it.
+          </div>
+        </div>
+
+        <div class="prob-card reveal reveal-d1">
+          <div class="prob-num">3 weeks</div>
+          <div class="prob-note">average lag before a capacity crunch is visible</div>
+          <div class="prob-body">
+            The GRIND bottleneck that kills your W14 delivery was
+            visible in the W11 data. But nobody was looking three
+            weeks ahead. The ERP records what happened. It does not
+            warn what is coming.
+          </div>
+        </div>
+
+        <div class="prob-card reveal reveal-d2">
+          <div class="prob-num">40%</div>
+          <div class="prob-note">of setup time is theoretically recoverable</div>
+          <div class="prob-body">
+            Your planner knows the Cornell shaft and the Belmont
+            shaft are the same family. Under Monday morning pressure
+            with 18 open orders that connection gets missed.
+            Every week.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
   </section>
 
-  <section id="section-act2" data-nav-label="Act 2" style="background:var(--bg2);">
-
-    <!-- Act header bar -->
-    <div class="act-header">
-      <div class="act-header-inner">
-        <span class="act-counter">02 / 05</span>
-        <span class="act-hdot" aria-hidden="true">·</span>
-        <span class="act-title-label">Data Ingestion</span>
-        <span class="act-time-label">~4 min</span>
-      </div>
-    </div>
-
-    <!-- Main two-column content -->
-    <div class="container" style="padding:48px 48px 0;">
-      <div class="grid-2col-52" style="align-items:start;gap:28px;">
-
-        <!-- ── LEFT: Drawing viewer ───────────── -->
-        <div>
-          <div class="act-col-head">Drawing Analysis</div>
-
-          <div class="dv-frame" id="dv-frame">
-            <img id="dv-img"
-                 src="./drawings/drawing_shaft_T24-16600C.svg"
-                 alt="Engineering drawing"
-                 style="width:100%;height:100%;object-fit:contain;display:block;">
-
-            <!-- Amber scan line -->
-            <div class="dv-scanline" id="dv-scanline"></div>
-
-            <!-- Annotation tags — text updated by JS per tab -->
-            <div class="dv-tag dv-tag-amber" id="tag-material"
-                 style="top:8%;right:6%;">MATERIAL: 4140 HT</div>
-            <div class="dv-tag dv-tag-amber" id="tag-family"
-                 style="top:8%;left:6%;">FAMILY: T24-SHAFT</div>
-            <div class="dv-tag dv-tag-blue"  id="tag-dim"
-                 style="top:42%;left:50%;transform:translateX(-50%);">Ø38.100 ±0.005 CRITICAL</div>
-            <div class="dv-tag dv-tag-teal"  id="tag-route"
-                 style="bottom:6%;left:50%;transform:translateX(-50%);">SAW → LATHE-A → GRIND → INSPECT</div>
-          </div>
-
-          <!-- Tab row: built by JS from NEW_ORDERS -->
-          <div class="dv-tabs" id="dv-tabs"></div>
-        </div>
-
-        <!-- ── RIGHT: Terminal ───────────────── -->
-        <div>
-          <div class="act-col-head">Canonical Object Builder</div>
-
-          <div class="terminal">
-            <div class="term-chrome">
-              <div class="term-dots" aria-hidden="true">
-                <span class="term-dot term-dot-red"></span>
-                <span class="term-dot term-dot-amber"></span>
-                <span class="term-dot term-dot-teal"></span>
-              </div>
-              <div class="term-title">canonical-object-builder.sh</div>
-            </div>
-            <div class="term-content">
-              <div id="term-lines"></div>
-              <span class="term-cursor" id="term-cursor" aria-hidden="true">|</span>
-              <div style="margin-top:14px;">
-                <button class="btn-ghost"
-                        id="btn-see-matches"
-                        style="display:none;"
-                        onclick="scrollToSection('section-act3')">
-                  SEE SIMILARITY MATCHES →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Next button -->
+  <!-- ════════════════════════════════════
+       SECTION 3 — THREE MODULES
+  ════════════════════════════════════ -->
+  <section id="modules">
     <div class="container">
-      <div class="section-footer" style="padding-bottom:48px;">
-        <button class="btn-primary" onclick="scrollToSection('section-act3')">
-          RUN SAME/SIMILAR ANALYSIS →
-        </button>
-      </div>
-    </div>
 
+      <div class="section-eyebrow reveal">How it works</div>
+      <h2 class="section-heading reveal">Three modules. One system.</h2>
+
+      <div class="modules-grid">
+
+        <div class="mod-card reveal">
+          <div class="mod-label">Module 0</div>
+          <div class="mod-title">Canonical Foundation</div>
+          <div class="mod-timing">Runs before every planning meeting</div>
+          <div class="mod-divider"></div>
+          <div class="mod-body">
+            Before Torq can help you plan it needs to understand your
+            shop completely. Module 0 reads every open work order, every
+            routing, every operator record, and every machine status.
+            It creates a locked versioned snapshot — the canonical truth
+            layer — that every other module builds on.
+          </div>
+          <ul class="mod-proofs">
+            <li>Ingests ERP exports — no API needed</li>
+            <li>Flags data gaps explicitly before planning starts</li>
+            <li>Locks data model so the plan has a stable foundation</li>
+          </ul>
+        </div>
+
+        <div class="mod-card reveal reveal-d1">
+          <div class="mod-label">Module 1</div>
+          <div class="mod-title">Weekly Review Pack</div>
+          <div class="mod-timing">Prior week actuals · 3-week forward view</div>
+          <div class="mod-divider"></div>
+          <div class="mod-body">
+            Every Friday the plan meets reality. Module 1 compares what
+            was scheduled against what happened, surfaces every deviation
+            with root cause, and builds the forward capacity view so the
+            planner arrives at Monday's meeting with the analysis
+            already done.
+          </div>
+          <ul class="mod-proofs">
+            <li>Prior week vs plan with variance and root cause</li>
+            <li>Setup overrun breakdown by operator and work centre</li>
+            <li>3-week capacity load forecast with risk flags</li>
+          </ul>
+        </div>
+
+        <div class="mod-card reveal reveal-d2">
+          <div class="mod-label">Same / Similar</div>
+          <div class="mod-title">Setup Intelligence</div>
+          <div class="mod-timing">Every job scored against every other job</div>
+          <div class="mod-divider"></div>
+          <div class="mod-body">
+            Jobs with similar routings can share setups. Torq scores every
+            possible pairing every week and surfaces the ones worth
+            batching — with the exact saving in hours and dollars. Not just
+            the obvious pairs. All of them.
+          </div>
+          <ul class="mod-proofs">
+            <li>Scores all combinations not just obvious matches</li>
+            <li>Saving shown in hours, dollars, and work centre</li>
+            <li>Updates every week as new orders arrive</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
   </section>
 
-  <section id="section-act3" data-nav-label="Act 3" style="background:var(--bg);">
-
-    <!-- Act header bar -->
-    <div class="act-header">
-      <div class="act-header-inner">
-        <span class="act-counter">03 / 05</span>
-        <span class="act-hdot" aria-hidden="true">·</span>
-        <span class="act-title-label">Same/Similar Match</span>
-        <span class="act-time-label">~3 min</span>
-      </div>
-    </div>
-
-    <!-- PART SELECTOR TABS -->
-    <div id="act3-tabs" style="background:var(--surface);border-bottom:1px solid var(--b2);">
-      <div class="container" style="padding:0 48px;">
-        <div class="dv-tabs" style="border:none;border-radius:0;height:40px;background:transparent;"></div>
-      </div>
-    </div>
-
-    <!-- SECTION A — THE MATCH -->
-    <div class="container" style="padding:48px 48px 0;">
-      <div style="text-align:center;margin-bottom:36px;">
-        <div style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:10px;">HIGHEST MATCH THIS WEEK</div>
-        <div id="act3-heading" style="font-family:var(--sans);font-size:28px;font-weight:700;color:var(--t1);margin-bottom:10px;">Score 91% &mdash; T24-SHAFT Family</div>
-        <div id="act3-sub" style="font-family:var(--mono);font-size:13px;color:var(--t2);">WO-4001 in progress &nbsp;&mdash;&nbsp; WO-NEW-001 arrived Sunday</div>
-      </div>
-
-      <!-- Three-column match grid -->
-      <div class="act3-match-grid">
-
-        <!-- LEFT DRAWING -->
-        <div>
-          <div class="act3-draw-wrap">
-            <img id="act3-img-left"
-                 src="./drawings/drawing_shaft_T24-16585C.svg"
-                 alt="WO-4001 engineering drawing"
-                 style="width:100%;height:100%;object-fit:contain;display:block;">
-            <div class="oz-zone oz-material" id="oz-mat-left"><span class="oz-pill oz-teal">4140 HT</span></div>
-            <div class="oz-zone oz-journal"  id="oz-jnl-left"><span class="oz-pill oz-blue">Ø38.100 JOURNAL</span></div>
-            <div class="oz-zone oz-route"    id="oz-rte-left"><span class="oz-pill oz-amber">SAW → LATHE-A → GRIND</span></div>
-          </div>
-          <div class="act3-draw-label" id="act3-label-left">
-            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--amber);">WO-4001</span>
-            <span style="font-family:var(--mono);font-size:10px;color:var(--t3);">T24-SHAFT</span>
-            <span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--amber-15);color:var(--amber);border-radius:var(--r4);border:1px solid var(--amber-40);">IN PROGRESS</span>
-          </div>
-        </div>
-
-        <!-- CENTRE SCORE COLUMN -->
-        <div class="act3-score-col">
-          <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.10em;text-transform:uppercase;color:var(--t3);text-align:center;">SIMILARITY SCORE</div>
-          <div class="score-arc-wrap">
-            <svg viewBox="0 0 100 100" width="120" height="120" aria-hidden="true">
-              <circle cx="50" cy="50" r="40"
-                      fill="none" stroke="var(--b3)" stroke-width="3"/>
-              <circle id="act3-arc-fill" cx="50" cy="50" r="40"
-                      fill="none"
-                      stroke="var(--amber)" stroke-width="4"
-                      stroke-linecap="round"
-                      stroke-dasharray="251.2"
-                      stroke-dashoffset="251.2"
-                      style="transform-origin:50px 50px;transform:rotate(-90deg);"/>
-            </svg>
-            <div class="score-arc-counter" id="act3-arc-counter">0%</div>
-          </div>
-          <div class="match-pill" id="pill-material">
-            <span class="oz-pill oz-teal">MATERIAL MATCH</span>
-          </div>
-          <div class="match-pill" id="pill-route">
-            <span class="oz-pill oz-amber">ROUTE IDENTICAL</span>
-          </div>
-          <div class="match-pill" id="pill-wc">
-            <span class="oz-pill oz-blue">WC FAMILY MATCH</span>
-          </div>
-          <div id="act3-score-saving" style="font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center;line-height:1.6;margin-top:4px;">
-            1.0 hr setup saving identified
-          </div>
-        </div>
-
-        <!-- RIGHT DRAWING -->
-        <div>
-          <div class="act3-draw-wrap">
-            <img id="act3-img-right"
-                 src="./drawings/drawing_shaft_T24-16600C.svg"
-                 alt="WO-NEW-001 engineering drawing"
-                 style="width:100%;height:100%;object-fit:contain;display:block;">
-            <div class="oz-zone oz-material" id="oz-mat-right"><span class="oz-pill oz-teal">4140 HT</span></div>
-            <div class="oz-zone oz-journal"  id="oz-jnl-right"><span class="oz-pill oz-blue">Ø38.100 JOURNAL</span></div>
-            <div class="oz-zone oz-route"    id="oz-rte-right"><span class="oz-pill oz-amber">SAW → LATHE-A → GRIND</span></div>
-          </div>
-          <div class="act3-draw-label" id="act3-label-right">
-            <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal);">WO-NEW-001</span>
-            <span style="font-family:var(--mono);font-size:10px;color:var(--t3);">T24-SHAFT</span>
-            <span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--teal-08);color:var(--teal);border-radius:var(--r4);border:1px solid rgba(15,184,150,0.30);">NEW ORDER</span>
-          </div>
-        </div>
-
-      </div><!-- /act3-match-grid -->
-    </div><!-- /Section A -->
-
-    <!-- SECTION B — THE SAVING -->
-    <div class="container" style="padding:44px 48px 0;">
-      <div class="act-col-head" style="margin-bottom:20px;">Setup Time Comparison</div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px;">
-
-        <!-- WITHOUT TORQ -->
-        <div id="act3-panel-without" class="save-panel save-panel-red">
-          <div class="save-panel-head" style="color:var(--red);">WITHOUT TORQ</div>
-          <div class="save-row">
-            <span>Setup WO-4001 &nbsp;<span style="color:var(--t3);">LATHE-A</span></span>
-            <span>1.50 hrs</span>
-          </div>
-          <div class="save-row">
-            <span>Setup WO-NEW-001 &nbsp;<span style="color:var(--t3);">LATHE-A</span></span>
-            <span>1.50 hrs</span>
-          </div>
-          <div class="save-total" style="color:var(--red);">
-            <span>TOTAL</span><span>3.00 hrs</span>
-          </div>
-        </div>
-
-        <!-- WITH TORQ BATCHED -->
-        <div id="act3-panel-with" class="save-panel save-panel-teal">
-          <div class="save-panel-head" style="color:var(--teal);">WITH TORQ — BATCHED</div>
-          <div class="save-row">
-            <span>Setup WO-4001 &nbsp;<span style="color:var(--t3);">LATHE-A</span></span>
-            <span>1.50 hrs</span>
-          </div>
-          <div class="save-row">
-            <span>Reuse setup WO-NEW-001</span>
-            <span style="color:var(--teal);">0.50 hrs</span>
-          </div>
-          <div class="save-total" style="color:var(--teal);">
-            <span>TOTAL</span><span>2.00 hrs</span>
-          </div>
-          <div class="save-delta">SAVING 1.00 hr</div>
-        </div>
-
-      </div>
-
-      <!-- CASCADE — all families this week -->
-      <div class="act-col-head" style="margin-bottom:16px;">All Setup Savings This Week</div>
-      <div id="act3-cascade"></div>
-    </div><!-- /Section B -->
-
-    <!-- SECTION C — ALL MATCHES TABLE -->
-    <div class="container" style="padding:44px 48px 0;">
-      <div class="act-col-head" style="margin-bottom:16px;">All Scored Pairs</div>
-      <div class="matches-table-wrap">
-        <table style="width:100%;border-collapse:collapse;font-size:12px;font-family:var(--mono);">
-          <thead>
-            <tr style="background:var(--surface3);border-bottom:1px solid var(--b2);">
-              <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--t3);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">PART A</th>
-              <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--t3);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">PART B</th>
-              <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--t3);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">FAMILY</th>
-              <th style="padding:10px 14px;text-align:left;font-weight:600;color:var(--t3);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">SCORE</th>
-              <th style="padding:10px 14px;text-align:right;font-weight:600;color:var(--t3);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;">SAVING</th>
-            </tr>
-          </thead>
-          <tbody id="act3-matches-tbody"></tbody>
-          <tfoot>
-            <tr style="background:var(--amber-08);border-top:1px solid var(--b2);">
-              <td id="act3-tfoot-label" colspan="4" style="padding:10px 14px;font-weight:600;color:var(--t1);">TOTAL &nbsp;<span style="color:var(--t3);font-weight:400;">10 pairs scored</span></td>
-              <td id="act3-tfoot-total" style="padding:10px 14px;text-align:right;font-weight:700;color:var(--amber);">8.3 hrs &nbsp;<span style="color:var(--t3);font-weight:400;">$1,477</span></td>
-            </tr>
-          </tfoot>
-        </table>
-      </div>
-    </div><!-- /Section C -->
-
-    <!-- Next button -->
-    <div class="container">
-      <div class="section-footer" style="padding-bottom:48px;">
-        <button class="btn-primary" onclick="scrollToSection('section-act4')">
-          SEE HOW THE MODULES WORK →
-        </button>
-      </div>
-    </div>
-
-  </section>
-
-  <section id="section-act4" data-nav-label="Act 4" style="background:var(--bg2);">
-
-    <!-- Act header bar -->
-    <div class="act-header">
-      <div class="act-header-inner">
-        <span class="act-counter">04 / 05</span>
-        <span class="act-hdot" aria-hidden="true">·</span>
-        <span class="act-title-label">Three Modules</span>
-        <span class="act-time-label">~2 min</span>
-      </div>
-    </div>
-
-    <div class="container" style="padding:48px 48px 0;">
-
-      <div style="margin-bottom:36px;">
-        <div style="font-family:var(--sans);font-size:28px;font-weight:700;color:var(--t1);margin-bottom:8px;">How Torq works.</div>
-        <div style="font-family:var(--mono);font-size:13px;color:var(--t2);">Three modules. Automatic inputs. Human decisions.</div>
-      </div>
-
-      <!-- Three module cards -->
-      <div class="mod-cards-grid">
-
-        <!-- MODULE 0 -->
-        <div class="module-card module-card-amber">
-          <div class="mod-card-head">
-            <div>
-              <div style="font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.10em;text-transform:uppercase;margin-bottom:4px;">MODULE 0</div>
-              <div class="mod-card-name">Data Foundation</div>
-            </div>
-            <div class="mod-badge mod-badge-green">COMPLETED <span style="font-family:var(--sans);font-weight:400;">07:06 AM</span></div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="mod-metric" id="m0-wo-count"><div class="mod-metric-dot"></div>22 Work Orders locked</div>
-            <div class="mod-metric" id="m0-ops-wcs"><div class="mod-metric-dot"></div>10 Operators &nbsp;·&nbsp; 8 Work Centres</div>
-            <div class="mod-metric"><div class="mod-metric-dot"></div>0 data conflicts found</div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <button class="expand-toggle" id="m0-toggle" onclick="toggleExpand('m0-panel','m0-toggle')">
-            VIEW 5 WORKFLOW STEPS ↓
-          </button>
-          <div class="expand-panel" id="m0-panel">
-            <div class="step-list">
-              <div class="step-item">System Initialisation</div>
-              <div class="step-item">Canonical Schema Definition</div>
-              <div class="step-item">ERP Ingestion and Normalisation</div>
-              <div class="step-item">Data Integrity and Blind Spots</div>
-              <div class="step-item">Stability Declaration</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 1 -->
-        <div class="module-card module-card-teal">
-          <div class="mod-card-head">
-            <div>
-              <div style="font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.10em;text-transform:uppercase;margin-bottom:4px;">MODULE 1</div>
-              <div class="mod-card-name">Schedule Intelligence</div>
-            </div>
-            <div class="mod-badge mod-badge-amber"><div class="pulse-dot"></div>RUNNING</div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="mod-metric" id="m1-overruns"><div class="mod-metric-dot"></div>3 setup overruns detected in W12</div>
-            <div class="mod-metric" id="m1-grind-risk"><div class="mod-metric-dot"></div>W14 GRIND risk 87% flagged</div>
-            <div class="mod-metric" id="m1-carry"><div class="mod-metric-dot"></div>5 carry-forward jobs identified</div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <!-- Mini load chart -->
-          <div style="font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px;">Work Centre Load Forecast</div>
-          <div class="mlc-wrap">
-            <table class="mlc-table">
-              <thead>
-                <tr>
-                  <th class="mlc-th" style="text-align:left;"></th>
-                  <th class="mlc-th">W13</th>
-                  <th class="mlc-th">W14</th>
-                  <th class="mlc-th">W15</th>
-                </tr>
-              </thead>
-              <tbody id="mlc-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- MODULE SS -->
-        <div class="module-card module-card-blue">
-          <div class="mod-card-head">
-            <div>
-              <div style="font-family:var(--mono);font-size:9px;color:var(--t3);letter-spacing:0.10em;text-transform:uppercase;margin-bottom:4px;">MODULE SS</div>
-              <div class="mod-card-name">Same/Similar</div>
-            </div>
-            <div class="mod-badge mod-badge-green">COMPLETE</div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <!-- Similarity matrix -->
-          <div style="font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--t3);margin-bottom:6px;">Family Match Matrix</div>
-          <div class="sim-matrix">
-            <!-- Header row -->
-            <div class="sim-header-cell"></div>
-            <div class="sim-header-cell">T24</div>
-            <div class="sim-header-cell">F55</div>
-            <div class="sim-header-cell">S12</div>
-            <div class="sim-header-cell">H88</div>
-            <!-- T24 row -->
-            <div class="sim-row-label">T24</div>
-            <div class="sim-cell sim-cell-match">91%</div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <!-- F55 row -->
-            <div class="sim-row-label">F55</div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-match">88%</div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <!-- S12 row -->
-            <div class="sim-row-label">S12</div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-match">93%</div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <!-- H88 row -->
-            <div class="sim-row-label">H88</div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-empty"></div>
-            <div class="sim-cell sim-cell-diag">68%</div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <div style="display:flex;flex-direction:column;gap:6px;">
-            <div class="mod-metric" id="mss-pairs"><div class="mod-metric-dot"></div>8 similarity pairs identified</div>
-            <div class="mod-metric" id="mss-lathe"><div class="mod-metric-dot"></div>3.9 hrs saved at LATHE-A</div>
-            <div class="mod-metric" id="mss-grind"><div class="mod-metric-dot"></div>2.4 hrs saved at GRIND</div>
-          </div>
-
-          <div class="mod-divider"></div>
-
-          <div class="mod-ss-total" id="mss-total">8.3 hrs = $1,477</div>
-          <div class="mod-ss-sub" id="mss-sub">this week &nbsp;·&nbsp; $76,827 annualised</div>
-        </div>
-
-      </div><!-- /mod-cards-grid -->
-
-      <p style="font-family:var(--mono);font-size:11px;color:var(--t3);text-align:center;margin:32px 0 0;line-height:1.7;">
-        Modules 0 and Same/Similar run automatically.<br>
-        Every decision remains with the planner.
+  <!-- ════════════════════════════════════
+       SECTION 4 — CREDIBILITY BAR
+  ════════════════════════════════════ -->
+  <section id="credibility">
+    <div class="cred-inner">
+      <p class="cred-text">
+        Built on real shop data.<span class="cred-sep">·</span>
+        22 work orders.<span class="cred-sep">·</span>
+        18 engineering drawings.<span class="cred-sep">·</span>
+        10 operators.<span class="cred-sep">·</span>
+        8 work centres.<span class="cred-sep">·</span>
+        One Monday morning.
       </p>
+    </div>
+  </section>
 
-    </div><!-- /container -->
-
-    <!-- Next button -->
+  <!-- ════════════════════════════════════
+       SECTION 5 — FINAL CTA
+  ════════════════════════════════════ -->
+  <section id="cta">
     <div class="container">
-      <div class="section-footer" style="padding-bottom:48px;">
-        <button class="btn-primary" onclick="scrollToSection('section-act5')">
-          CALCULATE YOUR SAVINGS →
-        </button>
+      <h2 class="cta-heading reveal">
+        See what your Monday looks like with Torq.
+      </h2>
+      <div class="reveal reveal-d1">
+        <a class="btn-primary" href="demo.html">RUN THE DEMO →</a>
+      </div>
+      <div class="cta-footnote reveal reveal-d2">
+        Currently working with HMLV CNC shops in Ontario.
       </div>
     </div>
-
   </section>
 
-  <section id="section-act5" data-nav-label="Act 5"
-           style="background:linear-gradient(to right,var(--amber-08) 0%,transparent 60%),var(--bg);">
-
-    <!-- Act header bar -->
-    <div class="act-header">
-      <div class="act-header-inner">
-        <span class="act-counter">05 / 05</span>
-        <span class="act-hdot" aria-hidden="true">·</span>
-        <span class="act-title-label">Total Impact</span>
-        <span class="act-time-label">~1 min</span>
-      </div>
-    </div>
-
-    <div class="container" style="padding:48px 48px 0;">
-
-      <!-- Before / After table — built by JS -->
-      <table class="ba-table">
-        <thead>
-          <tr>
-            <th class="ba-hdr" style="text-align:left;color:var(--t3);"></th>
-            <th class="ba-hdr" style="text-align:center;color:var(--red);">
-              WITHOUT TORQ<br>
-              <span style="font-weight:400;font-size:10px;color:var(--t3);text-transform:none;letter-spacing:0;">Manual Monday</span>
-            </th>
-            <th class="ba-hdr" style="width:28px;"></th>
-            <th class="ba-hdr" style="text-align:center;color:var(--teal);">
-              WITH TORQ<br>
-              <span style="font-weight:400;font-size:10px;color:var(--t3);text-transform:none;letter-spacing:0;">This Morning</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody id="ba-tbody"></tbody>
-      </table>
-
-      <!-- Annualised count-up -->
-      <div class="act5-annual-wrap">
-        <div style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;">ANNUALISED</div>
-        <div class="act5-annual-num" id="act5-annual-num">$0</div>
-        <div style="font-size:16px;color:var(--t2);margin-top:10px;">per year recoverable</div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--t4);margin-top:8px;">Before a single overtime hour factored in</div>
-      </div>
-
-    </div>
-
-    <!-- Next button -->
-    <div class="container">
-      <div class="section-footer" style="padding-bottom:48px;">
-        <button class="btn-primary" onclick="scrollToSection('section-results')">
-          SEE YOUR RESULTS →
-        </button>
-      </div>
-    </div>
-
-  </section>
-
-  <section id="section-results" data-nav-label="Results" style="background:var(--bg2);">
-
-    <!-- Hero -->
-    <div class="results-hero">
-      <div style="font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;" id="results-eyebrow">RESULTS FOR YOUR SHOP</div>
-      <div style="font-family:var(--sans);font-size:20px;color:var(--t2);margin-bottom:2px;">Based on a shop your size, Torq would recover</div>
-      <div class="results-annual-num" id="results-annual-num">$0</div>
-      <div style="font-size:20px;color:var(--t1);font-weight:600;margin-bottom:10px;">per year</div>
-      <div class="results-annual-sub" style="font-family:var(--mono);font-size:12px;color:var(--t3);" id="results-annual-sub">&nbsp;</div>
-    </div>
-
-    <!-- Metrics 3×2 grid -->
-    <div class="container" style="padding:0 48px 0;">
-      <div class="results-metric-grid" id="results-metric-grid">
-        <div class="results-metric-card rmc-amber">
-          <div class="results-metric-num" id="rm-setup">–</div>
-          <div class="results-metric-label">Setup hours recovered</div>
-          <div class="results-metric-sub">per week</div>
-        </div>
-        <div class="results-metric-card rmc-teal">
-          <div class="results-metric-num" id="rm-weekly">–</div>
-          <div class="results-metric-label">Weekly value recovered</div>
-          <div class="results-metric-sub">at your shop rate</div>
-        </div>
-        <div class="results-metric-card rmc-blue">
-          <div class="results-metric-num" id="rm-ot">–</div>
-          <div class="results-metric-label">Overtime hours avoided</div>
-          <div class="results-metric-sub">per week</div>
-        </div>
-        <div class="results-metric-card rmc-teal">
-          <div class="results-metric-num" id="rm-pairs">–</div>
-          <div class="results-metric-label">Similarity matches found</div>
-          <div class="results-metric-sub">per week</div>
-        </div>
-        <div class="results-metric-card rmc-amber">
-          <div class="results-metric-num" id="rm-fiveyear">–</div>
-          <div class="results-metric-label">5-year potential value</div>
-          <div class="results-metric-sub">no inflation adjustment</div>
-        </div>
-        <div class="results-metric-card rmc-blue">
-          <div class="results-metric-num">&lt; 1 week</div>
-          <div class="results-metric-label">Time to first output</div>
-          <div class="results-metric-sub">from ERP export to pack</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Qualitative benefits 2×2 -->
-    <div class="container" style="padding:48px 48px 0;">
-      <div class="act-col-head" style="margin-bottom:20px;">Beyond the numbers</div>
-      <div class="qual-grid">
-        <div class="qual-card">
-          <div class="qual-icon qi-amber"></div>
-          <div class="qual-title">Institutional memory</div>
-          <div class="qual-body">Every scheduling decision recorded. When Dave retires the logic stays. New planners inherit years of decisions.</div>
-        </div>
-        <div class="qual-card">
-          <div class="qual-icon qi-teal"></div>
-          <div class="qual-title">Risk visibility 3 weeks ahead</div>
-          <div class="qual-body">Bottlenecks flagged before they become crises. No more Thursday surprises.</div>
-        </div>
-        <div class="qual-card">
-          <div class="qual-icon qi-blue"></div>
-          <div class="qual-title">Operator sustainability</div>
-          <div class="qual-body">Cognitive load visible and manageable. Senior operators protected from burnout.</div>
-        </div>
-        <div class="qual-card">
-          <div class="qual-icon qi-orange"></div>
-          <div class="qual-title">Data-driven trade-offs</div>
-          <div class="qual-body">Every scenario quantified. Plan A vs B compared in minutes not meetings.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Cost of status quo -->
-    <div class="container" style="padding:48px 48px 0;">
-      <div class="act-col-head" style="margin-bottom:16px;">What staying manual costs annually</div>
-      <div id="results-csq"></div>
-    </div>
-
-    <!-- CTA -->
-    <div class="container" style="padding:48px 48px 0;">
-      <div class="cta-box">
-        <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--t3);margin-bottom:14px;">NEXT STEP</div>
-        <div style="font-family:var(--sans);font-size:28px;font-weight:700;color:var(--t1);margin-bottom:16px;">See these numbers in your actual data.</div>
-        <div style="font-size:15px;color:var(--t2);line-height:1.7;max-width:500px;margin:0 auto 32px;">
-          20 minutes. A scheduling engineer reviews your ERP export with you.
-          Real jobs. Real numbers. No demo script.
-        </div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-          <a href="mailto:hello@torq.ai"
-             class="btn-primary"
-             style="text-decoration:none;display:inline-block;">
-            TALK TO A SCHEDULING ENGINEER
-          </a>
-          <button class="btn-secondary" id="btn-share" onclick="shareResults()">
-            SHARE THESE RESULTS
-          </button>
-          <div class="share-flash" id="share-flash"></div>
-        </div>
-        <div style="font-family:var(--mono);font-size:11px;color:var(--t4);margin-top:28px;line-height:1.6;">
-          Currently working with HMLV CNC shops.<br>
-          Ontario and Ontario-adjacent markets.
-        </div>
-      </div>
-    </div>
-
-    <!-- Results footer -->
-    <div class="container" style="padding:0 48px 48px;">
-      <div class="results-footer">
-        <div>
-          <div style="font-family:var(--mono);font-size:16px;font-weight:600;color:var(--amber);">TORQ</div>
-          <div style="font-family:var(--mono);font-size:10px;color:var(--t3);margin-top:3px;">Manufacturing Intelligence</div>
-        </div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--t4);text-align:center;">
-          Demo &nbsp;·&nbsp; PrecisionWorks CNC &nbsp;·&nbsp; <span id="results-footer-date"></span>
-        </div>
-        <div style="text-align:right;">
-          <button class="btn-secondary" style="font-size:11px;padding:8px 16px;" onclick="restartDemo()">
-            RESTART DEMO
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </section>
-  </section>
-
-  <!-- ════════════════════════════════════════════
+  <!-- ════════════════════════════════════
        FOOTER
-  ════════════════════════════════════════════ -->
+  ════════════════════════════════════ -->
   <footer id="site-footer">
     <div class="footer-inner">
       <div>
         <div class="footer-brand">TORQ</div>
-        <div class="footer-meta">Manufacturing Intelligence</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--w30);margin-top:4px;
+          text-transform:uppercase;letter-spacing:0.08em;">Manufacturing Intelligence</div>
       </div>
       <div class="footer-note">
-        Demo · PrecisionWorks CNC · W13-2026<br>
-        Currently working with HMLV CNC shops. Ontario and Ontario-adjacent markets.
+        HMLV CNC shops · Ontario and Ontario-adjacent markets
       </div>
     </div>
   </footer>
 
-
-  <!-- ════════════════════════════════════════════
-       JAVASCRIPT
-  ════════════════════════════════════════════ -->
   <script>
     'use strict';
 
-    /* ── Tour State ──────────────────────────────────────── */
-    const tourState = {
-      currentSection: 'section-overview',
-      shopProfile: {
-        shopSize:    '5-10',
-        workCentres: '7-10',
-        weeklyWOs:   '10-20',
-        shopRate:    178
-      },
-      completedSections: [],
-      startTime: null,
-      profileComplete: false
-    };
-
-    /* ── Live clock ──────────────────────────────────────── */
-    (function initClock() {
-      const el = document.getElementById('live-clock');
-      function tick() {
-        const n = new Date();
-        const hh = String(n.getHours()).padStart(2, '0');
-        const mm = String(n.getMinutes()).padStart(2, '0');
-        const ss = String(n.getSeconds()).padStart(2, '0');
-        if (el) el.textContent = hh + ':' + mm + ':' + ss;
-      }
-      tick();
-      setInterval(tick, 1000);
-    })();
-
-    /* ── Nav segment ordering ────────────────────────────── */
-    const NAV_SECTIONS = [
-      'section-overview',
-      'section-landing',
-      'section-act1',
-      'section-act2',
-      'section-act3',
-      'section-act4',
-      'section-act5',
-      'section-results'
-    ];
-
-    /* ── Scroll to section ───────────────────────────────── */
-    function scrollToSection(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    /* ── Nav click handlers ──────────────────────────────── */
-    document.querySelectorAll('.nav-seg').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        scrollToSection(this.dataset.section);
-      });
-    });
-
-    /* ── Update progress nav state ───────────────────────── */
-    function updateNav(activeSectionId) {
-      tourState.currentSection = activeSectionId;
-      const activeIdx = NAV_SECTIONS.indexOf(activeSectionId);
-      if (activeIdx === -1) return;
-
-      document.querySelectorAll('.nav-seg').forEach(function(seg, i) {
-        seg.classList.remove('current', 'completed', 'upcoming');
-        if (i < activeIdx) {
-          seg.classList.add('completed');
-          const sid = NAV_SECTIONS[i];
-          if (!tourState.completedSections.includes(sid)) {
-            tourState.completedSections.push(sid);
-          }
-        } else if (i === activeIdx) {
-          seg.classList.add('current');
-        } else {
-          seg.classList.add('upcoming');
-        }
-      });
-    }
-
-    /* ── IntersectionObserver — progress nav ─────────────── */
-    var _activeSection = 'section-overview';
-    const sectionObserver = new IntersectionObserver(function(entries) {
-      // Pick the most visible intersecting section
-      var best = null;
-      var bestRatio = 0;
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-          bestRatio = entry.intersectionRatio;
-          best = entry.target.id;
-        }
-      });
-      if (best && best !== _activeSection) {
-        _activeSection = best;
-        updateNav(best);
-      }
-    }, {
-      threshold: [0.15, 0.35, 0.5],
-      rootMargin: '-90px 0px -10% 0px'
-    });
-
-    document.querySelectorAll('section[id^="section-"]').forEach(function(sec) {
-      sectionObserver.observe(sec);
-    });
-
-    /* ── IntersectionObserver — utilisation bars ─────────── */
-    const barObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          var bar = entry.target;
-          var pct = parseFloat(bar.dataset.util) || 0;
-          bar.style.width = pct + '%';
-          barObserver.unobserve(bar);
-        }
-      });
-    }, { threshold: 0.1 });
-
-    // Called after sections are built to activate bars
-    function initUtilBars() {
-      document.querySelectorAll('.util-bar-fill:not([data-observed])').forEach(function(bar) {
-        bar.dataset.observed = '1';
-        barObserver.observe(bar);
-      });
-    }
-
-    /* ── Util bar colour helper ──────────────────────────── */
-    function utilClass(pct) {
-      if (pct >= 85) return 'util-high';
-      if (pct >= 70) return 'util-medium';
-      return 'util-low';
-    }
-
-    /* ── Count-up animation ──────────────────────────────── */
-    function countUp(el, target, duration, options) {
-      options = options || {};
-      var prefix   = options.prefix   || '';
-      var suffix   = options.suffix   || '';
-      var decimals = options.decimals || 0;
-      var start    = performance.now();
-
-      function step(now) {
-        var elapsed  = now - start;
-        var progress = Math.min(elapsed / duration, 1);
-        // ease-out cubic
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var val   = target * eased;
-        var display;
-        if (decimals > 0) {
-          display = val.toFixed(decimals);
-        } else {
-          display = Math.round(val).toLocaleString('en-CA');
-        }
-        el.textContent = prefix + display + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-
-    /* ── IntersectionObserver — count-up triggers ────────── */
-    const countObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          var el = entry.target;
-          var target   = parseFloat(el.dataset.countTarget)  || 0;
-          var duration = parseInt(el.dataset.countDuration)  || 1200;
-          var prefix   = el.dataset.countPrefix  || '';
-          var suffix   = el.dataset.countSuffix  || '';
-          var decimals = parseInt(el.dataset.countDecimals)  || 0;
-          countUp(el, target, duration, {
-            prefix: prefix, suffix: suffix, decimals: decimals
-          });
-          countObserver.unobserve(el);
-        }
-      });
-    }, { threshold: 0.2 });
-
-    // Called after sections build to register count-up elements
-    function initCountUps() {
-      document.querySelectorAll('[data-count-target]:not([data-count-init])').forEach(function(el) {
-        el.dataset.countInit = '1';
-        countObserver.observe(el);
-      });
-    }
-
-    /* ── URL hash results restore ────────────────────────── */
-    (function checkHash() {
-      if (window.location.hash && window.location.hash.length > 1) {
-        try {
-          var data = JSON.parse(atob(window.location.hash.slice(1)));
-          if (data && data.profile) {
-            Object.assign(tourState.shopProfile, data.profile);
-            tourState.profileComplete = true;
-          }
-        } catch (e) { /* invalid hash — ignore */ }
-      }
-    })();
-
-    /* ── Global next-section helper ──────────────────────── */
-    function goToSection(id) {
-      var idx = NAV_SECTIONS.indexOf('section-' + id);
-      if (idx === -1) idx = NAV_SECTIONS.indexOf(id);
-      if (idx !== -1) scrollToSection(NAV_SECTIONS[idx]);
-    }
-
-    /* ════════════════════════════════════════════════════
-       LANDING — init
-    ════════════════════════════════════════════════════ */
-    function initLanding() {
-      // ── Pull from data files (with fallbacks) ──────────
-      var hasWorkOrders  = typeof WORK_ORDERS      !== 'undefined';
-      var hasNewOrders   = typeof NEW_ORDERS        !== 'undefined';
-      var hasSummary     = typeof SUMMARY           !== 'undefined';
-      var hasOperators   = typeof OPERATORS         !== 'undefined';
-      var hasMachines    = typeof MACHINES          !== 'undefined';
-
-      var totalWOs  = (hasWorkOrders ? WORK_ORDERS.length : 18) +
-                      (hasNewOrders  ? NEW_ORDERS.length  : 4);
-      var hrs       = hasSummary ? SUMMARY.total_setup_saving_hrs : 8.3;
-      var weeklyVal = hasSummary ? SUMMARY.weekly_value           : 1477;
-      var annualVal = hasSummary ? SUMMARY.annual_value           : 76827;
-      var shopRate  = hasSummary ? SUMMARY.shop_rate_per_hr       : 178;
-      var opCount   = hasOperators ? OPERATORS.length : 10;
-      var wcCount   = hasMachines  ? MACHINES.length  : 8;
-
-      // ── Credibility bar ────────────────────────────────
-      var credEl = document.getElementById('cred-bar-text');
-      if (credEl) {
-        credEl.textContent =
-          totalWOs + ' Work Orders\u2002·\u2002' +
-          '18 Engineering Drawings\u2002·\u2002' +
-          opCount + ' Operators\u2002·\u2002' +
-          wcCount + ' Work Centres\u2002·\u2002' +
-          '3 Modules';
-      }
-
-      // ── Sub-labels ─────────────────────────────────────
-      var subHours  = document.getElementById('lm-sub-hours');
-      var subWeekly = document.getElementById('lm-sub-weekly');
-      if (subHours)  subHours.textContent  = 'from ' + totalWOs + ' work orders · PrecisionWorks CNC';
-      if (subWeekly) subWeekly.textContent = 'at $' + shopRate + ' per shop hour';
-
-      // ── Count-up animations — fire when landing section enters view ──
-      var elHours  = document.getElementById('lm-hours');
-      var elWeekly = document.getElementById('lm-weekly');
-      var elAnnual = document.getElementById('lm-annual');
-      var landingFired = false;
-      var landingSec   = document.getElementById('section-landing');
-      if (landingSec) {
-        var landingObs = new IntersectionObserver(function(entries) {
-          entries.forEach(function(e) {
-            if (e.isIntersecting && !landingFired) {
-              landingFired = true;
-              if (elHours)  countUp(elHours,  hrs,       1200, { decimals: 1 });
-              if (elWeekly) countUp(elWeekly, weeklyVal, 1200, { prefix: '$' });
-              if (elAnnual) countUp(elAnnual, annualVal, 1400, { prefix: '$' });
-              landingObs.disconnect();
-            }
-          });
-        }, { threshold: 0.2 });
-        landingObs.observe(landingSec);
-      }
-
-      // ── Profile form handlers ──────────────────────────
-      function saveProfile() {
-        var sizeEl = document.getElementById('prof-size');
-        var wcEl   = document.getElementById('prof-wc');
-        var woEl   = document.getElementById('prof-wo');
-        var rateEl = document.getElementById('prof-rate');
-        if (sizeEl) tourState.shopProfile.shopSize    = sizeEl.value;
-        if (wcEl)   tourState.shopProfile.workCentres = wcEl.value;
-        if (woEl)   tourState.shopProfile.weeklyWOs   = woEl.value;
-        if (rateEl && rateEl.value) {
-          var r = parseInt(rateEl.value, 10);
-          tourState.shopProfile.shopRate = (r >= 50 && r <= 500) ? r : 178;
-        }
-        tourState.profileComplete = true;
-        tourState.startTime = Date.now();
-      }
-
-      // ── Live profile → results wiring ─────────────────
-      function liveUpdateProfile() {
-        saveProfile();
-        resultsCalc = calculateResults();
-        buildResultsStatic(resultsCalc);
-        setResultsDirect(resultsCalc);
-      }
-      ['prof-size', 'prof-wc', 'prof-wo'].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.addEventListener('change', liveUpdateProfile);
-      });
-      var rateInput = document.getElementById('prof-rate');
-      if (rateInput) rateInput.addEventListener('input', liveUpdateProfile);
-
-      var btnStart = document.getElementById('btn-start-demo');
-      var btnSkip  = document.getElementById('btn-skip-profile');
-
-      if (btnStart) {
-        btnStart.addEventListener('click', function() {
-          saveProfile();
-          scrollToSection('section-act1');
-        });
-      }
-      if (btnSkip) {
-        btnSkip.addEventListener('click', function() {
-          tourState.startTime = Date.now();
-          scrollToSection('section-act1');
-        });
-      }
-    }
-
-    // Fire as soon as DOM is ready
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initLanding);
-    } else {
-      initLanding();
-    }
-
-    /* ════════════════════════════════════════════════════
-       GLOBAL HELPER — HTML escape (used by all acts)
-    ════════════════════════════════════════════════════ */
-    function esc(s) {
-      return String(s == null ? '' : s)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    /* ════════════════════════════════════════════════════
-       ACT 1 — MONDAY MORNING
-    ════════════════════════════════════════════════════ */
-    function initAct1() {
-      buildMachineGrid();
-      buildOpTable();
-      buildCarryAlert();
-      buildEmailCards();
-      buildAct1AlertBar();
-    }
-
-    /* ── Machine grid ────────────────────────────────── */
-    function buildMachineGrid() {
-      var grid = document.getElementById('machine-grid');
-      if (!grid || typeof MACHINES === 'undefined') return;
-
-      MACHINES.forEach(function(m) {
-        var isDown       = m.flag === 'down' || m.status === 'maintenance';
-        var isOverloaded = m.flag === 'overloaded';
-
-        var cardCls = 'mc-card';
-        if (isDown)       cardCls += ' mc-down';
-        else if (isOverloaded) cardCls += ' mc-overloaded';
-
-        var bCls, bTxt;
-        if (isDown)                    { bCls = 'badge-red';    bTxt = 'MAINT';      }
-        else if (isOverloaded)         { bCls = 'badge-amber';  bTxt = 'OVERLOADED'; }
-        else if (m.flag === 'at_risk') { bCls = 'badge-amber';  bTxt = 'AT RISK';    }
-        else if (m.flag === 'watch')   { bCls = 'badge-orange'; bTxt = 'WATCH';      }
-        else                           { bCls = 'badge-teal';   bTxt = 'AVAIL';      }
-
-        var util = m.util_w13 || 0;
-
-        var noteCol = 'var(--t3)';
-        if (isDown)                    noteCol = 'var(--red)';
-        else if (isOverloaded)         noteCol = 'var(--orange)';
-        else if (m.flag === 'at_risk') noteCol = 'var(--amber)';
-        else if (m.flag === 'watch')   noteCol = 'var(--orange)';
-
-        /* Tidy up the note for display in a compact card */
-        var noteText = m.note ? m.note.split(' — ')[0] : '';
-        if (isDown) noteText = 'Spindle bearing — Est. return W14';
-
-        var div = document.createElement('div');
-        div.className = cardCls;
-        div.innerHTML =
-          '<div class="mc-top">' +
-            '<span class="mc-name">' + esc(m.name) + '</span>' +
-            '<span class="badge ' + bCls + '">' + bTxt + '</span>' +
-          '</div>' +
-          '<div class="mc-type">' + esc(m.type) + '</div>' +
-          '<div class="mc-op">' + esc(m.operator) + '</div>' +
-          '<div class="mc-util-row">' +
-            '<div class="util-bar-wrap" style="flex:1;min-width:0;">' +
-              '<div class="util-bar-fill ' + utilClass(util) + '" data-util="' + util + '"></div>' +
-            '</div>' +
-            '<span class="mc-util-pct">' + util + '%</span>' +
-          '</div>' +
-          '<div class="mc-note" style="color:' + noteCol + ';">' + esc(noteText) + '</div>';
-
-        grid.appendChild(div);
-      });
-
-      initUtilBars();
-    }
-
-    /* ── Operator table ──────────────────────────────── */
-    function buildOpTable() {
-      var tbody = document.getElementById('op-tbody');
-      if (!tbody || typeof OPERATORS === 'undefined') return;
-
-      OPERATORS.forEach(function(op) {
-        var tr = document.createElement('tr');
-
-        if (op.status === 'leave')   tr.className = 'op-row-down';
-        if (op.status === 'wc_down') tr.className = 'op-row-displaced';
-        if (op.flag === 'key_person_risk') tr.classList.add('op-row-keyperson');
-
-        var bCls, bTxt;
-        if (op.status === 'leave')        { bCls = 'badge-red';    bTxt = 'ON LEAVE'; }
-        else if (op.status === 'wc_down') { bCls = 'badge-amber';  bTxt = 'WC DOWN';  }
-        else                              { bCls = 'badge-teal';   bTxt = 'ACTIVE';   }
-
-        var extras = '';
-        if (op.flag === 'key_person_risk') {
-          extras += '<span class="badge badge-orange" style="font-size:9px;margin-left:4px;">KEY PERSON</span>';
-        }
-        if (op.flag === 'flex_available') {
-          extras += '<span class="badge badge-teal" style="font-size:9px;margin-left:4px;">FLEX</span>';
-        }
-
-        var util = op.utilisation || 0;
-
-        tr.innerHTML =
-          '<td>' +
-            '<div class="op-name">' + esc(op.name) + extras + '</div>' +
-            '<div class="op-role">' + esc(op.role) + '</div>' +
-          '</td>' +
-          '<td><span class="badge badge-neutral">' + esc(op.primary_wc) + '</span></td>' +
-          '<td><span class="badge ' + bCls + '">' + bTxt + '</span></td>' +
-          '<td style="width:72px;">' +
-            '<div class="util-bar-wrap">' +
-              '<div class="util-bar-fill ' + utilClass(util) + '" data-util="' + util + '"></div>' +
-            '</div>' +
-          '</td>';
-
-        tbody.appendChild(tr);
-      });
-
-      initUtilBars();
-    }
-
-    /* ── Carry-forward alert ─────────────────────────── */
-    function buildCarryAlert() {
-      var el = document.getElementById('carry-alert');
-      if (!el) return;
-
-      var a        = (typeof W12_ACTUALS !== 'undefined') ? W12_ACTUALS : null;
-      var carryN   = a ? a.carry_forwards          : 5;
-      var overrunN = a ? a.setup_overruns.length   : 2;
-      var eventN   = a ? a.machine_events.length   : 1;
-      var partialN = a ? a.not_completed.length    : 3;
-
-      el.innerHTML =
-        '<div class="carry-num">' + carryN + '</div>' +
-        '<div>' +
-          '<div style="font-size:13px;font-weight:500;color:var(--t1);margin-bottom:6px;">' +
-            'jobs carrying forward from W12' +
-          '</div>' +
-          '<ul class="carry-items">' +
-            '<li>' + overrunN + ' setup overruns — LATHE-A and MILL-B</li>' +
-            '<li>' + eventN   + ' machine breakdown mid-week</li>' +
-            '<li>' + partialN + ' jobs partially complete</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    /* ── Email cards ─────────────────────────────────── */
-    function buildEmailCards() {
-      var container = document.getElementById('email-cards');
-      if (!container || typeof NEW_ORDERS === 'undefined') return;
-
-      NEW_ORDERS.forEach(function(order) {
-        var isHot = order.subject && /urgent/i.test(order.subject);
-
-        var card = document.createElement('div');
-        card.className = 'email-card';
-        card.style.borderLeftColor = isHot ? 'var(--red)' : 'var(--b3)';
-
-        /* Strip email address from sender string */
-        var senderName = order.sender
-          ? order.sender.replace(/\s*<[^>]+>/, '').trim()
-          : (order.customer || '');
-
-        card.innerHTML =
-          '<div class="email-row1">' +
-            '<span class="email-sender">' + esc(senderName) + '</span>' +
-            '<span class="email-time">' + esc(order.received || '') + '</span>' +
-          '</div>' +
-          '<div class="email-subject">' + esc(order.subject || '') + '</div>' +
-          '<div class="email-file-row">' +
-            '<div class="doc-icon" aria-hidden="true"></div>' +
-            '<span class="email-filename">' + esc(order.drawing || '') + '</span>' +
-          '</div>' +
-          '<div class="email-meta">' +
-            '<span class="badge badge-neutral">' + esc(order.family || '') + '</span>' +
-            '<span style="font-family:var(--mono);font-size:11px;color:var(--t3);">Qty: ' + esc(order.qty) + '</span>' +
-            (isHot ? '<span class="badge badge-red" style="margin-left:auto;">URGENT</span>' : '') +
-          '</div>';
-
-        container.appendChild(card);
-      });
-
-      /* Stagger animation: fire on IntersectionObserver entry */
-      var emailObs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            var cards = Array.from(entry.target.children);
-            cards.forEach(function(card, i) {
-              setTimeout(function() { card.classList.add('animated'); }, i * 350);
-            });
-            emailObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-
-      emailObs.observe(container);
-    }
-
-    /* ── Full-width alert bar ────────────────────────── */
-    function buildAct1AlertBar() {
-      var el = document.getElementById('act1-alert-text');
-      if (!el) return;
-      var woCount  = (typeof WORK_ORDERS !== 'undefined') ? WORK_ORDERS.length : 18;
-      var newCount = (typeof NEW_ORDERS  !== 'undefined') ? NEW_ORDERS.length  : 4;
-      el.textContent =
-        'Floor meeting in 54 minutes\u2002\u00b7\u2002' +
-        newCount + ' new orders\u2002\u00b7\u2002' +
-        woCount  + ' jobs in progress\u2002\u00b7\u2002MILL-B still down';
-    }
-
-    /* Fire on DOM ready */
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAct1);
-    } else {
-      initAct1();
-    }
-
-    /* ════════════════════════════════════════════════════
-       ACT 2 — DATA INGESTION
-    ════════════════════════════════════════════════════ */
-    var act2RunId   = 0;    /* incremented to cancel in-flight typewriter */
-    var act2ScanTs  = [];   /* setTimeout IDs for annotation tag timers   */
-    var act2Started = false;
-
-    function initAct2() {
-      buildAct2Tabs();
-
-      /* Auto-start when section scrolls into view */
-      var act2Obs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting && !act2Started) {
-            act2Started = true;
-            var order = (typeof NEW_ORDERS !== 'undefined' && NEW_ORDERS.length)
-              ? NEW_ORDERS[0] : null;
-            if (order) startAct2(order);
-            act2Obs.disconnect();
-          }
-        });
-      }, { threshold: 0.25 });
-
-      var sec = document.getElementById('section-act2');
-      if (sec) act2Obs.observe(sec);
-    }
-
-    /* ── Tab row ───────────────────────────────────── */
-    function buildAct2Tabs() {
-      var wrap = document.getElementById('dv-tabs');
-      if (!wrap || typeof NEW_ORDERS === 'undefined') return;
-
-      NEW_ORDERS.forEach(function(order, i) {
-        var btn = document.createElement('button');
-        btn.className = 'dv-tab' + (i === 0 ? ' active' : '');
-        btn.textContent = order.part || '';
-        btn.title = order.desc || '';
-        btn.addEventListener('click', function() {
-          wrap.querySelectorAll('.dv-tab').forEach(function(t) {
-            t.classList.remove('active');
-          });
-          btn.classList.add('active');
-          act2Started = true;
-          startAct2(order);
-        });
-        wrap.appendChild(btn);
-      });
-    }
-
-    /* ── Main trigger: update drawing + scan + terminal ─ */
-    function startAct2(order) {
-      act2RunId++; /* cancels any in-flight typewriter */
-
-      /* Swap drawing */
-      var img = document.getElementById('dv-img');
-      if (img && order.drawing) {
-        img.src = './drawings/' + order.drawing;
-        img.alt = esc(order.desc || order.part || 'Engineering drawing');
-      }
-
-      /* Restart scan line */
-      var scan = document.getElementById('dv-scanline');
-      if (scan) {
-        scan.classList.remove('scanning');
-        void scan.offsetWidth; /* force reflow to restart CSS animation */
-        scan.classList.add('scanning');
-      }
-
-      /* Annotation tags */
-      startAnnotations(order);
-
-      /* Terminal */
-      startTerminal(order, act2RunId);
-    }
-
-    /* ── Annotation tags ───────────────────────────── */
-    function startAnnotations(order) {
-      /* Hide all first */
-      ['tag-material','tag-family','tag-dim','tag-route'].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.classList.remove('visible');
-      });
-
-      /* Update text */
-      var matEl   = document.getElementById('tag-material');
-      var famEl   = document.getElementById('tag-family');
-      var dimEl   = document.getElementById('tag-dim');
-      var routeEl = document.getElementById('tag-route');
-
-      if (matEl) matEl.textContent = 'MATERIAL: ' + (order.material || '');
-      if (famEl) famEl.textContent = 'FAMILY: '   + (order.family   || '');
-
-      var dimText = 'Ø38.100 \u00b10.005 CRITICAL';
-      if (order.family === 'FLANGE') dimText = '6-BOLT CIRCLE \u00b10.010';
-      if (order.family === 'SLEEVE') dimText = 'BORE PAIR \u00b10.005';
-      if (dimEl) dimEl.textContent = dimText;
-
-      if (routeEl) routeEl.textContent = (order.route || []).join(' \u2192 ');
-
-      /* Clear previous timers */
-      act2ScanTs.forEach(function(t) { clearTimeout(t); });
-      act2ScanTs = [];
-
-      /* Schedule reveals to match scan line travel */
-      act2ScanTs.push(setTimeout(function() { showTag('tag-material'); },  400));
-      act2ScanTs.push(setTimeout(function() { showTag('tag-family');   },  700));
-      act2ScanTs.push(setTimeout(function() { showTag('tag-dim');      }, 1200));
-      act2ScanTs.push(setTimeout(function() { showTag('tag-route');    }, 1800));
-    }
-
-    function showTag(id) {
-      var el = document.getElementById(id);
-      if (el) el.classList.add('visible');
-    }
-
-    /* ── Terminal typewriter ───────────────────────── */
-    function startTerminal(order, runId) {
-      var linesEl = document.getElementById('term-lines');
-      var seeBtn  = document.getElementById('btn-see-matches');
-      if (!linesEl) return;
-
-      linesEl.innerHTML = '';
-      if (seeBtn) seeBtn.style.display = 'none';
-
-      typeNextLine(getTerminalLines(order), 0, linesEl, seeBtn, runId);
-    }
-
-    function typeNextLine(lines, idx, container, seeBtn, runId) {
-      if (runId !== act2RunId) return; /* cancelled */
-      if (idx >= lines.length) {
-        setTimeout(function() {
-          if (runId !== act2RunId) return;
-          if (seeBtn) seeBtn.style.display = 'inline-flex';
-        }, 400);
-        return;
-      }
-
-      var line   = lines[idx];
-      var lineEl = document.createElement('div');
-      lineEl.className = 'term-line';
-
-      var tsEl  = document.createElement('span');
-      tsEl.className   = 'term-ts';
-      tsEl.textContent = line.ts;
-
-      var txtEl = document.createElement('span');
-      txtEl.className  = line.hl ? 'term-hl' : 'term-txt';
-
-      lineEl.appendChild(tsEl);
-      lineEl.appendChild(txtEl);
-      container.appendChild(lineEl);
-
-      /* Scroll terminal into view as lines appear */
-      lineEl.scrollIntoView({ block: 'nearest' });
-
-      typeChars(txtEl, line.text, 18, runId, function() {
-        setTimeout(function() {
-          typeNextLine(lines, idx + 1, container, seeBtn, runId);
-        }, 260);
-      });
-    }
-
-    function typeChars(el, text, delay, runId, done) {
-      var i = 0;
-      (function step() {
-        if (runId !== act2RunId) return;
-        if (i < text.length) {
-          el.textContent += text[i++];
-          setTimeout(step, delay);
-        } else {
-          done();
-        }
-      })();
-    }
-
-    /* ── Terminal line definitions ─────────────────── */
-    function getTerminalLines(order) {
-      var part   = order.part     || '';
-      var family = order.family   || '';
-      var mat    = order.material || '';
-      var route  = (order.route   || []).join(' \u2192 ');
-      var woId   = order.id       || '';
-
-      /* Count HIGH matches for this order in similarity data */
-      var matchN = 0;
-      if (typeof SIMILARITY_PAIRS !== 'undefined') {
-        SIMILARITY_PAIRS.forEach(function(p) {
-          if ((p.wo_a === woId || p.wo_b === woId) && p.label === 'HIGH MATCH') matchN++;
-        });
-      }
-      /* Fallback from score on new order */
-      if (matchN === 0) {
-        matchN = (order.similarity_score || 0) >= 0.9 ? 3 : 2;
-      }
-
-      var feat = 'ground journals';
-      if (family === 'FLANGE') feat = 'bolt-circle pattern';
-      if (family === 'SLEEVE') feat = 'bore pair geometry';
-
-      return [
-        { ts:' [07:06:12]', text:' Reading '     + part + '.svg...',                   hl:false },
-        { ts:' [07:06:12]', text:' Part family detected: '    + family,                 hl:false },
-        { ts:' [07:06:13]', text:' Material confirmed: '      + mat,                    hl:false },
-        { ts:' [07:06:13]', text:' Critical features: 2 '     + feat,                   hl:false },
-        { ts:' [07:06:14]', text:' Tolerance class: PRECISION +/-0.005',                hl:false },
-        { ts:' [07:06:14]', text:' Routing: '                 + route,                  hl:false },
-        { ts:' [07:06:15]', text:' Canonical Job Object created: ' + woId,              hl:true  },
-        { ts:' [07:06:16]', text:' Checking similarity library...',                     hl:true  },
-        { ts:' [07:06:17]', text:' ' + matchN + ' MATCHES FOUND \u2014 scoring now...', hl:true  },
-      ];
-    }
-
-    /* Fire on DOM ready */
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAct2);
-    } else {
-      initAct2();
-    }
-
-  /* ══════════════════════════════════════════════════
-     ACT 3 — SAME/SIMILAR MATCH
-  ══════════════════════════════════════════════════ */
-  var act3Fired = false;
-  var act3CurrentEntry = null;
-
-  var ACT3_ENTRIES = [
-    { newWo:'WO-NEW-001', existWo:'WO-4001', score:0.91, scoreInt:91,
-      family:'T24-SHAFT', wc:'LATHE-A',
-      drawLeft:'./drawings/drawing_shaft_T24-16585C.svg',
-      drawRight:'./drawings/drawing_shaft_T24-16600C.svg',
-      material_match:true, routing_match:true, wc_overlap:true,
-      saving_hrs:1.0, setup_hrs:1.50,
-      matLabel:'4140 HT', routeLabel:'SAW → LATHE-A → GRIND',
-      jnlLabel:'Ø38.100 JOURNAL' },
-    { newWo:'WO-NEW-002', existWo:'WO-4003', score:0.88, scoreInt:88,
-      family:'F55-FLANGE', wc:'LATHE-B',
-      drawLeft:'./drawings/drawing_flange_F55-30012B.svg',
-      drawRight:'./drawings/drawing_flange_F55-30015B.svg',
-      material_match:true, routing_match:true, wc_overlap:true,
-      saving_hrs:0.8, setup_hrs:1.25,
-      matLabel:'4340', routeLabel:'SAW → LATHE-B → MILL-A',
-      jnlLabel:'Ø120 BOLT CIRCLE' },
-    { newWo:'WO-NEW-003', existWo:'WO-4011', score:0.87, scoreInt:87,
-      family:'T24-SHAFT', wc:'LATHE-A',
-      drawLeft:'./drawings/drawing_shaft_T24-18200C.svg',
-      drawRight:'./drawings/drawing_shaft_T24-20100C.svg',
-      material_match:true, routing_match:true, wc_overlap:true,
-      saving_hrs:1.0, setup_hrs:1.50,
-      matLabel:'4140 HT', routeLabel:'SAW → LATHE-A → GRIND',
-      jnlLabel:'Ø44.450 JOURNAL' },
-    { newWo:'WO-NEW-004', existWo:'WO-4019', score:0.93, scoreInt:93,
-      family:'S12-SLEEVE', wc:'GRIND',
-      drawLeft:'./drawings/drawing_sleeve_S12-08820C.svg',
-      drawRight:'./drawings/drawing_sleeve_S12-08811C.svg',
-      material_match:true, routing_match:true, wc_overlap:true,
-      saving_hrs:1.2, setup_hrs:1.00,
-      matLabel:'4140 HT', routeLabel:'LATHE-A → GRIND → INSPECT',
-      jnlLabel:'Ø55.000 BORE' }
-  ];
-
-  function initAct3() {
-    buildAct3Tabs();
-    buildMatchesTable();
-    buildCascadeRows();
-
-    var sec = document.getElementById('section-act3');
-    if (!sec) return;
-
-    var obs = new IntersectionObserver(function(entries) {
+    /* ── Scroll reveal ── */
+    var revealObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(e) {
-        if (e.isIntersecting && !act3Fired) {
-          act3Fired = true;
-          var entry = act3CurrentEntry || ACT3_ENTRIES[0];
-          applyAct3Entry(entry);
-          animateScoreArcTo(entry.score, entry.scoreInt);
-          animateCascade();
-          obs.disconnect();
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
         }
       });
-    }, { threshold: 0.15 });
-    obs.observe(sec);
-  }
+    }, { threshold: 0.12 });
 
-  function buildAct3Tabs() {
-    var container = document.getElementById('act3-tabs');
-    if (!container) return;
-    var wrap = container.querySelector('.dv-tabs');
-    if (!wrap) return;
-    var html = '';
-    ACT3_ENTRIES.forEach(function(entry, i) {
-      html += '<button class="dv-tab' + (i === 0 ? ' active' : '') + '" ' +
-        'onclick="selectAct3Tab(ACT3_ENTRIES[' + i + '])">' +
-        esc(entry.newWo) + ' <span style="color:var(--t4);margin-left:4px;">' + esc(entry.family) + '</span>' +
-        '</button>';
-    });
-    wrap.innerHTML = html;
-    act3CurrentEntry = ACT3_ENTRIES[0];
-  }
-
-  function selectAct3Tab(entry) {
-    act3CurrentEntry = entry;
-
-    // Update tab active state
-    var tabs = document.querySelectorAll('#act3-tabs .dv-tab');
-    tabs.forEach(function(t, i) {
-      t.classList.toggle('active', ACT3_ENTRIES[i] === entry);
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      revealObserver.observe(el);
     });
 
-    // Fade drawings out, swap, fade back in
-    var imgLeft  = document.getElementById('act3-img-left');
-    var imgRight = document.getElementById('act3-img-right');
-    if (imgLeft && imgRight) {
-      imgLeft.style.transition  = 'opacity 300ms ease';
-      imgRight.style.transition = 'opacity 300ms ease';
-      imgLeft.style.opacity  = '0';
-      imgRight.style.opacity = '0';
-      setTimeout(function() {
-        applyAct3Entry(entry);
-        imgLeft.style.opacity  = '1';
-        imgRight.style.opacity = '1';
-        animateScoreArcTo(entry.score, entry.scoreInt);
-      }, 300);
-    } else {
-      applyAct3Entry(entry);
-      animateScoreArcTo(entry.score, entry.scoreInt);
-    }
-  }
-
-  function applyAct3Entry(entry) {
-    // Heading & sub
-    var heading = document.getElementById('act3-heading');
-    var sub     = document.getElementById('act3-sub');
-    if (heading) heading.textContent = 'Score ' + entry.scoreInt + '% \u2014 ' + entry.family + ' Family';
-    if (sub)     sub.textContent     = entry.existWo + ' in progress \u00a0\u2014\u00a0 ' + entry.newWo + ' arrived Sunday';
-
-    // Drawing src
-    var imgLeft  = document.getElementById('act3-img-left');
-    var imgRight = document.getElementById('act3-img-right');
-    if (imgLeft)  imgLeft.src  = entry.drawLeft;
-    if (imgRight) imgRight.src = entry.drawRight;
-
-    // Draw labels
-    var labelLeft  = document.getElementById('act3-label-left');
-    var labelRight = document.getElementById('act3-label-right');
-    if (labelLeft) {
-      labelLeft.innerHTML =
-        '<span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--amber);">' + esc(entry.existWo) + '</span>' +
-        '<span style="font-family:var(--mono);font-size:10px;color:var(--t3);">' + esc(entry.family) + '</span>' +
-        '<span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--amber-15);color:var(--amber);border-radius:var(--r4);border:1px solid var(--amber-40);">IN PROGRESS</span>';
-    }
-    if (labelRight) {
-      labelRight.innerHTML =
-        '<span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal);">' + esc(entry.newWo) + '</span>' +
-        '<span style="font-family:var(--mono);font-size:10px;color:var(--t3);">' + esc(entry.family) + '</span>' +
-        '<span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--teal-08);color:var(--teal);border-radius:var(--r4);border:1px solid rgba(15,184,150,0.30);">NEW ORDER</span>';
-    }
-
-    // Update overlay pill text then hide all overlays
-    ['oz-mat-left','oz-mat-right'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) { el.querySelector('.oz-pill').textContent = entry.matLabel; el.classList.remove('visible'); }
+    /* ── Smooth scroll for "See how it works" ── */
+    document.querySelector('a[href="#modules"]').addEventListener('click', function(e) {
+      e.preventDefault();
+      var target = document.getElementById('modules');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    ['oz-rte-left','oz-rte-right'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) { el.querySelector('.oz-pill').textContent = entry.routeLabel; el.classList.remove('visible'); }
-    });
-    ['oz-jnl-left','oz-jnl-right'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) { el.querySelector('.oz-pill').textContent = entry.jnlLabel; el.classList.remove('visible'); }
-    });
-
-    // Reset arc + pills
-    var fill    = document.getElementById('act3-arc-fill');
-    var counter = document.getElementById('act3-arc-counter');
-    if (fill)    { fill.style.strokeDashoffset = 251.2; fill._oz30 = false; fill._oz60 = false; fill._oz85 = false; }
-    if (counter) counter.textContent = '0%';
-    ['pill-material','pill-route','pill-wc'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) el.classList.remove('visible');
-    });
-
-    // Score saving text
-    var saving = document.getElementById('act3-score-saving');
-    if (saving) saving.textContent = entry.saving_hrs.toFixed(1) + ' hr setup saving identified';
-
-    // Save panels
-    var reuse_hrs = entry.setup_hrs - entry.saving_hrs;
-    var without = document.getElementById('act3-panel-without');
-    var withT   = document.getElementById('act3-panel-with');
-    if (without) {
-      without.innerHTML =
-        '<div class="save-panel-head" style="color:var(--red);">WITHOUT TORQ</div>' +
-        '<div class="save-row"><span>Setup ' + esc(entry.existWo) + ' &nbsp;<span style="color:var(--t3);">' + esc(entry.wc) + '</span></span><span>' + entry.setup_hrs.toFixed(2) + ' hrs</span></div>' +
-        '<div class="save-row"><span>Setup ' + esc(entry.newWo) + ' &nbsp;<span style="color:var(--t3);">' + esc(entry.wc) + '</span></span><span>' + entry.setup_hrs.toFixed(2) + ' hrs</span></div>' +
-        '<div class="save-total" style="color:var(--red);"><span>TOTAL</span><span>' + (entry.setup_hrs * 2).toFixed(2) + ' hrs</span></div>';
-    }
-    if (withT) {
-      withT.innerHTML =
-        '<div class="save-panel-head" style="color:var(--teal);">WITH TORQ — BATCHED</div>' +
-        '<div class="save-row"><span>Setup ' + esc(entry.existWo) + ' &nbsp;<span style="color:var(--t3);">' + esc(entry.wc) + '</span></span><span>' + entry.setup_hrs.toFixed(2) + ' hrs</span></div>' +
-        '<div class="save-row"><span>Reuse setup ' + esc(entry.newWo) + '</span><span style="color:var(--teal);">' + reuse_hrs.toFixed(2) + ' hrs</span></div>' +
-        '<div class="save-total" style="color:var(--teal);"><span>TOTAL</span><span>' + (entry.setup_hrs + reuse_hrs).toFixed(2) + ' hrs</span></div>' +
-        '<div class="save-delta">SAVING ' + entry.saving_hrs.toFixed(2) + ' hr</div>';
-    }
-  }
-
-  function animateScoreArcTo(score, scoreInt) {
-    var fill    = document.getElementById('act3-arc-fill');
-    var counter = document.getElementById('act3-arc-counter');
-    if (!fill || !counter) return;
-
-    var totalDash    = 251.2;
-    var targetOffset = totalDash * (1 - score);
-    var duration     = 1500;
-    var start        = null;
-
-    function step(ts) {
-      if (!start) start = ts;
-      var pct  = Math.min((ts - start) / duration, 1);
-      var ease = 1 - Math.pow(1 - pct, 3); // ease-out cubic
-      var offset    = totalDash - ease * (totalDash - targetOffset);
-      var displayed = Math.round(ease * scoreInt);
-
-      fill.style.strokeDashoffset = offset;
-      counter.textContent = displayed + '%';
-
-      if (displayed >= 30 && !fill._oz30) {
-        fill._oz30 = true;
-        showOverlay('oz-mat-left'); showOverlay('oz-mat-right');
-      }
-      if (displayed >= 60 && !fill._oz60) {
-        fill._oz60 = true;
-        showOverlay('oz-rte-left'); showOverlay('oz-rte-right');
-      }
-      if (displayed >= 85 && !fill._oz85) {
-        fill._oz85 = true;
-        showOverlay('oz-jnl-left'); showOverlay('oz-jnl-right');
-      }
-
-      if (pct < 1) {
-        requestAnimationFrame(step);
-      } else {
-        counter.textContent = scoreInt + '%';
-      }
-    }
-    requestAnimationFrame(step);
-
-    setTimeout(function() { showPill('pill-material'); }, 500);
-    setTimeout(function() { showPill('pill-route');    }, 900);
-    setTimeout(function() { showPill('pill-wc');       }, 1300);
-  }
-
-  function showOverlay(id) {
-    var el = document.getElementById(id);
-    if (el) el.classList.add('visible');
-  }
-
-  function showPill(id) {
-    var el = document.getElementById(id);
-    if (el) el.classList.add('visible');
-  }
-
-  function getCascadeData() {
-    return [
-      { family:'T24-SHAFT',   detail:'4 jobs batched', hrs:3.9, wc:'LATHE-A' },
-      { family:'F55-FLANGE',  detail:'2 jobs batched', hrs:1.6, wc:'LATHE-B' },
-      { family:'S12-SLEEVE',  detail:'2 jobs batched', hrs:2.4, wc:'GRIND'   },
-      { family:'H88-HOUSING', detail:'1 partial match',hrs:0.4, wc:'MILL-A'  }
-    ];
-  }
-
-  function buildCascadeRows() {
-    var container = document.getElementById('act3-cascade');
-    if (!container) return;
-    var rows = getCascadeData();
-    var html = '';
-    rows.forEach(function(r) {
-      html += '<div class="cascade-row">' +
-        '<div class="cascade-family">' + esc(r.family) + '</div>' +
-        '<div class="cascade-detail">' + esc(r.detail) + '</div>' +
-        '<div class="cascade-hrs">'   + r.hrs.toFixed(1) + ' hrs</div>' +
-        '<div class="cascade-wc">'    + esc(r.wc) + '</div>' +
-        '</div>';
-    });
-    var hasSumm  = (typeof SUMMARY !== 'undefined');
-    var totalHrs = hasSumm ? SUMMARY.total_setup_saving_hrs : 8.3;
-    var weeklyV  = hasSumm ? SUMMARY.weekly_value           : 1477;
-    var annualV  = hasSumm ? SUMMARY.annual_value           : 76827;
-    var shopRate = hasSumm ? SUMMARY.shop_rate_per_hr       : 178;
-    html += '<div class="cascade-total-row" id="cascade-total">' +
-      '<div>' +
-        '<div class="cascade-total-num">' + totalHrs + ' hrs &mdash; $' + weeklyV.toLocaleString() + ' this week</div>' +
-        '<div class="cascade-total-sub">$' + annualV.toLocaleString() + ' annualised &nbsp;&middot;&nbsp; $' + shopRate + '/hr shop rate</div>' +
-      '</div>' +
-      '</div>';
-    container.innerHTML = html;
-  }
-
-  function animateCascade() {
-    var rows = document.querySelectorAll('#act3-cascade .cascade-row');
-    rows.forEach(function(row, i) {
-      setTimeout(function() { row.classList.add('visible'); }, i * 200);
-    });
-    setTimeout(function() {
-      var tot = document.getElementById('cascade-total');
-      if (tot) tot.classList.add('visible');
-    }, rows.length * 200 + 300);
-  }
-
-  function buildMatchesTable() {
-    var tbody = document.getElementById('act3-matches-tbody');
-    if (!tbody || typeof SIMILARITY_PAIRS === 'undefined') return;
-    /* Update tfoot from SUMMARY */
-    var hasSummary = (typeof SUMMARY !== 'undefined');
-    var tfLabel = document.getElementById('act3-tfoot-label');
-    var tfTotal = document.getElementById('act3-tfoot-total');
-    if (tfLabel && hasSummary) {
-      tfLabel.innerHTML = 'TOTAL &nbsp;<span style="color:var(--t3);font-weight:400;">' + SUMMARY.total_pairs_scored + ' pairs scored</span>';
-    }
-    if (tfTotal && hasSummary) {
-      tfTotal.innerHTML = SUMMARY.total_setup_saving_hrs + ' hrs &nbsp;<span style="color:var(--t3);font-weight:400;">$' + SUMMARY.weekly_value.toLocaleString() + '</span>';
-    }
-    var html = '';
-    SIMILARITY_PAIRS.forEach(function(p) {
-      var isHigh    = p.label === 'HIGH MATCH';
-      var isNoMatch = p.label === 'NO MATCH';
-      var rowBg     = isHigh ? 'background:var(--amber-08);' : '';
-      var rowOp     = isNoMatch ? 'opacity:0.4;' : '';
-      var scoreColor = isHigh ? 'var(--amber)' : isNoMatch ? 'var(--t4)' : 'var(--t2)';
-      var barColor   = isHigh ? 'var(--amber)' : isNoMatch ? 'var(--t4)' : 'var(--t2)';
-      var savingColor = p.setup_saving_hrs > 0 ? 'var(--teal)' : 'var(--t4)';
-      html += '<tr style="border-bottom:1px solid var(--b1);' + rowBg + rowOp + '">' +
-        '<td style="padding:9px 14px;color:var(--t1);">'  + esc(p.wo_a)   + '</td>' +
-        '<td style="padding:9px 14px;color:var(--t1);">'  + esc(p.wo_b)   + '</td>' +
-        '<td style="padding:9px 14px;color:var(--t3);">'  + esc(p.family) + '</td>' +
-        '<td style="padding:9px 14px;min-width:80px;">' +
-          '<div style="color:' + scoreColor + ';">' + Math.round(p.score * 100) + '%</div>' +
-          '<div class="score-mini-bar-wrap"><div class="score-mini-bar" style="width:' +
-            Math.round(p.score * 100) + '%;background:' + barColor + ';"></div></div>' +
-        '</td>' +
-        '<td style="padding:9px 14px;text-align:right;color:' + savingColor + ';">' +
-          (p.setup_saving_hrs > 0 ? p.setup_saving_hrs.toFixed(1) + ' hr' : '&mdash;') +
-        '</td>' +
-        '</tr>';
-    });
-    tbody.innerHTML = html;
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAct3);
-  } else {
-    initAct3();
-  }
-
-  /* ══════════════════════════════════════════════════
-     ACT 4 — THREE MODULES
-  ══════════════════════════════════════════════════ */
-
-  /* Mini Load Chart data
-     W13: MILL-B down, MILL-A absorbing extra load
-     W14: from W14_FORECAST — GRIND 87, LATHE-A 84, MILL-A 70
-     W15: normalising after MILL-B return             */
-  var MLC_DATA = [
-    { wc:'LATHE-A', w13:75, w14:84, w15:68 },
-    { wc:'MILL-A',  w13:91, w14:70, w15:60 },
-    { wc:'GRIND',   w13:65, w14:87, w15:72 },
-    { wc:'INSPECT', w13:55, w14:58, w15:50 },
-    { wc:'MILL-B',  w13:0,  w14:45, w15:62, w13_down:true }
-  ];
-
-  function mlcBarColor(pct) {
-    return pct >= 85 ? 'var(--red)' : pct >= 70 ? 'var(--amber)' : 'var(--teal)';
-  }
-
-  function mlcCell(pct, isDown) {
-    if (isDown) {
-      return '<td class="mlc-cell">' +
-        '<div class="mlc-bar-wrap"><div class="mlc-bar" style="width:0%;background:var(--b3);"></div></div>' +
-        '<div class="mlc-down-label">DOWN</div>' +
-        '</td>';
-    }
-    return '<td class="mlc-cell">' +
-      '<div class="mlc-bar-wrap"><div class="mlc-bar" style="width:' + pct + '%;background:' + mlcBarColor(pct) + ';"></div></div>' +
-      '<div class="mlc-pct">' + pct + '%</div>' +
-      '</td>';
-  }
-
-  function buildMlcTable() {
-    var tbody = document.getElementById('mlc-tbody');
-    if (!tbody) return;
-    var html = '';
-    MLC_DATA.forEach(function(r) {
-      html += '<tr>' +
-        '<td class="mlc-wc">' + esc(r.wc) + '</td>' +
-        mlcCell(r.w13, r.w13_down) +
-        mlcCell(r.w14) +
-        mlcCell(r.w15) +
-        '</tr>';
-    });
-    tbody.innerHTML = html;
-  }
-
-  function toggleExpand(panelId, btnId) {
-    var panel = document.getElementById(panelId);
-    var btn   = document.getElementById(btnId);
-    if (!panel) return;
-    var isOpen = panel.classList.contains('open');
-    panel.classList.toggle('open', !isOpen);
-    if (btn) btn.textContent = isOpen ? 'VIEW 5 WORKFLOW STEPS ↓' : 'HIDE WORKFLOW STEPS ↑';
-  }
-
-  function initAct4() {
-    buildMlcTable();
-    populateAct4FromData();
-  }
-
-  function populateAct4FromData() {
-    var hasWO   = (typeof WORK_ORDERS !== 'undefined');
-    var hasNO   = (typeof NEW_ORDERS  !== 'undefined');
-    var hasOps  = (typeof OPERATORS   !== 'undefined');
-    var hasMach = (typeof MACHINES    !== 'undefined');
-    var hasW12  = (typeof W12_ACTUALS !== 'undefined');
-    var hasW14  = (typeof W14_FORECAST!== 'undefined');
-    var hasSumm = (typeof SUMMARY     !== 'undefined');
-
-    /* Module 0 */
-    var woCount = document.getElementById('m0-wo-count');
-    if (woCount && (hasWO || hasNO)) {
-      var n = (hasWO ? WORK_ORDERS.length : 18) + (hasNO ? NEW_ORDERS.length : 4);
-      var dot = '<div class="mod-metric-dot"></div>';
-      woCount.innerHTML = dot + n + ' Work Orders locked';
-    }
-    var opsWcs = document.getElementById('m0-ops-wcs');
-    if (opsWcs) {
-      var opN = hasOps  ? OPERATORS.length : 10;
-      var wcN = hasMach ? MACHINES.length  : 8;
-      var dot = '<div class="mod-metric-dot"></div>';
-      opsWcs.innerHTML = dot + opN + ' Operators &nbsp;&middot;&nbsp; ' + wcN + ' Work Centres';
-    }
-
-    /* Module 1 */
-    var m1ov = document.getElementById('m1-overruns');
-    if (m1ov && hasW12) {
-      var dot = '<div class="mod-metric-dot"></div>';
-      m1ov.innerHTML = dot + W12_ACTUALS.setup_overruns.length + ' setup overruns detected in W12';
-    }
-    var m1gr = document.getElementById('m1-grind-risk');
-    if (m1gr && hasW14) {
-      var grind = W14_FORECAST.risks.filter(function(r){ return r.wc === 'GRIND'; })[0];
-      if (grind) {
-        var dot = '<div class="mod-metric-dot"></div>';
-        m1gr.innerHTML = dot + 'W14 GRIND risk ' + grind.util_pct + '% flagged';
-      }
-    }
-    var m1cf = document.getElementById('m1-carry');
-    if (m1cf && hasW12) {
-      var dot = '<div class="mod-metric-dot"></div>';
-      m1cf.innerHTML = dot + W12_ACTUALS.carry_forwards + ' carry-forward jobs identified';
-    }
-
-    /* Module SS metrics */
-    var mssPairs = document.getElementById('mss-pairs');
-    var mssLathe = document.getElementById('mss-lathe');
-    var mssGrind = document.getElementById('mss-grind');
-    var mssTotal = document.getElementById('mss-total');
-    var mssSub   = document.getElementById('mss-sub');
-    if (hasSumm) {
-      var dot = '<div class="mod-metric-dot"></div>';
-      if (mssPairs) mssPairs.innerHTML = dot + SUMMARY.high_matches + ' similarity pairs identified';
-      if (mssLathe) mssLathe.innerHTML = dot + SUMMARY.hrs_saved_lathe_a + ' hrs saved at LATHE-A';
-      if (mssGrind) mssGrind.innerHTML = dot + SUMMARY.hrs_saved_grind   + ' hrs saved at GRIND';
-      if (mssTotal) mssTotal.textContent = SUMMARY.total_setup_saving_hrs + ' hrs = $' + SUMMARY.weekly_value.toLocaleString();
-      if (mssSub)   mssSub.innerHTML = 'this week &nbsp;&middot;&nbsp; $' + SUMMARY.annual_value.toLocaleString() + ' annualised';
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAct4);
-  } else {
-    initAct4();
-  }
-
-  /* ══════════════════════════════════════════════════
-     ACT 5 — TOTAL IMPACT
-  ══════════════════════════════════════════════════ */
-  var act5Fired = false;
-
-  function buildBaTable() {
-    var tbody = document.getElementById('ba-tbody');
-    if (!tbody) return;
-    var ic = (typeof IMPACT_COMPARISON !== 'undefined') ? IMPACT_COMPARISON : null;
-    var wo = ic ? ic.without_torq : { setup_hrs:16.75, overtime_hrs:12, grind_util_w14:91, late_wos:2 };
-    var wt = ic ? ic.with_torq    : { setup_hrs:8.45,  overtime_hrs:0,  grind_util_w14:74, late_wos:0, weekly_saving:1477 };
-
-    var rows = [
-      { label:'Setup hours required',
-        woval: wo.setup_hrs.toFixed(2) + ' hrs', wocol: 'var(--t2)',
-        wtval: wt.setup_hrs.toFixed(2) + ' hrs', wtcol: 'var(--teal)', wtsize: null },
-      { label:'Overtime hours',
-        woval: wo.overtime_hrs + ' hrs', wocol: 'var(--red)',
-        wtval: wt.overtime_hrs + ' hrs', wtcol: 'var(--teal)', wtsize: null, wtbold: true },
-      { label:'W14 GRIND utilisation',
-        woval: wo.grind_util_w14 + '%',  wocol: 'var(--red)',
-        wtval: wt.grind_util_w14 + '%',  wtcol: 'var(--teal)', wtsize: null, wtbold: true },
-      { label:'Late work orders',
-        woval: wo.late_wos + '',          wocol: 'var(--red)',
-        wtval: wt.late_wos + '',          wtcol: 'var(--teal)', wtsize: null, wtbold: true },
-      { label:'Weekly value recovered',
-        woval: '—',                       wocol: 'var(--t4)',
-        wtval: '$' + (wt.weekly_saving || wt.weekly_saving === 0 ? Number(wt.weekly_saving).toLocaleString() : '1,477'),
-        wtcol: 'var(--amber)', wtsize: '22px', wtbold: true }
-    ];
-
-    var html = '';
-    rows.forEach(function(r) {
-      html += '<tr class="ba-row">' +
-        '<td class="ba-label">' + esc(r.label) + '</td>' +
-        '<td class="ba-without" style="color:' + r.wocol + ';">' + esc(r.woval) + '</td>' +
-        '<td class="ba-arrow-td">↓</td>' +
-        '<td class="ba-with" style="color:' + r.wtcol + ';' +
-          (r.wtsize ? 'font-size:' + r.wtsize + ';' : '') +
-          (r.wtbold ? 'font-weight:600;' : '') + '">' +
-          esc(r.wtval) +
-        '</td>' +
-        '</tr>';
-    });
-    tbody.innerHTML = html;
-  }
-
-  function flashBaWithCol() {
-    var cells = document.querySelectorAll('#ba-tbody .ba-with');
-    cells.forEach(function(c, i) {
-      setTimeout(function() {
-        c.classList.remove('flashed');
-        void c.offsetWidth; // reflow
-        c.classList.add('flashed');
-      }, i * 80);
-    });
-  }
-
-  function initAct5() {
-    buildBaTable();
-    var sec = document.getElementById('section-act5');
-    if (!sec) return;
-    var obs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting && !act5Fired) {
-          act5Fired = true;
-          flashBaWithCol();
-          var annualTarget = (typeof IMPACT_COMPARISON !== 'undefined' && IMPACT_COMPARISON.with_torq.annual_saving)
-            ? IMPACT_COMPARISON.with_torq.annual_saving
-            : (typeof SUMMARY !== 'undefined' ? SUMMARY.annual_value : 76827);
-          var el = document.getElementById('act5-annual-num');
-          if (el) countUp(el, annualTarget, 1800, { prefix:'$', decimals:0 });
-          obs.disconnect();
-        }
-      });
-    }, { threshold: 0.2 });
-    obs.observe(sec);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAct5);
-  } else {
-    initAct5();
-  }
-
-  /* ══════════════════════════════════════════════════
-     RESULTS — PERSONALISED
-  ══════════════════════════════════════════════════ */
-  var resultsFired = false;
-  var resultsCalc  = null;
-
-  function calculateResults() {
-    var profile = tourState.shopProfile || {};
-    var weeklyWOs = ({ '10-20':15, '21-40':28, '41-60':48, '60+':75 }[profile.weeklyWOs]) || 22;
-    var rate      = parseInt(profile.shopRate) || 178;
-    var scale     = weeklyWOs / 22;
-    var baseSaved    = (typeof SUMMARY !== 'undefined') ? SUMMARY.total_setup_saving_hrs : 8.3;
-    var setupSaved   = parseFloat((baseSaved * scale).toFixed(1));
-    var weeklySaving = Math.round(setupSaved * rate);
-    var annualSaving = weeklySaving * 52;
-    var fiveYear     = annualSaving * 5;
-    var otSaved      = Math.round(12 * scale);
-    var pairs        = Math.round(10 * scale);
-    return {
-      weeklyWOs: weeklyWOs, rate: rate, scale: scale,
-      setupSaved: setupSaved, weeklySaving: weeklySaving,
-      annualSaving: annualSaving, fiveYear: fiveYear,
-      otSaved: otSaved, pairs: pairs
-    };
-  }
-
-  function fmtMoney(n) {
-    return '$' + Math.round(n).toLocaleString();
-  }
-
-  function buildResultsStatic(calc) {
-    /* Eyebrow date */
-    var now = new Date();
-    var dateStr = now.toLocaleDateString('en-CA', { year:'numeric', month:'long', day:'numeric' });
-    var eyebrow = document.getElementById('results-eyebrow');
-    if (eyebrow) eyebrow.textContent = 'RESULTS FOR YOUR SHOP — ' + dateStr.toUpperCase();
-
-    /* Sub line */
-    var sub = document.getElementById('results-annual-sub');
-    if (sub) sub.textContent = 'Based on ' + calc.weeklyWOs + ' WOs per week at $' + calc.rate + '/hr';
-
-    /* Footer date */
-    var fd = document.getElementById('results-footer-date');
-    if (fd) fd.textContent = dateStr;
-
-    /* Cost of status quo */
-    var csqEl = document.getElementById('results-csq');
-    if (csqEl) {
-      var otAnnual = Math.round(calc.otSaved * calc.rate * 52);
-      csqEl.innerHTML =
-        '<div class="csq-row"><div class="csq-dot"></div>' +
-          '<div class="csq-label">Setup waste</div>' +
-          '<div class="csq-val">' + fmtMoney(calc.annualSaving) + ' every year</div></div>' +
-        '<div class="csq-row"><div class="csq-dot"></div>' +
-          '<div class="csq-label">Overtime premium</div>' +
-          '<div class="csq-val">' + fmtMoney(otAnnual) + ' every year</div></div>' +
-        '<div class="csq-row" style="border-bottom:none;"><div class="csq-dot"></div>' +
-          '<div class="csq-label">Unplanned crises</div>' +
-          '<div class="csq-val">2–3 events every year</div></div>';
-    }
-  }
-
-  function fireResultsCountUps(calc) {
-    /* Hero annual */
-    var heroEl = document.getElementById('results-annual-num');
-    if (heroEl) countUp(heroEl, calc.annualSaving, 2000, { prefix:'$', decimals:0 });
-
-    /* Metric cards */
-    var rmSetup   = document.getElementById('rm-setup');
-    var rmWeekly  = document.getElementById('rm-weekly');
-    var rmOt      = document.getElementById('rm-ot');
-    var rmPairs   = document.getElementById('rm-pairs');
-    var rmFiveYear= document.getElementById('rm-fiveyear');
-
-    if (rmSetup)    countUp(rmSetup,    calc.setupSaved,    1200, { suffix:' hrs', decimals:1 });
-    if (rmWeekly)   countUp(rmWeekly,   calc.weeklySaving,  1400, { prefix:'$', decimals:0 });
-    if (rmOt)       countUp(rmOt,       calc.otSaved,       1200, { suffix:' hrs', decimals:0 });
-    if (rmPairs)    countUp(rmPairs,    calc.pairs,         1200, { decimals:0 });
-    if (rmFiveYear) countUp(rmFiveYear, calc.fiveYear,      1800, { prefix:'$', decimals:0 });
-  }
-
-  function shareResults() {
-    if (!resultsCalc) return;
-    var data = btoa(JSON.stringify({
-      annual:  resultsCalc.annualSaving,
-      weekly:  resultsCalc.weeklySaving,
-      profile: tourState.shopProfile
-    }));
-    window.location.hash = data;
-    var flash = document.getElementById('share-flash');
-    if (flash) {
-      flash.textContent = 'Link copied to address bar ✓';
-      setTimeout(function() { flash.textContent = ''; }, 3000);
-    }
-  }
-
-  function restartDemo() {
-    tourState.currentSection    = 'section-overview';
-    tourState.completedSections = [];
-    tourState.profileComplete   = false;
-    act3Fired = false;
-    act3CurrentEntry = null;
-    act5Fired = false;
-    resultsFired = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(function() { updateNav('section-overview'); }, 400);
-  }
-
-  function setResultsDirect(calc) {
-    var heroEl = document.getElementById('results-annual-num');
-    if (heroEl) heroEl.textContent = '$' + Math.round(calc.annualSaving).toLocaleString();
-    var rmSetup    = document.getElementById('rm-setup');
-    var rmWeekly   = document.getElementById('rm-weekly');
-    var rmOt       = document.getElementById('rm-ot');
-    var rmPairs    = document.getElementById('rm-pairs');
-    var rmFiveYear = document.getElementById('rm-fiveyear');
-    if (rmSetup)    rmSetup.textContent    = calc.setupSaved.toFixed(1) + ' hrs';
-    if (rmWeekly)   rmWeekly.textContent   = '$' + Math.round(calc.weeklySaving).toLocaleString();
-    if (rmOt)       rmOt.textContent       = calc.otSaved + ' hrs';
-    if (rmPairs)    rmPairs.textContent    = calc.pairs;
-    if (rmFiveYear) rmFiveYear.textContent = '$' + Math.round(calc.fiveYear).toLocaleString();
-  }
-
-  function initResults() {
-    resultsCalc = calculateResults();
-    buildResultsStatic(resultsCalc);
-
-    var sec = document.getElementById('section-results');
-    if (!sec) return;
-    var obs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting && !resultsFired) {
-          resultsFired = true;
-          /* Recalculate in case profile was filled on the way through */
-          resultsCalc = calculateResults();
-          buildResultsStatic(resultsCalc);
-          fireResultsCountUps(resultsCalc);
-          obs.disconnect();
-        }
-      });
-    }, { threshold: 0.1 });
-    obs.observe(sec);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initResults);
-  } else {
-    initResults();
-  }
   </script>
 
 </body>
