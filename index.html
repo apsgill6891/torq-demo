@@ -2903,6 +2903,13 @@
       </div>
     </div>
 
+    <!-- PART SELECTOR TABS -->
+    <div id="act3-tabs" style="background:var(--surface);border-bottom:1px solid var(--b2);">
+      <div class="container" style="padding:0 48px;">
+        <div class="dv-tabs" style="border:none;border-radius:0;height:40px;background:transparent;"></div>
+      </div>
+    </div>
+
     <!-- SECTION A — THE MATCH -->
     <div class="container" style="padding:48px 48px 0;">
       <div style="text-align:center;margin-bottom:36px;">
@@ -2925,7 +2932,7 @@
             <div class="oz-zone oz-journal"  id="oz-jnl-left"><span class="oz-pill oz-blue">Ø38.100 JOURNAL</span></div>
             <div class="oz-zone oz-route"    id="oz-rte-left"><span class="oz-pill oz-amber">SAW → LATHE-A → GRIND</span></div>
           </div>
-          <div class="act3-draw-label">
+          <div class="act3-draw-label" id="act3-label-left">
             <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--amber);">WO-4001</span>
             <span style="font-family:var(--mono);font-size:10px;color:var(--t3);">T24-SHAFT</span>
             <span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--amber-15);color:var(--amber);border-radius:var(--r4);border:1px solid var(--amber-40);">IN PROGRESS</span>
@@ -2958,8 +2965,8 @@
           <div class="match-pill" id="pill-wc">
             <span class="oz-pill oz-blue">WC FAMILY MATCH</span>
           </div>
-          <div style="font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center;line-height:1.6;margin-top:4px;">
-            1.0 hr setup saving<br>identified
+          <div id="act3-score-saving" style="font-family:var(--mono);font-size:10px;color:var(--t3);text-align:center;line-height:1.6;margin-top:4px;">
+            1.0 hr setup saving identified
           </div>
         </div>
 
@@ -2974,7 +2981,7 @@
             <div class="oz-zone oz-journal"  id="oz-jnl-right"><span class="oz-pill oz-blue">Ø38.100 JOURNAL</span></div>
             <div class="oz-zone oz-route"    id="oz-rte-right"><span class="oz-pill oz-amber">SAW → LATHE-A → GRIND</span></div>
           </div>
-          <div class="act3-draw-label">
+          <div class="act3-draw-label" id="act3-label-right">
             <span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal);">WO-NEW-001</span>
             <span style="font-family:var(--mono);font-size:10px;color:var(--t3);">T24-SHAFT</span>
             <span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--teal-08);color:var(--teal);border-radius:var(--r4);border:1px solid rgba(15,184,150,0.30);">NEW ORDER</span>
@@ -2991,7 +2998,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px;">
 
         <!-- WITHOUT TORQ -->
-        <div class="save-panel save-panel-red">
+        <div id="act3-panel-without" class="save-panel save-panel-red">
           <div class="save-panel-head" style="color:var(--red);">WITHOUT TORQ</div>
           <div class="save-row">
             <span>Setup WO-4001 &nbsp;<span style="color:var(--t3);">LATHE-A</span></span>
@@ -3007,7 +3014,7 @@
         </div>
 
         <!-- WITH TORQ BATCHED -->
-        <div class="save-panel save-panel-teal">
+        <div id="act3-panel-with" class="save-panel save-panel-teal">
           <div class="save-panel-head" style="color:var(--teal);">WITH TORQ — BATCHED</div>
           <div class="save-row">
             <span>Setup WO-4001 &nbsp;<span style="color:var(--t3);">LATHE-A</span></span>
@@ -4200,8 +4207,45 @@
      ACT 3 — SAME/SIMILAR MATCH
   ══════════════════════════════════════════════════ */
   var act3Fired = false;
+  var act3CurrentEntry = null;
+
+  var ACT3_ENTRIES = [
+    { newWo:'WO-NEW-001', existWo:'WO-4001', score:0.91, scoreInt:91,
+      family:'T24-SHAFT', wc:'LATHE-A',
+      drawLeft:'./drawings/drawing_shaft_T24-16585C.svg',
+      drawRight:'./drawings/drawing_shaft_T24-16600C.svg',
+      material_match:true, routing_match:true, wc_overlap:true,
+      saving_hrs:1.0, setup_hrs:1.50,
+      matLabel:'4140 HT', routeLabel:'SAW → LATHE-A → GRIND',
+      jnlLabel:'Ø38.100 JOURNAL' },
+    { newWo:'WO-NEW-002', existWo:'WO-4003', score:0.88, scoreInt:88,
+      family:'F55-FLANGE', wc:'LATHE-B',
+      drawLeft:'./drawings/drawing_flange_F55-30012B.svg',
+      drawRight:'./drawings/drawing_flange_F55-30015B.svg',
+      material_match:true, routing_match:true, wc_overlap:true,
+      saving_hrs:0.8, setup_hrs:1.25,
+      matLabel:'4340', routeLabel:'SAW → LATHE-B → MILL-A',
+      jnlLabel:'Ø120 BOLT CIRCLE' },
+    { newWo:'WO-NEW-003', existWo:'WO-4011', score:0.87, scoreInt:87,
+      family:'T24-SHAFT', wc:'LATHE-A',
+      drawLeft:'./drawings/drawing_shaft_T24-18200C.svg',
+      drawRight:'./drawings/drawing_shaft_T24-20100C.svg',
+      material_match:true, routing_match:true, wc_overlap:true,
+      saving_hrs:1.0, setup_hrs:1.50,
+      matLabel:'4140 HT', routeLabel:'SAW → LATHE-A → GRIND',
+      jnlLabel:'Ø44.450 JOURNAL' },
+    { newWo:'WO-NEW-004', existWo:'WO-4019', score:0.93, scoreInt:93,
+      family:'S12-SLEEVE', wc:'GRIND',
+      drawLeft:'./drawings/drawing_sleeve_S12-08820C.svg',
+      drawRight:'./drawings/drawing_sleeve_S12-08811C.svg',
+      material_match:true, routing_match:true, wc_overlap:true,
+      saving_hrs:1.2, setup_hrs:1.00,
+      matLabel:'4140 HT', routeLabel:'LATHE-A → GRIND → INSPECT',
+      jnlLabel:'Ø55.000 BORE' }
+  ];
 
   function initAct3() {
+    buildAct3Tabs();
     buildMatchesTable();
     buildCascadeRows();
 
@@ -4212,7 +4256,9 @@
       entries.forEach(function(e) {
         if (e.isIntersecting && !act3Fired) {
           act3Fired = true;
-          animateScoreArc();
+          var entry = act3CurrentEntry || ACT3_ENTRIES[0];
+          applyAct3Entry(entry);
+          animateScoreArcTo(entry.score, entry.scoreInt);
           animateCascade();
           obs.disconnect();
         }
@@ -4221,53 +4267,170 @@
     obs.observe(sec);
   }
 
-  function animateScoreArc() {
+  function buildAct3Tabs() {
+    var container = document.getElementById('act3-tabs');
+    if (!container) return;
+    var wrap = container.querySelector('.dv-tabs');
+    if (!wrap) return;
+    var html = '';
+    ACT3_ENTRIES.forEach(function(entry, i) {
+      html += '<button class="dv-tab' + (i === 0 ? ' active' : '') + '" ' +
+        'onclick="selectAct3Tab(ACT3_ENTRIES[' + i + '])">' +
+        esc(entry.newWo) + ' <span style="color:var(--t4);margin-left:4px;">' + esc(entry.family) + '</span>' +
+        '</button>';
+    });
+    wrap.innerHTML = html;
+    act3CurrentEntry = ACT3_ENTRIES[0];
+  }
+
+  function selectAct3Tab(entry) {
+    act3CurrentEntry = entry;
+
+    // Update tab active state
+    var tabs = document.querySelectorAll('#act3-tabs .dv-tab');
+    tabs.forEach(function(t, i) {
+      t.classList.toggle('active', ACT3_ENTRIES[i] === entry);
+    });
+
+    // Fade drawings out, swap, fade back in
+    var imgLeft  = document.getElementById('act3-img-left');
+    var imgRight = document.getElementById('act3-img-right');
+    if (imgLeft && imgRight) {
+      imgLeft.style.transition  = 'opacity 300ms ease';
+      imgRight.style.transition = 'opacity 300ms ease';
+      imgLeft.style.opacity  = '0';
+      imgRight.style.opacity = '0';
+      setTimeout(function() {
+        applyAct3Entry(entry);
+        imgLeft.style.opacity  = '1';
+        imgRight.style.opacity = '1';
+        animateScoreArcTo(entry.score, entry.scoreInt);
+      }, 300);
+    } else {
+      applyAct3Entry(entry);
+      animateScoreArcTo(entry.score, entry.scoreInt);
+    }
+  }
+
+  function applyAct3Entry(entry) {
+    // Heading & sub
+    var heading = document.getElementById('act3-heading');
+    var sub     = document.getElementById('act3-sub');
+    if (heading) heading.textContent = 'Score ' + entry.scoreInt + '% \u2014 ' + entry.family + ' Family';
+    if (sub)     sub.textContent     = entry.existWo + ' in progress \u00a0\u2014\u00a0 ' + entry.newWo + ' arrived Sunday';
+
+    // Drawing src
+    var imgLeft  = document.getElementById('act3-img-left');
+    var imgRight = document.getElementById('act3-img-right');
+    if (imgLeft)  imgLeft.src  = entry.drawLeft;
+    if (imgRight) imgRight.src = entry.drawRight;
+
+    // Draw labels
+    var labelLeft  = document.getElementById('act3-label-left');
+    var labelRight = document.getElementById('act3-label-right');
+    if (labelLeft) {
+      labelLeft.innerHTML =
+        '<span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--amber);">' + esc(entry.existWo) + '</span>' +
+        '<span style="font-family:var(--mono);font-size:10px;color:var(--t3);">' + esc(entry.family) + '</span>' +
+        '<span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--amber-15);color:var(--amber);border-radius:var(--r4);border:1px solid var(--amber-40);">IN PROGRESS</span>';
+    }
+    if (labelRight) {
+      labelRight.innerHTML =
+        '<span style="font-family:var(--mono);font-size:11px;font-weight:600;color:var(--teal);">' + esc(entry.newWo) + '</span>' +
+        '<span style="font-family:var(--mono);font-size:10px;color:var(--t3);">' + esc(entry.family) + '</span>' +
+        '<span style="font-family:var(--mono);font-size:10px;padding:2px 8px;background:var(--teal-08);color:var(--teal);border-radius:var(--r4);border:1px solid rgba(15,184,150,0.30);">NEW ORDER</span>';
+    }
+
+    // Update overlay pill text then hide all overlays
+    ['oz-mat-left','oz-mat-right'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.querySelector('.oz-pill').textContent = entry.matLabel; el.classList.remove('visible'); }
+    });
+    ['oz-rte-left','oz-rte-right'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.querySelector('.oz-pill').textContent = entry.routeLabel; el.classList.remove('visible'); }
+    });
+    ['oz-jnl-left','oz-jnl-right'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.querySelector('.oz-pill').textContent = entry.jnlLabel; el.classList.remove('visible'); }
+    });
+
+    // Reset arc + pills
+    var fill    = document.getElementById('act3-arc-fill');
+    var counter = document.getElementById('act3-arc-counter');
+    if (fill)    { fill.style.strokeDashoffset = 251.2; fill._oz30 = false; fill._oz60 = false; fill._oz85 = false; }
+    if (counter) counter.textContent = '0%';
+    ['pill-material','pill-route','pill-wc'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('visible');
+    });
+
+    // Score saving text
+    var saving = document.getElementById('act3-score-saving');
+    if (saving) saving.textContent = entry.saving_hrs.toFixed(1) + ' hr setup saving identified';
+
+    // Save panels
+    var reuse_hrs = entry.setup_hrs - entry.saving_hrs;
+    var without = document.getElementById('act3-panel-without');
+    var withT   = document.getElementById('act3-panel-with');
+    if (without) {
+      without.innerHTML =
+        '<div class="save-panel-head" style="color:var(--red);">WITHOUT TORQ</div>' +
+        '<div class="save-row"><span>Setup ' + esc(entry.existWo) + ' &nbsp;<span style="color:var(--t3);">' + esc(entry.wc) + '</span></span><span>' + entry.setup_hrs.toFixed(2) + ' hrs</span></div>' +
+        '<div class="save-row"><span>Setup ' + esc(entry.newWo) + ' &nbsp;<span style="color:var(--t3);">' + esc(entry.wc) + '</span></span><span>' + entry.setup_hrs.toFixed(2) + ' hrs</span></div>' +
+        '<div class="save-total" style="color:var(--red);"><span>TOTAL</span><span>' + (entry.setup_hrs * 2).toFixed(2) + ' hrs</span></div>';
+    }
+    if (withT) {
+      withT.innerHTML =
+        '<div class="save-panel-head" style="color:var(--teal);">WITH TORQ — BATCHED</div>' +
+        '<div class="save-row"><span>Setup ' + esc(entry.existWo) + ' &nbsp;<span style="color:var(--t3);">' + esc(entry.wc) + '</span></span><span>' + entry.setup_hrs.toFixed(2) + ' hrs</span></div>' +
+        '<div class="save-row"><span>Reuse setup ' + esc(entry.newWo) + '</span><span style="color:var(--teal);">' + reuse_hrs.toFixed(2) + ' hrs</span></div>' +
+        '<div class="save-total" style="color:var(--teal);"><span>TOTAL</span><span>' + (entry.setup_hrs + reuse_hrs).toFixed(2) + ' hrs</span></div>' +
+        '<div class="save-delta">SAVING ' + entry.saving_hrs.toFixed(2) + ' hr</div>';
+    }
+  }
+
+  function animateScoreArcTo(score, scoreInt) {
     var fill    = document.getElementById('act3-arc-fill');
     var counter = document.getElementById('act3-arc-counter');
     if (!fill || !counter) return;
 
-    var score       = 0.91;
-    var totalDash   = 251.2;
+    var totalDash    = 251.2;
     var targetOffset = totalDash * (1 - score);
-    var duration    = 1500;
-    var start       = null;
+    var duration     = 1500;
+    var start        = null;
 
     function step(ts) {
       if (!start) start = ts;
       var pct  = Math.min((ts - start) / duration, 1);
       var ease = 1 - Math.pow(1 - pct, 3); // ease-out cubic
       var offset    = totalDash - ease * (totalDash - targetOffset);
-      var displayed = Math.round(ease * 91);
+      var displayed = Math.round(ease * scoreInt);
 
       fill.style.strokeDashoffset = offset;
       counter.textContent = displayed + '%';
 
-      // Reveal overlay zones at score thresholds
       if (displayed >= 30 && !fill._oz30) {
         fill._oz30 = true;
-        showOverlay('oz-mat-left');
-        showOverlay('oz-mat-right');
+        showOverlay('oz-mat-left'); showOverlay('oz-mat-right');
       }
       if (displayed >= 60 && !fill._oz60) {
         fill._oz60 = true;
-        showOverlay('oz-rte-left');
-        showOverlay('oz-rte-right');
+        showOverlay('oz-rte-left'); showOverlay('oz-rte-right');
       }
       if (displayed >= 85 && !fill._oz85) {
         fill._oz85 = true;
-        showOverlay('oz-jnl-left');
-        showOverlay('oz-jnl-right');
+        showOverlay('oz-jnl-left'); showOverlay('oz-jnl-right');
       }
 
       if (pct < 1) {
         requestAnimationFrame(step);
       } else {
-        counter.textContent = '91%';
+        counter.textContent = scoreInt + '%';
       }
     }
     requestAnimationFrame(step);
 
-    // Reveal match pills sequentially
     setTimeout(function() { showPill('pill-material'); }, 500);
     setTimeout(function() { showPill('pill-route');    }, 900);
     setTimeout(function() { showPill('pill-wc');       }, 1300);
@@ -4689,6 +4852,7 @@
     tourState.completedSections = [];
     tourState.profileComplete   = false;
     act3Fired = false;
+    act3CurrentEntry = null;
     act5Fired = false;
     resultsFired = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
