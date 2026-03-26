@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="780" viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="1100" height="780" fill="#f8f6f0"/>
+<rect x="15" y="15" width="1070" height="750" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="20" y="20" width="1060" height="740" fill="none" stroke="#1a1a1a" stroke-width="0.75"/>
+
+<!-- TITLE BLOCK -->
+<rect x="700" y="640" width="380" height="110" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="700" y1="665" x2="1080" y2="665" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="700" y1="688" x2="1080" y2="688" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="700" y1="711" x2="1080" y2="711" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="700" y1="730" x2="1080" y2="730" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="840" y1="640" x2="840" y2="750" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="960" y1="688" x2="960" y2="750" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="770" y="657" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">PRECISIONWORKS CNC LTD.</text>
+<text x="770" y="701" font-size="8" fill="#555">PART NAME:</text>
+<text x="770" y="710" font-size="10" font-weight="bold" fill="#1a1a1a">INNER SLEEVE</text>
+<text x="990" y="701" font-size="8" fill="#555">MATERIAL:</text>
+<text x="990" y="710" font-size="9" font-weight="bold" fill="#1a1a1a">4140 HT</text>
+<text x="770" y="723" font-size="8" fill="#555">PART NUMBER:</text>
+<text x="770" y="733" font-size="11" font-weight="bold" fill="#1a1a1a">S12-08811C</text>
+<text x="990" y="723" font-size="8" fill="#555">FINISH:</text>
+<text x="990" y="733" font-size="9" fill="#1a1a1a">0.8 Ra OD GROUND</text>
+<text x="770" y="744" font-size="8" fill="#555">CUSTOMER:</text>
+<text x="840" y="744" font-size="8" fill="#1a1a1a">CORNELL WELDING &amp; FAB</text>
+<text x="990" y="744" font-size="8" fill="#555">QTY:</text>
+<text x="1040" y="744" font-size="9" font-weight="bold" fill="#1a1a1a">15</text>
+
+<!-- REV BLOCK -->
+<rect x="700" y="590" width="380" height="50" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="700" y1="605" x2="1080" y2="605" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="730" y1="590" x2="730" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="900" y1="590" x2="900" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="990" y1="590" x2="990" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="715" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">REV</text>
+<text x="815" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">DESCRIPTION</text>
+<text x="945" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">DATE</text>
+<text x="1035" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">APPROVED</text>
+<text x="715" y="618" font-size="8" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="815" y="618" font-size="7.5" fill="#1a1a1a" text-anchor="middle">INITIAL RELEASE</text>
+<text x="945" y="618" font-size="7.5" fill="#1a1a1a" text-anchor="middle">2025-01-15</text>
+<text x="1035" y="618" font-size="7.5" fill="#1a1a1a" text-anchor="middle">DM</text>
+<text x="715" y="632" font-size="8" font-weight="bold" fill="#cc0000" text-anchor="middle">C ←</text>
+<text x="815" y="632" font-size="7.5" fill="#1a1a1a" text-anchor="middle">GROOVE DIM + CHAMFER ADDED</text>
+<text x="945" y="632" font-size="7.5" fill="#1a1a1a" text-anchor="middle">2026-02-28</text>
+<text x="1035" y="632" font-size="7.5" fill="#1a1a1a" text-anchor="middle">MT</text>
+
+<!-- GENERAL NOTES -->
+<text x="35" y="600" font-size="8.5" font-weight="bold" fill="#1a1a1a">GENERAL NOTES:</text>
+<text x="35" y="613" font-size="8" fill="#1a1a1a">1. ALL DIMENSIONS IN MILLIMETRES UNLESS OTHERWISE STATED.</text>
+<text x="35" y="625" font-size="8" fill="#1a1a1a">2. HARDNESS: 58-62 HRC AFTER HEAT TREAT. VERIFY PER LOT.</text>
+<text x="35" y="637" font-size="8" fill="#1a1a1a">3. OD GROUND TO Ø44.450 ±0.005. CONCENTRICITY TO BORE: Ø0.010 T.I.R.</text>
+<text x="35" y="649" font-size="8" fill="#1a1a1a">4. RETAINING GROOVE: 2.5 WIDE × 1.5 DEEP, LOCATED 5.0 FROM EACH FACE.</text>
+<text x="35" y="661" font-size="8" fill="#1a1a1a">5. BORE: Ø32.000 +0/−0.010. SMOOTH, NO SCORING.</text>
+<text x="35" y="673" font-size="8" fill="#1a1a1a">6. SURFACE FINISH OD: 0.8 Ra. BORE: 1.6 Ra. FACES: 3.2 Ra.</text>
+<text x="35" y="685" font-size="8" fill="#1a1a1a">7. CHAMFERS 1×45° BOTH ENDS OD AND ID UNLESS NOTED.</text>
+<text x="35" y="697" font-size="8" fill="#1a1a1a">8. PART FAMILY: SLEEVE — ROUTE: SAW → LATHE-A → GRIND → INSPECT</text>
+<text x="35" y="709" font-size="8" fill="#cc0000" font-weight="bold">9. SAME/SIMILAR FAMILY: S12-SLEEVE. REF. S12-08820C (OUTER SLEEVE)</text>
+<text x="35" y="721" font-size="8" fill="#1a1a1a">10. THIRD ANGLE PROJECTION. DO NOT SCALE.</text>
+
+<!-- PART FAMILY TAG -->
+<rect x="35" y="35" width="210" height="40" fill="#f0e8ff" stroke="#7a3ab5" stroke-width="2" rx="3"/>
+<text x="45" y="52" font-size="9" font-weight="bold" fill="#4a1a7a">PART FAMILY: S12-SLEEVE</text>
+<text x="45" y="65" font-size="8" fill="#4a1a7a">SAME/SIMILAR: HIGH — S12-08820C</text>
+
+<!-- ===== FRONT VIEW — Sleeve cross section ===== -->
+<!-- Outer profile -->
+<rect x="130" y="220" width="400" height="160" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="2"/>
+<!-- Bore (hollow) -->
+<rect x="130" y="252" width="400" height="96" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- Section hatching top wall -->
+<line x1="135" y1="222" x2="148" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="148" y1="222" x2="161" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="161" y1="222" x2="174" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="174" y1="222" x2="187" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="187" y1="222" x2="200" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="200" y1="222" x2="213" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="213" y1="222" x2="226" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="226" y1="222" x2="239" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="239" y1="222" x2="252" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="252" y1="222" x2="265" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="265" y1="222" x2="278" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="278" y1="222" x2="291" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="291" y1="222" x2="304" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="304" y1="222" x2="317" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="317" y1="222" x2="330" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="330" y1="222" x2="343" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="343" y1="222" x2="356" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="356" y1="222" x2="369" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="369" y1="222" x2="382" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="382" y1="222" x2="395" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="395" y1="222" x2="408" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="408" y1="222" x2="421" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="421" y1="222" x2="434" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="434" y1="222" x2="447" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="447" y1="222" x2="460" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="460" y1="222" x2="473" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="473" y1="222" x2="486" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="486" y1="222" x2="499" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="499" y1="222" x2="512" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="512" y1="222" x2="525" y2="252" stroke="#1a1a1a" stroke-width="0.5"/>
+<!-- Bottom wall hatching -->
+<line x1="135" y1="348" x2="148" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="148" y1="348" x2="161" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="161" y1="348" x2="174" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="174" y1="348" x2="187" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="187" y1="348" x2="200" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="200" y1="348" x2="213" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="213" y1="348" x2="226" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="226" y1="348" x2="239" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="239" y1="348" x2="252" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="252" y1="348" x2="265" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="265" y1="348" x2="278" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="278" y1="348" x2="291" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="291" y1="348" x2="304" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="304" y1="348" x2="317" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="317" y1="348" x2="330" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="330" y1="348" x2="343" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="343" y1="348" x2="356" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="356" y1="348" x2="369" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="369" y1="348" x2="382" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="382" y1="348" x2="395" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="395" y1="348" x2="408" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="408" y1="348" x2="421" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="421" y1="348" x2="434" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="434" y1="348" x2="447" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="447" y1="348" x2="460" y2="378" stroke="#1a1a1a" stroke-width="0.5"/>
+
+<!-- Retaining grooves -->
+<rect x="130" y="246" width="20" height="12" fill="#b0aca4" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="510" y="246" width="20" height="12" fill="#b0aca4" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="130" y="342" width="20" height="12" fill="#b0aca4" stroke="#1a1a1a" stroke-width="1"/>
+<rect x="510" y="342" width="20" height="12" fill="#b0aca4" stroke="#1a1a1a" stroke-width="1"/>
+
+<!-- Ground OD highlight -->
+<rect x="130" y="220" width="400" height="5" fill="#a8c8e8" opacity="0.7"/>
+<rect x="130" y="375" width="400" height="5" fill="#a8c8e8" opacity="0.7"/>
+
+<!-- Centerline -->
+<line x1="100" y1="300" x2="560" y2="300" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/>
+
+<!-- Chamfers left end -->
+<polygon points="130,220 145,220 130,235" fill="#b8b4ac" stroke="#1a1a1a" stroke-width="1"/>
+<polygon points="130,380 145,380 130,365" fill="#b8b4ac" stroke="#1a1a1a" stroke-width="1"/>
+<!-- Chamfers right end -->
+<polygon points="530,220 515,220 530,235" fill="#b8b4ac" stroke="#1a1a1a" stroke-width="1"/>
+<polygon points="530,380 515,380 530,365" fill="#b8b4ac" stroke="#1a1a1a" stroke-width="1"/>
+
+<!-- END VIEW -->
+<circle cx="650" cy="300" r="75" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="2"/>
+<circle cx="650" cy="300" r="48" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+<!-- Retaining groove in end view -->
+<circle cx="650" cy="300" r="74" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="5,3"/>
+<circle cx="650" cy="300" r="2" fill="#1a1a1a"/>
+<line x1="565" y1="300" x2="735" y2="300" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/>
+<line x1="650" y1="215" x2="650" y2="385" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/>
+<!-- Surface finish ground -->
+<text x="725" y="228" font-size="10" fill="#1a1a1a">√</text>
+<text x="725" y="222" font-size="7" fill="#1a1a1a">0.8</text>
+<line x1="723" y1="225" x2="710" y2="235" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="650" y="410" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">END VIEW</text>
+
+<!-- DIMENSIONS -->
+<!-- Overall length -->
+<line x1="130" y1="400" x2="130" y2="415" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="530" y1="400" x2="530" y2="415" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="130" y1="411" x2="530" y2="411" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="330" y="426" font-size="9.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle">120.00 ±0.05</text>
+
+<!-- OD dim -->
+<line x1="85" y1="220" x2="98" y2="220" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="85" y1="380" x2="98" y2="380" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="91" y1="220" x2="91" y2="380" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="60" y="303" font-size="8.5" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90,60,303)">Ø44.450 ±0.005</text>
+
+<!-- Bore dim -->
+<line x1="330" y1="252" x2="350" y2="235" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="380" y="228" font-size="9.5" font-weight="bold" fill="#1a1a1a">Ø32.000 +0/−0.010</text>
+
+<!-- Wall thickness -->
+<line x1="540" y1="220" x2="555" y2="220" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="540" y1="252" x2="555" y2="252" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="550" y1="220" x2="550" y2="252" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="560" y="238" font-size="8" fill="#1a1a1a">6.2 WALL</text>
+
+<!-- Groove detail callout -->
+<line x1="150" y1="246" x2="130" y2="210" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="80" y="205" font-size="8.5" font-weight="bold" fill="#1a1a1a">2.5 WIDE</text>
+<text x="80" y="215" font-size="8.5" font-weight="bold" fill="#1a1a1a">1.5 DEEP</text>
+<text x="80" y="195" font-size="8" fill="#1a1a1a">RETAINING</text>
+<text x="80" y="185" font-size="8" fill="#1a1a1a">GROOVE TYP.</text>
+
+<!-- GD&T concentricity -->
+<rect x="380" y="155" width="140" height="20" fill="white" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="450" y1="155" x2="450" y2="175" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="385" y="168" font-size="9" fill="#1a1a1a">◎ Ø0.010 |A|</text>
+<line x1="450" y1="175" x2="330" y2="220" stroke="#1a1a1a" stroke-width="0.75" stroke-dasharray="4,2"/>
+<polygon points="330,220 336,213 338,221" fill="#1a1a1a"/>
+
+<!-- Front view label -->
+<text x="330" y="460" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">SECTION C-C (LONGITUDINAL)</text>
+<text x="330" y="470" font-size="8" fill="#555" text-anchor="middle">SCALE 1:1</text>
+
+</svg>

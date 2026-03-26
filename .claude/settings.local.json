@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v \"SUMMARY\\\\|baseSaved\\\\|total_setup\\\\|scale\\\\|//\")",
+      "Bash(git add:*)"
+    ]
+  }
+}

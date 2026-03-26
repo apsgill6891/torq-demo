@@ -1,0 +1,94 @@
+const W12_ACTUALS = {
+  week: "W12-2026",
+  period: "Mar 16-20 2026",
+  ops_planned: 14,
+  ops_completed: 11,
+  ops_not_done: 3,
+  expedite_events: 2,
+  carry_forwards: 5,
+  setup_overruns: [
+    { wo:"WO-4001", wc:"LATHE-A",
+      operator:"Dave Morrison",
+      planned_hrs:1.50, actual_hrs:3.25,
+      variance:+1.75,
+      cause:"Wrong offset file loaded — redo setup",
+      impact:"15 pieces carried to W13" },
+    { wo:"WO-4006", wc:"MILL-B",
+      operator:"Tom Weeks",
+      planned_hrs:1.25, actual_hrs:2.75,
+      variance:+1.50,
+      cause:"New fixture — first use penalty",
+      impact:"MILL-B failure discovered after this job" }
+  ],
+  machine_events: [
+    { wc:"MILL-B",
+      event:"BREAKDOWN",
+      day:"Wednesday W12",
+      desc:"Spindle bearing failure mid-week",
+      impact:"40+ hrs downstream disruption — W13 MILL-A overloaded" }
+  ],
+  not_completed: [
+    { wo:"WO-4015", wc:"LATHE-B",
+      reason:"Displaced by WO-4006 expedite",
+      carry_to:"W13" },
+    { wo:"WO-4010", wc:"MILL-B",
+      reason:"Machine down",
+      carry_to:"W13 on MILL-A" },
+    { wo:"WO-4008", wc:"LATHE-B",
+      reason:"Partial — 60 of 100 done",
+      carry_to:"W13" }
+  ]
+};
+
+const W13_PLAN = {
+  week: "W13-2026",
+  period: "Mar 23-27 2026",
+  ops_scheduled: 18,
+  setup_hrs_planned: 16.75,
+  runtime_hrs_planned: 89.4,
+  constraints: [
+    "MILL-B down — all milling on MILL-A only",
+    "OP-09 Lisa Huang on leave — LATHE-A coverage reduced",
+    "OP-05 Tom Weeks needs reassignment from MILL-B",
+    "WO-4001 HOT — Cornell Welding due Mar 25"
+  ]
+};
+
+const W14_FORECAST = {
+  week: "W14-2026",
+  risks: [
+    { wc:"LATHE-A", util_pct:84, level:"HIGH",
+      cause:"4 SHAFT family jobs queuing simultaneously",
+      note:"Same/Similar batching reduces to 71% if applied" },
+    { wc:"GRIND", util_pct:87, level:"HIGH",
+      cause:"SHAFT and SLEEVE families arriving together",
+      note:"OP-03 Mike Tanaka sole operator — no cover" },
+    { wc:"MILL-A", util_pct:70, level:"MEDIUM",
+      cause:"MILL-B returns W14 — load redistributes",
+      note:"Risk reduces from W13 91% once MILL-B back" }
+  ]
+};
+
+const IMPACT_COMPARISON = {
+  without_torq: {
+    label:"Without Torq — Manual Monday",
+    setup_hrs: 16.75,
+    overtime_hrs: 12,
+    grind_util_w14: 91,
+    late_wos: 2,
+    weekly_cost_setup: 2982,
+    mill_a_util: 95,
+    lathe_a_util: 88
+  },
+  with_torq: {
+    label:"With Torq — This Morning",
+    setup_hrs: 8.45,
+    overtime_hrs: 0,
+    grind_util_w14: 74,
+    late_wos: 0,
+    weekly_saving: 1477,
+    annual_saving: 76827,
+    mill_a_util: 78,
+    lathe_a_util: 71
+  }
+};

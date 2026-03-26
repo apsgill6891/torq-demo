@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="780" viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+<rect width="1100" height="780" fill="#f8f6f0"/>
+<rect x="15" y="15" width="1070" height="750" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="20" y="20" width="1060" height="740" fill="none" stroke="#1a1a1a" stroke-width="0.75"/>
+
+  <rect x="700" y="640" width="380" height="110" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="700" y1="665" x2="1080" y2="665" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="700" y1="688" x2="1080" y2="688" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="700" y1="711" x2="1080" y2="711" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="700" y1="730" x2="1080" y2="730" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="840" y1="640" x2="840" y2="750" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="960" y1="688" x2="960" y2="750" stroke="#1a1a1a" stroke-width="0.75"/>
+  <text x="770" y="657" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">PRECISIONWORKS CNC LTD.</text>
+  <text x="770" y="701" font-size="8" fill="#555">PART:</text><text x="770" y="710" font-size="10" font-weight="bold" fill="#1a1a1a">BRONZE BUSHING</text>
+  <text x="990" y="701" font-size="8" fill="#555">MAT:</text><text x="990" y="710" font-size="9" font-weight="bold" fill="#1a1a1a">SAE 660 BRONZE</text>
+  <text x="770" y="723" font-size="8" fill="#555">P/N:</text><text x="770" y="733" font-size="11" font-weight="bold" fill="#1a1a1a">BU9-40210B</text>
+  <text x="990" y="723" font-size="8" fill="#555">SCALE:</text><text x="990" y="733" font-size="9" fill="#1a1a1a">1:1</text>
+  <text x="770" y="744" font-size="8" fill="#555">CUST:</text><text x="840" y="744" font-size="8" fill="#1a1a1a">BELMONT INC.</text>
+  <text x="990" y="744" font-size="8" fill="#555">QTY:</text><text x="1030" y="744" font-size="9" font-weight="bold" fill="#1a1a1a">25</text>
+  <rect x="700" y="590" width="380" height="50" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="700" y1="605" x2="1080" y2="605" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="730" y1="590" x2="730" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="900" y1="590" x2="900" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="990" y1="590" x2="990" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+  <text x="715" y="622" font-size="8" font-weight="bold" fill="#cc0000" text-anchor="middle">A ←</text>
+  <text x="815" y="622" font-size="7.5" fill="#1a1a1a" text-anchor="middle">INITIAL RELEASE</text>
+  <text x="945" y="622" font-size="7.5" fill="#1a1a1a" text-anchor="middle">2026-03-12</text>
+  <text x="1035" y="622" font-size="7.5" fill="#1a1a1a" text-anchor="middle">CL</text>
+  <rect x="35" y="35" width="240" height="40" fill="#faf0e0" stroke="#c0a000" stroke-width="2" rx="3"/>
+  <text x="45" y="52" font-size="9" font-weight="bold" fill="#805000">PART FAMILY: BUSHING</text>
+  <text x="45" y="65" font-size="8" fill="#805000">UNIQUE — NO SAME/SIMILAR CANDIDATE</text>
+<text x="35" y="600" font-size="8.5" font-weight="bold" fill="#1a1a1a">GENERAL NOTES:</text>
+<text x="35" y="613" font-size="8" fill="#1a1a1a" font-weight="normal">1. ALL DIMS IN mm.</text>
+<text x="35" y="625" font-size="8" fill="#1a1a1a" font-weight="normal">2. MATERIAL: SAE 660 (C93200) BEARING BRONZE. CAST OR TURNED FROM BAR.</text>
+<text x="35" y="637" font-size="8" fill="#1a1a1a" font-weight="normal">3. OD: Ø50.000 -0.000/-0.020. PRESS FIT INTO HOUSING.</text>
+<text x="35" y="649" font-size="8" fill="#1a1a1a" font-weight="normal">4. BORE: Ø32.000 +0.030/0 RUNNING FIT H8.</text>
+<text x="35" y="661" font-size="8" fill="#1a1a1a" font-weight="normal">5. LENGTH: 60.00 ±0.05.</text>
+<text x="35" y="673" font-size="8" fill="#1a1a1a" font-weight="normal">6. CHAMFER BOTH ENDS: 1×45° OD AND ID.</text>
+<text x="35" y="685" font-size="8" fill="#1a1a1a" font-weight="normal">7. NO HEAT TREAT. DO NOT WELD.</text>
+<text x="35" y="697" font-size="8" fill="#1a1a1a" font-weight="normal">8. ROUTE: SAW → LATHE-B → INSPECT</text>
+
+  <line x1="80" y1="295" x2="680" y2="295" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/>
+  <rect x="120" y="245" width="360" height="100" fill="#c8b870" stroke="#1a1a1a" stroke-width="2"/>
+  <rect x="120" y="270" width="360" height="50" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+  <line x1="120" y1="257" x2="133" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="121" y1="245" x2="146" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="134" y1="245" x2="159" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="147" y1="245" x2="172" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="160" y1="245" x2="185" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="173" y1="245" x2="198" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="186" y1="245" x2="211" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="199" y1="245" x2="224" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="212" y1="245" x2="237" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="225" y1="245" x2="250" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="238" y1="245" x2="263" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="251" y1="245" x2="276" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="264" y1="245" x2="289" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="277" y1="245" x2="302" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="290" y1="245" x2="315" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="303" y1="245" x2="328" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="316" y1="245" x2="341" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="329" y1="245" x2="354" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="342" y1="245" x2="367" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="355" y1="245" x2="380" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="368" y1="245" x2="393" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="381" y1="245" x2="406" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="394" y1="245" x2="419" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="407" y1="245" x2="432" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="420" y1="245" x2="445" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="433" y1="245" x2="458" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="446" y1="245" x2="471" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="459" y1="245" x2="480" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="472" y1="245" x2="480" y2="270" stroke="#1a1a1a" stroke-width="0.5"/>
+  <line x1="120" y1="332" x2="133" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="121" y1="320" x2="146" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="134" y1="320" x2="159" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="147" y1="320" x2="172" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="160" y1="320" x2="185" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="173" y1="320" x2="198" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="186" y1="320" x2="211" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="199" y1="320" x2="224" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="212" y1="320" x2="237" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="225" y1="320" x2="250" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="238" y1="320" x2="263" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="251" y1="320" x2="276" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="264" y1="320" x2="289" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="277" y1="320" x2="302" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="290" y1="320" x2="315" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="303" y1="320" x2="328" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="316" y1="320" x2="341" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="329" y1="320" x2="354" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="342" y1="320" x2="367" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="355" y1="320" x2="380" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="368" y1="320" x2="393" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="381" y1="320" x2="406" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="394" y1="320" x2="419" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="407" y1="320" x2="432" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="420" y1="320" x2="445" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="433" y1="320" x2="458" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="446" y1="320" x2="471" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="459" y1="320" x2="480" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+<line x1="472" y1="320" x2="480" y2="345" stroke="#1a1a1a" stroke-width="0.5"/>
+  <polygon points="120,245 138,245 120,263" fill="#b0a060" stroke="#1a1a1a" stroke-width="1"/>
+  <polygon points="120,345 138,345 120,327" fill="#b0a060" stroke="#1a1a1a" stroke-width="1"/>
+  <polygon points="480,245 462,245 480,263" fill="#b0a060" stroke="#1a1a1a" stroke-width="1"/>
+  <polygon points="480,345 462,345 480,327" fill="#b0a060" stroke="#1a1a1a" stroke-width="1"/>
+  <!-- END VIEW -->
+  <circle cx="620" cy="295" r="50" fill="#c8b870" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="620" cy="295" r="32" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+  <circle cx="620" cy="295" r="2" fill="#1a1a1a"/>
+  <line x1="560" y1="295" x2="680" y2="295" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/> <line x1="620" y1="235" x2="620" y2="355" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/>
+  <text x="620" y="370" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle">END VIEW 1:1</text>
+  <line x1="120" y1="393" x2="120" y2="402" stroke="#1a1a1a" stroke-width="0.75"/><line x1="480" y1="393" x2="480" y2="402" stroke="#1a1a1a" stroke-width="0.75"/><line x1="120" y1="400" x2="480" y2="400" stroke="#1a1a1a" stroke-width="0.75"/><polygon points="122,400 130,397 130,403" fill="#1a1a1a"/><polygon points="478,400 470,397 470,403" fill="#1a1a1a"/><text x="300" y="414" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">60.00 ±0.05</text>
+  <line x1="82" y1="245" x2="96" y2="245" stroke="#1a1a1a" stroke-width="0.75"/><line x1="82" y1="345" x2="96" y2="345" stroke="#1a1a1a" stroke-width="0.75"/>
+  <line x1="88" y1="245" x2="88" y2="345" stroke="#1a1a1a" stroke-width="0.75"/>
+  <text x="65" y="297" font-size="8.5" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90,65,297)">Ø50.000 -0/-0.020</text>
+  <line x1="300" y1="270" x2="380" y2="240" stroke="#1a1a1a" stroke-width="0.75"/><text x="384" y="244" font-size="8.5" fill="#1a1a1a" text-anchor="start">Ø32.000 +0.030/0 H8</text>
+  <text x="300" y="480" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">SECTION VIEW — SCALE 1:1</text>
+
+</svg>

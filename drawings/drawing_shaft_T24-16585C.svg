@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="780" viewBox="0 0 1100 780" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+
+<!-- Background -->
+<rect width="1100" height="780" fill="#f8f6f0"/>
+
+<!-- Border frame -->
+<rect x="15" y="15" width="1070" height="750" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+<rect x="20" y="20" width="1060" height="740" fill="none" stroke="#1a1a1a" stroke-width="0.75"/>
+
+<!-- ========== TITLE BLOCK ========== -->
+<rect x="700" y="640" width="380" height="110" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- Title block internal lines -->
+<line x1="700" y1="665" x2="1080" y2="665" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="700" y1="688" x2="1080" y2="688" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="700" y1="711" x2="1080" y2="711" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="700" y1="730" x2="1080" y2="730" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="840" y1="640" x2="840" y2="750" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="960" y1="688" x2="960" y2="750" stroke="#1a1a1a" stroke-width="0.75"/>
+
+<!-- Company name -->
+<text x="770" y="657" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">PRECISIONWORKS CNC LTD.</text>
+<text x="1020" y="657" font-size="8" fill="#1a1a1a" text-anchor="middle">DWG NO.</text>
+
+<!-- Part info -->
+<text x="760" y="680" font-size="8" fill="#555" text-anchor="middle">PART NAME</text>
+<text x="760" y="684" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle"> </text>
+<text x="990" y="678" font-size="9" fill="#555" text-anchor="middle">SCALE</text>
+<text x="990" y="686" font-size="11" font-weight="bold" fill="#1a1a1a" text-anchor="middle">1:2</text>
+
+<text x="770" y="701" font-size="8" fill="#555">PART NAME:</text>
+<text x="770" y="710" font-size="10" font-weight="bold" fill="#1a1a1a">BEARING SHAFT</text>
+<text x="990" y="701" font-size="8" fill="#555">MATERIAL:</text>
+<text x="990" y="710" font-size="9" font-weight="bold" fill="#1a1a1a">4140 HT</text>
+
+<text x="770" y="723" font-size="8" fill="#555">PART NUMBER:</text>
+<text x="770" y="733" font-size="11" font-weight="bold" fill="#1a1a1a">T24-16585C</text>
+<text x="990" y="723" font-size="8" fill="#555">FINISH:</text>
+<text x="990" y="733" font-size="9" fill="#1a1a1a">125 Ra GRND JNLS</text>
+
+<text x="770" y="744" font-size="8" fill="#555">CUSTOMER:</text>
+<text x="840" y="744" font-size="8" fill="#1a1a1a">CORNELL WELDING &amp; FAB</text>
+<text x="990" y="744" font-size="8" fill="#555">QTY:</text>
+<text x="1040" y="744" font-size="9" font-weight="bold" fill="#1a1a1a">25</text>
+
+<!-- Rev block -->
+<rect x="700" y="590" width="380" height="50" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="700" y1="605" x2="1080" y2="605" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="730" y1="590" x2="730" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="900" y1="590" x2="900" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="990" y1="590" x2="990" y2="640" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="715" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">REV</text>
+<text x="815" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">DESCRIPTION</text>
+<text x="945" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">DATE</text>
+<text x="1035" y="601" font-size="7" font-weight="bold" fill="#1a1a1a" text-anchor="middle">APPROVED</text>
+<text x="715" y="618" font-size="8" fill="#1a1a1a" text-anchor="middle">A</text>
+<text x="815" y="618" font-size="7.5" fill="#1a1a1a" text-anchor="middle">INITIAL RELEASE</text>
+<text x="945" y="618" font-size="7.5" fill="#1a1a1a" text-anchor="middle">2024-06-12</text>
+<text x="1035" y="618" font-size="7.5" fill="#1a1a1a" text-anchor="middle">DM</text>
+<text x="715" y="632" font-size="8" fill="#1a1a1a" text-anchor="middle">B</text>
+<text x="815" y="632" font-size="7.5" fill="#1a1a1a" text-anchor="middle">JOURNAL DIA REVISED +0.002</text>
+<text x="945" y="632" font-size="7.5" fill="#1a1a1a" text-anchor="middle">2025-01-08</text>
+<text x="1035" y="632" font-size="7.5" fill="#1a1a1a" text-anchor="middle">DM</text>
+<rect x="700" y="590" width="380" height="50" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- REV cloud indicator -->
+<text x="715" y="644" font-size="9" font-weight="bold" fill="#cc0000">C ← CURRENT</text>
+
+<!-- ========== GENERAL NOTES ========== -->
+<text x="35" y="600" font-size="8.5" font-weight="bold" fill="#1a1a1a">GENERAL NOTES:</text>
+<text x="35" y="613" font-size="8" fill="#1a1a1a">1. ALL DIMENSIONS IN MILLIMETRES UNLESS OTHERWISE STATED.</text>
+<text x="35" y="625" font-size="8" fill="#1a1a1a">2. HARDNESS: 58-62 HRC AFTER HEAT TREAT. VERIFY PER LOT.</text>
+<text x="35" y="637" font-size="8" fill="#1a1a1a">3. GROUND JOURNALS: Ø38.100 ±0.005 / Ø25.400 ±0.005</text>
+<text x="35" y="649" font-size="8" fill="#1a1a1a">4. SURFACE FINISH: 0.8 Ra ON GROUND SURFACES, 3.2 Ra ELSEWHERE.</text>
+<text x="35" y="661" font-size="8" fill="#1a1a1a">5. CONCENTRICITY OF ALL DIAMETERS TO DATUM A: ⌀0.025 T.I.R.</text>
+<text x="35" y="673" font-size="8" fill="#1a1a1a">6. BREAK ALL SHARP EDGES 0.2–0.4 UNLESS TOLERANCED.</text>
+<text x="35" y="685" font-size="8" fill="#1a1a1a">7. CHAMFERS 1.5×45° UNLESS OTHERWISE SPECIFIED.</text>
+<text x="35" y="697" font-size="8" fill="#1a1a1a">8. THIRD ANGLE PROJECTION.</text>
+<text x="35" y="709" font-size="8" fill="#1a1a1a">9. DO NOT SCALE DRAWING.</text>
+<text x="35" y="721" font-size="8" fill="#1a1a1a">10. PART FAMILY: SHAFT — ROUTE: SAW → LATHE-A → GRIND → INSPECT</text>
+<text x="35" y="733" font-size="8" fill="#cc0000" font-weight="bold">11. SAME/SIMILAR FAMILY: T24-SHAFT. REF. T24-16600C, T24-18200C, T24-20100C</text>
+
+<!-- ========== MAIN FRONT VIEW — Shaft profile ========== -->
+<!-- Shaft centerline (horizontal) -->
+<line x1="60" y1="300" x2="680" y2="300" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="12,4,2,4"/>
+
+<!-- Shaft body — complex turned profile -->
+<!-- Left end chamfer and shoulder -->
+<polygon points="65,300 75,272 75,328 65,300" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1"/>
+
+<!-- Section 1: Left journal Ø25.4 (ground) -->
+<rect x="75" y="272" width="90" height="56" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+<!-- Ground surface indicator lines -->
+<line x1="80" y1="272" x2="85" y2="272" stroke="#666" stroke-width="0.5"/>
+<line x1="90" y1="272" x2="95" y2="272" stroke="#666" stroke-width="0.5"/>
+<line x1="100" y1="272" x2="105" y2="272" stroke="#666" stroke-width="0.5"/>
+<line x1="80" y1="328" x2="85" y2="328" stroke="#666" stroke-width="0.5"/>
+<line x1="90" y1="328" x2="95" y2="328" stroke="#666" stroke-width="0.5"/>
+<line x1="100" y1="328" x2="105" y2="328" stroke="#666" stroke-width="0.5"/>
+
+<!-- Ground journal highlight (blue tint) -->
+<rect x="75" y="272" width="90" height="5" fill="#a8c8e8" opacity="0.6"/>
+<rect x="75" y="323" width="90" height="5" fill="#a8c8e8" opacity="0.6"/>
+
+<!-- Section 2: Shoulder step up to Ø50 -->
+<polygon points="165,272 180,248 180,352 165,328" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- Section 3: Main body Ø50 -->
+<rect x="180" y="248" width="200" height="104" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- Keyway on top surface -->
+<rect x="230" y="248" width="60" height="12" fill="#a09890" stroke="#1a1a1a" stroke-width="1"/>
+<text x="260" y="245" font-size="7" fill="#1a1a1a" text-anchor="middle">KEYWAY</text>
+<text x="260" y="254" font-size="7" fill="#1a1a1a" text-anchor="middle">8×4 DEEP</text>
+
+<!-- Section 4: Step down shoulder to Ø38.1 (ground journal) -->
+<polygon points="380,248 395,260 395,340 380,352" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- Section 5: Right journal Ø38.1 (ground) -->
+<rect x="395" y="260" width="130" height="80" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+<!-- Ground surface indicator -->
+<line x1="400" y1="260" x2="405" y2="260" stroke="#666" stroke-width="0.5"/>
+<line x1="412" y1="260" x2="417" y2="260" stroke="#666" stroke-width="0.5"/>
+<line x1="424" y1="260" x2="429" y2="260" stroke="#666" stroke-width="0.5"/>
+<line x1="400" y1="340" x2="405" y2="340" stroke="#666" stroke-width="0.5"/>
+<line x1="412" y1="340" x2="417" y2="340" stroke="#666" stroke-width="0.5"/>
+<line x1="424" y1="340" x2="429" y2="340" stroke="#666" stroke-width="0.5"/>
+<rect x="395" y="260" width="130" height="5" fill="#a8c8e8" opacity="0.6"/>
+<rect x="395" y="335" width="130" height="5" fill="#a8c8e8" opacity="0.6"/>
+
+<!-- Section 6: Thread shoulder step -->
+<polygon points="525,260 540,268 540,332 525,340" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+
+<!-- Section 7: Threaded end M22×1.5 -->
+<rect x="540" y="268" width="90" height="64" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+<!-- Thread lines -->
+<line x1="545" y1="268" x2="545" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="550" y1="268" x2="550" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="555" y1="268" x2="555" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="560" y1="268" x2="560" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="565" y1="268" x2="565" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="570" y1="268" x2="570" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="575" y1="268" x2="575" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="580" y1="268" x2="580" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="585" y1="268" x2="585" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="590" y1="268" x2="590" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="595" y1="268" x2="595" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="600" y1="268" x2="600" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="605" y1="268" x2="605" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="610" y1="268" x2="610" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="615" y1="268" x2="615" y2="332" stroke="#888" stroke-width="0.6"/>
+<line x1="620" y1="268" x2="620" y2="332" stroke="#888" stroke-width="0.6"/>
+
+<!-- Right end chamfer -->
+<polygon points="630,268 642,300 630,332" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1"/>
+
+<!-- ========== END VIEW (right side) ========== -->
+<circle cx="560" cy="480" r="55" fill="#d4d0c8" stroke="#1a1a1a" stroke-width="1.5"/>
+<circle cx="560" cy="480" r="45" fill="none" stroke="#1a1a1a" stroke-width="0.75" stroke-dasharray="3,2"/>
+<circle cx="560" cy="480" r="32" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<circle cx="560" cy="480" r="2" fill="#1a1a1a"/>
+<!-- Centerlines -->
+<line x1="490" y1="480" x2="630" y2="480" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="10,3,2,3"/>
+<line x1="560" y1="415" x2="560" y2="545" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="10,3,2,3"/>
+<!-- Keyway in end view -->
+<rect x="532" y="425" width="16" height="14" fill="#a09890" stroke="#1a1a1a" stroke-width="1"/>
+
+<text x="560" y="560" font-size="8.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle">END VIEW — DATUM A</text>
+
+<!-- ========== SECTION A-A (detail of journal) ========== -->
+<!-- Section cut indicators on main view -->
+<line x1="430" y1="245" x2="430" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="430" y1="355" x2="430" y2="370" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="420" y="228" font-size="9" font-weight="bold" fill="#1a1a1a">A</text>
+<text x="420" y="378" font-size="9" font-weight="bold" fill="#1a1a1a">A</text>
+<!-- Arrows -->
+<polygon points="430,240 426,248 434,248" fill="#1a1a1a"/>
+<polygon points="430,360 426,352 434,352" fill="#1a1a1a"/>
+
+<!-- ========== DIMENSION LINES ========== -->
+<!-- Overall length -->
+<line x1="65" y1="360" x2="65" y2="375" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="630" y1="360" x2="630" y2="375" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="65" y1="372" x2="630" y2="372" stroke="#1a1a1a" stroke-width="0.75" marker-start="url(#arrowL)" marker-end="url(#arrowR)"/>
+<text x="347" y="386" font-size="9.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle">385.00 ±0.10</text>
+<text x="347" y="395" font-size="7.5" fill="#1a1a1a" text-anchor="middle">OVERALL LENGTH</text>
+
+<!-- Left journal length -->
+<line x1="75" y1="260" x2="75" y2="248" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="165" y1="260" x2="165" y2="248" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="75" y1="251" x2="165" y2="251" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="120" y="245" font-size="8.5" fill="#1a1a1a" text-anchor="middle">90.00</text>
+
+<!-- Main body length -->
+<line x1="180" y1="235" x2="180" y2="223" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="380" y1="235" x2="380" y2="223" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="180" y1="226" x2="380" y2="226" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="280" y="220" font-size="8.5" fill="#1a1a1a" text-anchor="middle">200.00 ±0.05</text>
+
+<!-- Right journal length -->
+<line x1="395" y1="248" x2="395" y2="238" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="525" y1="248" x2="525" y2="238" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="395" y1="241" x2="525" y2="241" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="460" y="235" font-size="8.5" fill="#1a1a1a" text-anchor="middle">130.00</text>
+
+<!-- Thread length -->
+<line x1="540" y1="255" x2="540" y2="244" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="630" y1="255" x2="630" y2="244" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="540" y1="247" x2="630" y2="247" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="585" y="241" font-size="8.5" fill="#1a1a1a" text-anchor="middle">65.00</text>
+
+<!-- Diameter dimensions (right side) -->
+<!-- Ø25.4 left journal -->
+<line x1="650" y1="272" x2="680" y2="272" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="650" y1="328" x2="680" y2="328" stroke="#1a1a1a" stroke-width="0.75"/>
+<line x1="662" y1="272" x2="662" y2="328" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="670" y="303" font-size="8.5" fill="#1a1a1a" transform="rotate(90,670,303)">Ø25.400 ±0.005</text>
+
+<!-- Ø50 main body -->
+<line x1="183" y1="234" x2="183" y2="248" stroke="#1a1a1a" stroke-width="0.5" stroke-dasharray="3,2"/>
+<text x="268" y="194" font-size="9.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Ø50.800 ±0.025</text>
+<line x1="268" y1="197" x2="268" y2="248" stroke="#1a1a1a" stroke-width="0.75"/>
+<polygon points="268,248 265,240 271,240" fill="#1a1a1a"/>
+
+<!-- Ø38.1 right journal -->
+<text x="460" y="194" font-size="9.5" font-weight="bold" fill="#1a1a1a" text-anchor="middle">Ø38.100 ±0.005</text>
+<line x1="460" y1="197" x2="460" y2="260" stroke="#1a1a1a" stroke-width="0.75"/>
+<polygon points="460,260 457,252 463,252" fill="#1a1a1a"/>
+
+<!-- Thread callout -->
+<text x="585" y="175" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">M22 × 1.5 — 6g</text>
+<text x="585" y="186" font-size="8" fill="#1a1a1a" text-anchor="middle">65 LG FULL THREAD</text>
+<line x1="585" y1="189" x2="585" y2="268" stroke="#1a1a1a" stroke-width="0.75"/>
+<polygon points="585,268 582,260 588,260" fill="#1a1a1a"/>
+
+<!-- ========== GD&T CALLOUTS ========== -->
+<!-- Runout callout for left journal -->
+<rect x="75" y="160" width="120" height="30" fill="white" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="135" y1="160" x2="135" y2="190" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="95" y="173" font-size="9" fill="#1a1a1a">↗ RUNOUT</text>
+<text x="95" y="184" font-size="9" fill="#1a1a1a">0.025 |A|</text>
+<line x1="120" y1="190" x2="120" y2="272" stroke="#1a1a1a" stroke-width="0.75" stroke-dasharray="4,2"/>
+<polygon points="120,272 117,264 123,264" fill="#1a1a1a"/>
+
+<!-- Concentricity for right journal -->
+<rect x="395" y="155" width="130" height="30" fill="white" stroke="#1a1a1a" stroke-width="1"/>
+<line x1="460" y1="155" x2="460" y2="185" stroke="#1a1a1a" stroke-width="0.75"/>
+<text x="415" y="168" font-size="9" fill="#1a1a1a">◎ CONC.</text>
+<text x="415" y="179" font-size="9" fill="#1a1a1a">Ø0.025 |A|</text>
+<line x1="460" y1="185" x2="460" y2="260" stroke="#1a1a1a" stroke-width="0.75" stroke-dasharray="4,2"/>
+<polygon points="460,260 457,252 463,252" fill="#1a1a1a"/>
+
+<!-- Surface finish symbols on ground surfaces -->
+<text x="88" y="265" font-size="10" fill="#1a1a1a">√</text>
+<text x="88" y="258" font-size="7" fill="#1a1a1a">0.8</text>
+<text x="408" y="253" font-size="10" fill="#1a1a1a">√</text>
+<text x="408" y="246" font-size="7" fill="#1a1a1a">0.8</text>
+
+<!-- Datum A indicator -->
+<rect x="263" y="340" width="25" height="14" fill="white" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="275" y="350" font-size="10" font-weight="bold" fill="#1a1a1a" text-anchor="middle">A</text>
+<line x1="275" y1="340" x2="275" y2="352" stroke="#1a1a1a" stroke-width="1.5"/>
+<polygon points="275,355 271,349 279,349" fill="#1a1a1a"/>
+
+<!-- ========== PART FAMILY TAG (highlighted) ========== -->
+<rect x="35" y="35" width="200" height="40" fill="#fff8e0" stroke="#e6a800" stroke-width="2" rx="3"/>
+<text x="45" y="52" font-size="9" font-weight="bold" fill="#8a6000">PART FAMILY: T24-SHAFT</text>
+<text x="45" y="65" font-size="8" fill="#8a6000">SAME/SIMILAR: HIGH MATCH POTENTIAL</text>
+
+<!-- Drawing view labels -->
+<text x="350" y="415" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">FRONT VIEW</text>
+<text x="350" y="425" font-size="8" fill="#555" text-anchor="middle">SCALE 1:2</text>
+
+<!-- Projection symbol (Third Angle) -->
+<circle cx="790" cy="565" r="18" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+<circle cx="780" cy="565" r="6" fill="#1a1a1a"/>
+<polygon points="797,558 810,565 797,572" fill="#1a1a1a"/>
+<text x="790" y="590" font-size="7" fill="#1a1a1a" text-anchor="middle">THIRD ANGLE</text>
+
+<!-- Arrow markers def (inline via polygon above) -->
+<!-- Cutting plane line for section A-A -->
+<line x1="430" y1="215" x2="440" y2="215" stroke="#1a1a1a" stroke-width="1.5"/>
+<line x1="440" y1="215" x2="440" y2="230" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="455" y="222" font-size="8.5" font-weight="bold" fill="#1a1a1a">SECT. A-A</text>
+<text x="455" y="231" font-size="7.5" fill="#555">(RIGHT JOURNAL)</text>
+
+</svg>

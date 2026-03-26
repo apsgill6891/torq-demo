@@ -1,0 +1,1083 @@
+MASTER BUILD PROMPT — TORQ DEMO WEBSITE
+Version 4.0 — Complete Final Build
+Single Index.html — GitHub Pages Target
+
+═══════════════════════════════════════════════════
+I. WHAT THIS IS AND WHO IT IS FOR
+═══════════════════════════════════════════════════
+
+You are building a single-file interactive demo website
+for a B2B manufacturing scheduling AI called Torq.
+
+This is not a marketing website. It is a guided
+interactive proof of value with a personalised results
+screen at the end. The person viewing it is a production
+manager, operations director, or shop owner at a
+precision CNC job shop. They arrive sceptical. They
+have seen dozens of software demos. They will close
+the tab in 8 seconds if anything looks like a generic
+SaaS landing page, a startup toy, or AI-generated slop.
+
+The site has three phases:
+  PHASE 1 — LANDING: Impact numbers hit immediately.
+    Quantitative proof before the demo starts.
+  PHASE 2 — PRODUCT OVERVIEW: Brand statement,
+    why this exists, three modules explained.
+  PHASE 3 — GUIDED DEMO: Five acts following a real
+    Monday morning, ending with personalised results.
+
+The site must feel like it was designed by someone who
+has spent time on a shop floor. Every design decision
+must be answerable with: a CNC planner would
+recognise this immediately as their world.
+
+NON-NEGOTIABLE TECHNICAL CONSTRAINTS:
+  ONE output file: index.html only
+  No npm, no build steps, no node_modules, no frameworks
+  All CSS and JS inline inside index.html
+  Only external resource allowed: Google Fonts CDN
+  SVG drawings referenced as ./drawings/[filename].svg
+  Data files loaded as script tags ./data/[filename].js
+    in head section before any JS runs
+  Works by double-clicking locally AND on GitHub Pages
+  Zero console errors on load
+  Fully responsive down to 375px mobile width
+  Build one section at a time, stop after each,
+    wait for explicit instruction before continuing
+
+═══════════════════════════════════════════════════
+II. DESIGN SYSTEM — COMPLETE SPECIFICATION
+═══════════════════════════════════════════════════
+
+CSS CUSTOM PROPERTIES — declare all in :root:
+
+  --bg:         #0b0d12
+  --bg2:        #0f1118
+  --surface:    #13161f
+  --surface2:   #181c28
+  --surface3:   #1e2333
+  --surface4:   #242840
+
+  --b1:         #1e2333
+  --b2:         #262c3d
+  --b3:         #2e3650
+  --b4:         #3a4260
+
+  --amber:      #f0a500
+  --amber2:     #d4900a
+  --amber3:     #b87800
+  --amber-08:   rgba(240,165,0,0.08)
+  --amber-15:   rgba(240,165,0,0.15)
+  --amber-25:   rgba(240,165,0,0.25)
+  --amber-40:   rgba(240,165,0,0.40)
+
+  --teal:       #0fb896
+  --teal2:      #0a9478
+  --teal-08:    rgba(15,184,150,0.08)
+  --teal-15:    rgba(15,184,150,0.15)
+
+  --red:        #e5383b
+  --red-08:     rgba(229,56,59,0.08)
+  --red-15:     rgba(229,56,59,0.15)
+
+  --blue:       #2d8cf0
+  --blue-08:    rgba(45,140,240,0.08)
+  --blue-15:    rgba(45,140,240,0.15)
+
+  --orange:     #f07030
+  --orange-08:  rgba(240,112,48,0.08)
+
+  --t1:         #eceef4
+  --t2:         #9aa0b4
+  --t3:         #5c6480
+  --t4:         #363c52
+
+  --sans:       'IBM Plex Sans', sans-serif
+  --mono:       'IBM Plex Mono', monospace
+
+  --r1: 2px; --r2: 4px; --r3: 6px; --r4: 12px;
+
+GOOGLE FONTS — load these exact weights:
+  IBM Plex Sans: 300, 400, 500, 600, 700
+  IBM Plex Mono: 400, 500, 600
+  Use display=swap parameter
+
+TYPOGRAPHY HIERARCHY:
+  Hero number: 80px 700 --amber --mono
+  Page heading: 36px 700 --t1 --sans
+  Section heading: 24px 600 --t1 --sans
+  Card heading: 15px 600 --t1 --sans
+  Eyebrow: 10px 600 --t3 --mono uppercase
+    letter-spacing 0.10em always
+  Body: 14px 400 --t2 --sans line-height 1.65
+  Data value: 13px 500 --t1 --mono
+  Large metric: 40px 600 --amber --mono
+  Terminal: 12px 400 --t2 --mono
+  Button: 12px 600 --mono uppercase letter-spacing 0.08em
+  Label: 10px 500 --t3 --mono uppercase letter-spacing 0.08em
+  Tag/pill: 10px 500 --mono uppercase letter-spacing 0.06em
+
+BUTTON SYSTEM — three tiers:
+
+  PRIMARY BUTTON:
+    background: --amber
+    color: #000 black text maximum contrast
+    padding: 13px 28px
+    border: none
+    border-radius: var(--r2) 4px sharp not pill
+    font: button spec above
+    cursor: pointer
+    display: inline-flex align-items center gap 8px
+    transition: background 150ms ease
+    hover: background --amber2
+    active: background --amber3
+    No box-shadow ever. No transform on hover.
+    Arrow character after label when navigating
+
+  SECONDARY BUTTON:
+    background: transparent
+    color: --t1
+    padding: 12px 24px
+    border: 1px solid --b3
+    border-radius: var(--r2)
+    font: button spec above
+    hover: border-color --b4, background --surface2
+    transition: all 150ms ease
+
+  GHOST BUTTON:
+    background: transparent
+    color: --amber
+    padding: 8px 16px
+    border: 1px solid --amber-40
+    border-radius: var(--r2)
+    font: 11px 600 --mono uppercase
+    hover: background --amber-08
+    transition: all 150ms ease
+
+COMPONENT SPECS:
+
+Status badge:
+  padding: 2px 8px
+  border-radius: var(--r1)
+  font: 10px 500 --mono uppercase letter-spacing 0.08em
+  border: 1px solid currentColor at 35% opacity
+  background: same colour at 10% opacity
+  active/complete: --teal
+  running/in-progress: --amber
+  maintenance/down: --red
+  warning/risk: --orange
+  neutral: --t3
+
+Impact card:
+  background: --surface
+  border: 1px solid --b2
+  border-radius: var(--r3)
+  padding: 24px
+  border-left: 3px solid accent colour
+  No box-shadow
+  hover: border-color --b4 transition 200ms
+
+Data table:
+  border-collapse: collapse width 100%
+  thead: background --surface3
+    border-bottom 1px solid --b3
+    font 10px 500 --mono uppercase --t3
+    letter-spacing 0.08em padding 9px 14px
+  tbody td: padding 9px 14px
+    border-bottom 1px --b1
+    font 12px 400 --mono --t1
+  tbody tr hover: background --surface2
+  Key column IDs part numbers: --amber
+  Dim column dates secondary: --t3
+  Positive value: --teal
+  Risk/negative value: --red
+
+Utilisation bar:
+  Container: height 3px background --b3 radius 2px
+  Fill: width equals percentage
+    0-69: --teal fill
+    70-84: --amber fill
+    85-100: --red fill
+  Animate width from 0 on IntersectionObserver
+
+VISUAL RULES:
+  No gradients except utilisation bars and one
+    amber warmth on results page
+  No box-shadows anywhere ever
+  No border-radius above 6px except pills 12px
+  No stock photography
+  No icon libraries — CSS only
+  No hero sections
+  No feature lists with bullet points
+  No carousel sliders
+  No modal overlays
+  Amber must be visible somewhere every viewport
+  All numbers in monospace always
+  Every animation must communicate data not decoration
+
+LAYOUT:
+  Max content width: 1160px auto margins
+  Section padding: 80px vertical 48px horizontal
+  Card gap: 20px
+  Two column: CSS Grid 58fr 42fr
+  Three column: repeat(3, 1fr)
+  Below 900px: all grids collapse to single column
+
+ATMOSPHERE:
+  Landing and overview backgrounds: CSS dot grid pattern
+    radial-gradient(circle, var(--b2) 1px,
+    transparent 1px) 28px 28px
+  Alternating section backgrounds --bg and --bg2
+  No section uses pure white or light backgrounds
+
+═══════════════════════════════════════════════════
+III. GUIDED TOUR SYSTEM
+═══════════════════════════════════════════════════
+
+TOUR STATE — JS object initialised on load:
+  const tourState = {
+    currentSection: 'landing',
+    shopProfile: {
+      shopSize: '5-10',
+      workCentres: '7-10',
+      weeklyWOs: '10-20',
+      shopRate: 178
+    },
+    completedSections: [],
+    startTime: null,
+    profileComplete: false
+  }
+
+STICKY HEADER 54px:
+  background --bg2 border-bottom --b2
+  Left: amber square 32px radius 3px white T inside
+    mono 600 18px. Right: TORQ --t1 600 16px
+    letter-spacing 0.12em. Below: Manufacturing
+    Intelligence --t3 10px mono uppercase
+  Centre: W13-2026 --amber mono 600 13px separator
+    Mar 23-27 2026 --t3 mono
+  Right: live clock HH:MM:SS --amber mono 13px
+    updating every second. Pulsing green dot + LIVE
+
+PROGRESS NAVIGATION 36px below header:
+  background --surface border-bottom --b1
+  Eight segments: Landing, Overview, Act 1, Act 2,
+    Act 3, Act 4, Act 5, Results
+  Completed: --teal dot + teal text
+  Current: --amber dot + amber text + amber underline 2px
+  Upcoming: --t4 dot + --t4 text
+  Time remaining: 6min landing, 5min act1, 4min act2,
+    3min act3, 2min act4, 1min act5
+  Clicking any segment scrolls smoothly
+  Auto-updates via IntersectionObserver
+
+NEXT BUTTON — every section has one primary button:
+  Specific labels:
+    Landing: START THE DEMO
+    Overview: SEE MONDAY MORNING
+    Act 1: SEE THE NEW ORDERS ARRIVE
+    Act 2: RUN SAME/SIMILAR ANALYSIS
+    Act 3: SEE HOW THE MODULES WORK
+    Act 4: CALCULATE YOUR SAVINGS
+    Act 5: SEE YOUR RESULTS
+
+═══════════════════════════════════════════════════
+IV. SECTION 1 — LANDING PAGE
+═══════════════════════════════════════════════════
+
+Emotional goal: Hit them with a number before they
+read a single word of explanation.
+
+Background: dot grid on --bg
+
+IMPACT NUMBERS centred top section:
+
+  Eyebrow: WHAT TORQ FOUND THIS WEEK
+    --t3 10px mono uppercase letter-spacing 0.10em
+
+  THREE METRIC CARDS in a row:
+
+  Card 1 --amber left border 3px:
+    Number 0 to 8.3: 48px 700 --amber --mono
+    Unit: hrs
+    Label: setup time recovered this week
+    Sub: from 22 work orders at PrecisionWorks CNC
+
+  Card 2 --teal left border 3px:
+    Number 0 to 1477: 48px 700 --teal --mono with $
+    Unit: this week
+    Label: recoverable value
+    Sub: at $178 per shop hour
+
+  Card 3 --blue left border 3px:
+    Number 0 to 76827: 48px 700 --blue --mono with $
+    Unit: per year
+    Label: annualised impact
+    Sub: before overtime savings factored in
+
+  All animate count-up on page load 1200ms ease-out
+  via requestAnimationFrame
+
+BEFORE/AFTER GRID two column 50/50:
+
+  LEFT heading: What changes on Monday morning
+    Four comparison rows:
+
+    Row 1:
+      Before red badge: Manual scheduling 2-3 hours
+      After teal badge: AI-assisted plan 8 minutes
+      Context: From ERP export to actionable schedule
+
+    Row 2:
+      Before: Setup savings hidden in ERP totals
+      After: Every saving surfaced and quantified
+      Context: Same/Similar scores all job pairs weekly
+
+    Row 3:
+      Before: W14 crunch discovered Wednesday
+      After: W14 risk flagged Monday morning
+      Context: 3-week load forecast always visible
+
+    Row 4:
+      Before: Knowledge walks out when Dave retires
+      After: Decisions recorded and reusable
+      Context: Institutional memory in the system
+
+  RIGHT heading: What this is not
+    Four rows with CSS cross icon + statement:
+
+    Row 1: x Not a scheduling autopilot
+      Every decision stays with your planner
+
+    Row 2: x Not another ERP module
+      Works above your existing Global Shop Systems
+
+    Row 3: x Not a 6-month implementation
+      First weekly review pack in under one week
+
+    Row 4: x Not a black box
+      Every recommendation shows its reasoning
+
+SHOP PROFILE FORM:
+  --surface --b2 border --r3 padding 32px
+  Heading: Personalise your results
+  Sub: 30 seconds. We calculate your specific numbers.
+
+  Four inputs in a row:
+
+  Dropdown 1: Shop size
+    5-10 operators, 11-20 operators,
+    21-40 operators, 40+ operators
+
+  Dropdown 2: Work centres
+    4-6 machines, 7-10 machines,
+    11-15 machines, 16+ machines
+
+  Dropdown 3: Weekly work orders
+    10-20 WOs, 21-40 WOs, 41-60 WOs, 60+ WOs
+
+  Text input: Shop rate $/hr
+    Placeholder 178, type number
+
+  Input styling:
+    background --surface2 border 1px --b3 --r2
+    color --t1 font 13px --sans padding 10px 14px
+    focus: border-color --amber outline none
+    Label above: 10px --mono --t3 uppercase
+
+  Primary button: START THE DEMO
+  Secondary link: Skip — use demo defaults
+
+CREDIBILITY BAR bottom:
+  --surface border-top --b2 padding 20px 0
+  Single row centred --t3 mono 11px:
+  22 Work Orders · 18 Engineering Drawings
+  · 10 Operators · 8 Work Centres · 3 Modules
+
+═══════════════════════════════════════════════════
+V. SECTION 2 — PRODUCT OVERVIEW
+═══════════════════════════════════════════════════
+
+Emotional goal: Honest framing before the demo.
+What is Torq, why does it exist, what are the modules.
+
+BRAND STATEMENT BLOCK:
+  Full width centred padding 80px dot grid background
+
+  Eyebrow: WHAT TORQ IS --t3 mono uppercase
+
+  Two line brand sentence centred max-width 800px:
+    Line 1: 36px 300 --t2 --sans: We build the
+    Line 2: 48px 700 --t1 --sans:
+      AI intelligence layer for CNC job shops.
+
+  Paragraph 16px 400 --t2 line-height 1.75
+    max-width 620px centred:
+    CNC shops run on tribal knowledge, Friday meetings,
+    and one experienced planner holding everything
+    together. Torq does not replace that. It gives
+    that planner a structured memory capturing
+    decisions, surfacing patterns, and flagging risks
+    so Monday morning starts with clarity not chaos.
+
+WHY IT EXISTS:
+  --surface border-top border-bottom --b2 padding 64px 48px
+
+  Heading: The scheduling problem every CNC shop has.
+    And nobody talks about. 22px 600 --t1
+
+  THREE PROBLEM CARDS:
+
+  Card 1 --red left border 3px:
+    Number: 73%
+    Note: of scheduling decisions never recorded
+    Body: When your best planner goes on leave the
+      shop slows down. Not because machines stopped.
+      Because the knowledge that runs them is in one
+      person's head. Every shop knows this.
+      Nobody has fixed it.
+
+  Card 2 --orange left border 3px:
+    Number: 3 weeks
+    Note: average lag before a capacity crunch is visible
+    Body: The GRIND bottleneck that kills your W14
+      delivery was visible in W11 data. But nobody
+      was looking three weeks ahead. ERP records
+      what happened. It does not warn what is coming.
+
+  Card 3 --amber left border 3px:
+    Number: 40%
+    Note: of setup time is theoretically recoverable
+    Body: Your planner knows the Cornell shaft and
+      the Belmont shaft are the same family. Under
+      Monday morning pressure with 18 open orders
+      that connection gets missed. Every week.
+
+  Card style: --surface2 --b2 border --r3 padding 28px
+  Number: 48px 700 --mono coloured
+  Note: 11px --t3 --mono italic mb 16px
+  Body: 13px 400 --t2 --sans line-height 1.65
+
+THREE MODULES:
+  Background --bg padding 64px 48px
+
+  Heading: Three modules. One system. 22px 600 --t1
+  Sub: An intelligence layer above your existing ERP.
+
+  MODULE 0 CARD full width --surface --b2 --r3:
+    border-top 3px solid --amber padding 32px
+    Two column inside 55/45
+
+    LEFT:
+      Eyebrow: MODULE 0 --amber mono uppercase
+      Title: Canonical Foundation 20px 600
+      Sub: Runs before every weekly planning meeting
+      Body: Before Torq can help you plan it reads
+        every open work order, routing operation,
+        operator record, and machine status. Creates
+        a locked versioned snapshot of your shop
+        reality that every other module builds on.
+      Three proof points amber dot:
+        Ingests ERP exports no API needed
+        Flags data gaps explicitly
+        Locks data model before planning begins
+
+    RIGHT DATA FLOW pure CSS:
+      Box 1: ERP DATA --surface3 border --r2
+        Work orders, Routing, Operators
+      Arrow down
+      Box 2: MODULE 0 --amber-08 --amber border --r2
+        Normalise, Validate, Lock
+      Arrow down
+      Box 3: CANONICAL TRUTH LAYER --teal-08 --teal --r2
+        Frozen, Versioned, Ready
+
+  TWO COLUMN below:
+
+  MODULE 1 CARD border-top 3px --teal:
+    Eyebrow: MODULE 1 --teal mono
+    Title: Weekly Review Pack 18px 600
+    Body: Every Friday the plan meets reality.
+      Module 1 compares scheduled vs actual,
+      surfaces every deviation, builds forward view.
+      Planner arrives at Monday meeting with
+      analysis already done.
+    Mini timeline: W12 ACTUALS > THIS WEEK > FORECAST
+      Pills connected by dashed line, this week amber
+    Proof points:
+      Prior week vs plan comparison
+      Setup overrun root cause visibility
+      3-week capacity load forecast
+
+  MODULE SAME/SIMILAR CARD border-top 3px --blue:
+    Eyebrow: SAME/SIMILAR --blue mono
+    Title: Setup Intelligence 18px 600
+    Body: Every job has a routing. Jobs with similar
+      routings can share setups. Torq scores every
+      possible pairing every week and surfaces the
+      ones worth batching with exact saving in hours.
+    Visual: two T24-SHAFT badges connected by 91%
+      score in --amber 20px mono small arc SVG
+      Below: Setup saving 1.0 hr at LATHE-A --t3 11px
+    Proof points:
+      Scores all pairs not just obvious ones
+      Shows saving in hours and dollars
+      Updates every week with new orders
+
+WEEKLY RHYTHM DIAGRAM full width:
+  --surface2 --b2 border --r3 padding 28px
+  Heading: The weekly rhythm 14px 600 --t1
+
+  Horizontal flow five steps:
+    SUNDAY NIGHT: New orders arrive
+    MON 07:00: Module 0 runs, ERP locked
+    MON 07:06: Same/Similar scores, pairs found
+    MON 07:45: Module 1 complete, pack ready
+    MON 08:00: Floor meeting, human decides
+
+  Each step: --surface3 --b3 --r2 padding 12px 16px
+  Time: --amber 10px mono
+  Action: --t1 12px sans
+  Final step: --amber-08 --amber border
+
+  Note centred --t3 11px mono:
+    Modules 0 and Same/Similar run automatically.
+    Every decision remains with the planner.
+
+TRANSITION:
+  Heading: See it run on a real Monday morning.
+    24px 600 --t1
+  Sub: PrecisionWorks CNC. 10 operators. 8 work
+    centres. 22 open orders. MILL-B down.
+    4 new orders Sunday night.
+  Primary button: SEE MONDAY MORNING
+
+═══════════════════════════════════════════════════
+VI. ACT 1 — MONDAY MORNING
+═══════════════════════════════════════════════════
+
+Emotional goal: Uncomfortable familiarity.
+The viewer recognises their exact Monday morning.
+Build tension not hope. No solution offered here.
+
+Data: MACHINES, OPERATORS, NEW_ORDERS
+
+Section header bar: 01/05 MONDAY MORNING ~5min
+Background: CSS grid 40px 1px lines --b1 at 10% opacity
+
+TWO COLUMN 58/42
+
+LEFT heading: Shop Status — Monday 07:04 AM
+
+MACHINE STATUS GRID 2x4 loop MACHINES array:
+  Each card: --surface2 --b2 border --r2
+  WC name --amber mono 13px 600
+  Status badge top-right
+  Machine type --t3 11px
+  Operator name --t2 12px
+  Utilisation bar 3px
+  Utilisation % --mono right-aligned
+
+  MILL-B: --red-08 background --red border
+    badge MAINTENANCE zero bar
+    note: Spindle bearing Est. return W14 --red
+
+  MILL-A: --amber-08 background --amber border
+    badge OVERLOADED 91% bar red
+    note: Absorbing MILL-B workload --orange
+
+OPERATOR TABLE compact 32px rows loop OPERATORS:
+  Columns: name+role, WC badge, status badge, load bar
+  OP-09: --red-08 background, MEDICAL LEAVE badge
+  OP-05: --amber-08 background, WC DOWN badge
+  OP-03: amber left-border 2px, KEY PERSON flag
+
+CARRY-FORWARD ALERT:
+  --amber-08 background --amber-25 border
+  border-left 3px --amber --r2 padding 12px 16px
+  Number 5 --amber mono 32px inline
+  Text: jobs carrying from W12 --t2 13px
+  Sub-items --t3 11px:
+    2 setup overruns LATHE-A and MILL-B
+    1 machine breakdown mid-week
+    3 jobs partially complete
+
+RIGHT heading: Sunday Night Inbox
+
+EMAIL CARDS loop NEW_ORDERS:
+  Card: --surface --b2 --r2 padding 14px 16px
+  border-left 3px: HOT orders --red, Normal --b3
+  Row 1: sender name --t1 13px 600
+    time received --t3 mono 11px right-aligned
+  Row 2: subject line --t2 13px italic truncated
+  Row 3: CSS doc icon --amber + filename --amber mono
+  Row 4: part family badge + qty --t3 10px
+  Stagger animation translateX(16px) to 0 opacity 0 to 1
+  Delays: 0ms 350ms 700ms 1050ms IntersectionObserver
+
+ALERT LINE full width:
+  --amber-08 border-top --amber-25 padding 12px 16px
+  Pulsing amber dot mono 13px --amber:
+  Floor meeting in 54 minutes, 4 new orders,
+  18 jobs in progress, MILL-B still down
+
+NEXT BUTTON: SEE THE NEW ORDERS ARRIVE
+
+═══════════════════════════════════════════════════
+VII. ACT 2 — DATA INGESTION
+═══════════════════════════════════════════════════
+
+Emotional goal: The system reads a drawing and
+understands the part without being told anything.
+
+Data: NEW_ORDERS, WORK_ORDERS
+Drawings: drawing_shaft_T24-16600C.svg and all 4 new
+
+Section header: 02/05 DATA INGESTION ~4min
+
+TWO COLUMN 52/48
+
+LEFT DRAWING VIEWER:
+  Frame --surface2 --b3 border --r3 overflow hidden
+  position relative
+  SVG: ./drawings/drawing_shaft_T24-16600C.svg width 100%
+
+  SCAN LINE position absolute:
+    width 100% height 2px background --amber z-index 10
+    CSS animation top 0% to 100% 2200ms linear
+    Plays once on IntersectionObserver entry
+
+  ANNOTATION TAGS position absolute:
+    --surface3 background --b3 border 1px --r4
+    font 10px mono --t2
+    border-left 3px coloured
+    padding 4px 10px opacity 0 to 1 transition 300ms
+
+    Tag 1 top-right --amber border:
+      MATERIAL: 4140 HT appears at 400ms
+    Tag 2 top-left --amber border:
+      FAMILY: T24-SHAFT appears at 700ms
+    Tag 3 middle --blue border:
+      O38.100 +/-0.005 CRITICAL appears at 1200ms
+    Tag 4 bottom --teal border:
+      SAW to LATHE-A to GRIND to INSPECT appears 1800ms
+
+  TAB ROW below frame 32px:
+    Four tabs from NEW_ORDERS part numbers
+    Active: --amber text border-bottom 2px --amber
+    Click: swap SVG src reset replay animation
+
+RIGHT TERMINAL:
+  --bg background --b2 border --r3
+
+  CHROME BAR 36px:
+    --surface3 border-bottom --b2
+    Three dots 8px: red amber teal left side
+    Centre: canonical-object-builder.sh --t3 11px mono
+
+  CONTENT padding 20px:
+    Typewriter 18ms per char 260ms between lines:
+
+    [07:06:12] Reading T24-21500C.svg...
+    [07:06:12] Part family detected: T24-SHAFT
+    [07:06:13] Material confirmed: 4140 HT
+    [07:06:13] Critical features: 2 ground journals
+    [07:06:14] Tolerance class: PRECISION +/-0.005
+    [07:06:14] Routing: SAW to LATHE-A to GRIND to INSPECT
+    [07:06:15] Canonical Job Object created: WO-NEW-001
+    [07:06:16] Checking similarity library...
+    [07:06:17] 3 MATCHES FOUND scoring now...
+
+    Timestamp --t4. Normal --t2. Lines 7 8 9 --amber.
+    After line 9: ghost button SEE SIMILARITY MATCHES
+
+  Blinking cursor | --amber 500ms
+
+NEXT BUTTON: RUN SAME/SIMILAR ANALYSIS
+
+═══════════════════════════════════════════════════
+VIII. ACT 3 — SAME/SIMILAR MATCH
+═══════════════════════════════════════════════════
+
+Emotional goal: It found something I would have missed.
+The most important act. Proof of intelligence.
+
+Data: SIMILARITY_PAIRS, SUMMARY from similarity.js
+Drawings: drawing_shaft_T24-16585C.svg and
+  drawing_shaft_T24-16600C.svg
+
+Section header: 03/05 SAME/SIMILAR ~3min
+
+THREE INTERNAL SECTIONS:
+
+SECTION A THE MATCH:
+  Eyebrow centred: HIGHEST MATCH THIS WEEK
+  Heading: Score 91% T24-SHAFT Family
+  Sub: WO-4001 in progress vs WO-NEW-001 arrived Sunday
+
+  THREE COLUMN: drawing 38% | score 24% | drawing 38%
+
+  DRAWING PANELS:
+    Left: ./drawings/drawing_shaft_T24-16585C.svg
+    Right: ./drawings/drawing_shaft_T24-16600C.svg
+    Both: --surface2 --b3 border --r3 overflow hidden
+    Label bar below: WO number + family + status badges
+
+    FEATURE OVERLAYS position absolute opacity 0:
+      At score 30: MATERIAL zone --teal-15 background
+        --teal border 1px pill label 4140 HT
+      At score 60: ROUTE zone --amber-15 background
+        --amber border pill SAW to LATHE-A to GRIND
+      At score 85: JOURNAL zone --blue-15 background
+        --blue border pill O38.100 JOURNAL
+
+  CENTRE SCORE COLUMN:
+    SVG arc 120px viewBox 0 0 100 100:
+      Track cx50 cy50 r40 stroke --b3 3px fill none
+      Fill cx50 cy50 r40 stroke --amber 4px fill none
+        stroke-linecap round
+        stroke-dasharray 251.2
+        stroke-dashoffset animates to 251.2 x (1-0.91)
+        transition 1500ms ease-out
+    Counter inside 0 to 91 28px 600 --amber --mono suffix %
+    Three match pills sequential 500ms 900ms 1300ms:
+      MATERIAL MATCH teal pill
+      ROUTE IDENTICAL amber pill
+      WC FAMILY MATCH blue pill
+
+SECTION B THE SAVING:
+  WITHOUT TORQ panel border-top 3px --red --red-08:
+    Header WITHOUT TORQ --red mono uppercase
+    Setup WO-4001 LATHE-A 1.50 hrs
+    Setup WO-NEW-001 LATHE-A 1.50 hrs
+    TOTAL 3.00 hrs --red bold
+
+  WITH TORQ panel border-top 3px --teal --teal-08:
+    Header WITH TORQ BATCHED --teal mono uppercase
+    Setup WO-4001 LATHE-A 1.50 hrs
+    Reuse setup WO-NEW-001 0.50 hrs --teal
+    TOTAL 2.00 hrs --teal bold
+    SAVING 1.00 hr --amber 20px mono bold
+
+  CASCADE below 4 families 200ms stagger:
+    T24-SHAFT: 4 jobs batched 3.9 hrs saved LATHE-A
+    F55-FLANGE: 2 jobs batched 1.6 hrs saved LATHE-B
+    S12-SLEEVE: 2 jobs batched 2.4 hrs saved GRIND
+    Running total growing live
+    Total: 8.3 hrs x $178 = $1477 this week --amber
+
+SECTION C ALL MATCHES TABLE:
+  Full SIMILARITY_PAIRS data
+  Columns: Part A, Part B, Family, Score, Saving hrs
+  Score inline bar 2px in cell
+  HIGH rows: --amber-08 background
+  NO MATCH rows: opacity 0.4 --t4
+  Total pinned bottom --amber-08: 8.3 hrs $1477
+
+NEXT BUTTON: SEE HOW THE MODULES WORK
+
+═══════════════════════════════════════════════════
+IX. ACT 4 — THREE MODULES
+═══════════════════════════════════════════════════
+
+Emotional goal: I understand the logic and trust it.
+
+Data: W12_ACTUALS, W14_FORECAST from actuals.js
+
+Section header: 04/05 THREE MODULES ~2min
+
+Heading: How Torq works.
+Sub: Three modules. Automatic inputs. Human decisions.
+
+THREE CARDS equal width grid gap 20px:
+
+MODULE 0 CARD border-left 3px --amber:
+  Status COMPLETED 07:06 AM green badge
+  Metrics teal dot:
+    22 Work Orders locked
+    10 Operators 8 Work Centres
+    0 data conflicts found
+  Expandable toggle ghost button: VIEW 5 WORKFLOW STEPS
+    max-height 0 to 300px transition 350ms
+    Five CSS checkmark items:
+      System Initialisation
+      Canonical Schema Definition
+      ERP Ingestion and Normalisation
+      Data Integrity and Blind Spots
+      Stability Declaration
+
+MODULE 1 CARD border-left 3px --teal:
+  Status RUNNING amber badge pulsing dot
+  Metrics:
+    3 setup overruns detected in W12
+    W14 GRIND risk 87% flagged
+    5 carry-forward jobs identified
+  MINI LOAD CHART pure CSS no library:
+    Rows: LATHE-A MILL-A GRIND INSPECT MILL-B
+    Columns: W13 W14 W15
+    Each cell: bar + percentage 10px mono
+    Bar colours: below 70 teal, 70-84 amber, 85+ red
+    MILL-B W13: grey zero bar MILL-B DOWN label --red
+    Use W14_FORECAST data for W14 values
+
+MODULE SS CARD border-left 3px --blue:
+  Status COMPLETE green badge
+  MINI SIMILARITY MATRIX:
+    4x4 grid with family labels T24 F55 S12 H88
+    Filled match cells: --amber-15 background
+      score in --amber 9px mono
+    Empty: --b1 background
+    Diagonal: --b2 background
+  Metrics:
+    8 similarity pairs identified
+    3.9 hrs saved at LATHE-A
+    2.4 hrs saved at GRIND
+  Total: 8.3 hrs = $1477 --amber 24px mono bold
+
+NEXT BUTTON: CALCULATE YOUR SAVINGS
+
+═══════════════════════════════════════════════════
+X. ACT 5 — TOTAL IMPACT
+═══════════════════════════════════════════════════
+
+Emotional goal: Relief then desire. The week that
+looked impossible at 7am is manageable at 8am.
+
+Data: IMPACT_COMPARISON from actuals.js
+
+Background: linear-gradient left to right
+  --amber-08 0% to transparent 60%
+
+Section header: 05/05 TOTAL IMPACT ~1min
+
+BEFORE/AFTER TABLE full width:
+  Left header: WITHOUT TORQ Manual Monday --red 600
+  Right header: WITH TORQ This Morning --teal 600
+
+  Five rows 56px height:
+    Setup hours required:
+      16.75 hrs --t2 mono | down arrow --teal | 8.45 hrs --teal
+    Overtime hours:
+      12 hrs --red | | 0 hrs --teal 600
+    W14 GRIND utilisation:
+      91% --red | | 74% --teal 600
+    Late work orders:
+      2 --red | | 0 --teal 600
+    Weekly value recovered:
+      dash --t4 | | $1477 --amber 600 24px
+
+  WITH TORQ values: amber flash background 600ms on entry
+
+ANNUALISED centred:
+  $76827 --amber mono 72px 700 count-up
+  per year recoverable --t2 14px
+  Before a single overtime hour factored in --t4 11px mono
+
+NEXT BUTTON: SEE YOUR RESULTS
+
+═══════════════════════════════════════════════════
+XI. SECTION 7 — PERSONALISED RESULTS
+═══════════════════════════════════════════════════
+
+Appears after clicking SEE YOUR RESULTS on Act 5.
+
+CALCULATION JS using tourState.shopProfile:
+  const operators = {
+    '5-10':8,'11-20':15,'21-40':30,'40+':50
+  }[profile.shopSize] || 10;
+  const wcs = {
+    '4-6':5,'7-10':8,'11-15':13,'16+':20
+  }[profile.workCentres] || 8;
+  const weeklyWOs = {
+    '10-20':15,'21-40':28,'41-60':48,'60+':75
+  }[profile.weeklyWOs] || 22;
+  const rate = parseInt(profile.shopRate) || 178;
+  const scale = weeklyWOs / 22;
+  const setupSaved = (8.3 * scale).toFixed(1);
+  const weeklySaving = Math.round(setupSaved * rate);
+  const annualSaving = weeklySaving * 52;
+  const fiveYear = annualSaving * 5;
+  const otSaved = Math.round(12 * scale);
+  const pairs = Math.round(10 * scale);
+
+HERO SECTION:
+  Eyebrow: RESULTS FOR YOUR SHOP today date
+  Heading: Based on a shop your size Torq would
+    recover 36px 700 --t1
+  Large number: annualSaving $ with commas
+    80px 700 --amber --mono count-up animation
+  Below: per year --t1 20px
+  Sub: Based on weeklyWOs WOs per week at $rate/hr
+
+METRICS GRID 3x2:
+  Card 1 --amber: setupSaved hrs Setup recovered per week
+  Card 2 --teal: $weeklySaving Weekly value
+  Card 3 --blue: otSaved hrs Overtime avoided per week
+  Card 4 --teal: pairs Similarity matches per week
+  Card 5 --amber: $fiveYear 5-year potential value
+  Card 6 --blue: less than 1 week Time to first output
+  All count-up on appear
+
+QUALITATIVE BENEFITS 2x2 grid:
+  Each: --surface --b2 --r3 padding 24px
+  Icon area: 40x40 coloured-08 background --r3
+
+  Card 1 --amber:
+    CSS hourglass icon
+    Title: Institutional memory
+    Body: Every scheduling decision recorded. When
+      Dave retires the logic stays. New planners
+      inherit years of decisions.
+
+  Card 2 --teal:
+    CSS shield icon
+    Title: Risk visibility 3 weeks ahead
+    Body: Bottlenecks flagged before they become
+      crises. No more Thursday surprises.
+
+  Card 3 --blue:
+    CSS people icon
+    Title: Operator sustainability
+    Body: Cognitive load visible and manageable.
+      Senior operators protected from burnout.
+
+  Card 4 --orange:
+    CSS chart icon
+    Title: Data-driven trade-offs
+    Body: Every scenario quantified. Plan A vs B
+      compared in minutes not meetings.
+
+COST OF STATUS QUO:
+  Heading: What staying manual costs annually
+  Three rows --red:
+    Setup waste: annualSaving every year
+    Overtime: otSaved x rate x 52 every year
+    Risk events: 2-3 unplanned crises every year
+
+CTA SECTION:
+  --surface2 --b3 border --r3 padding 48px centred
+
+  Eyebrow: NEXT STEP --t3 mono uppercase
+
+  Heading: See these numbers in your actual data.
+    32px 700 --t1
+
+  Body: 20 minutes. A scheduling engineer reviews
+    your ERP export with you. Real jobs. Real numbers.
+    No demo script. 15px --t2
+
+  PRIMARY BUTTON: TALK TO A SCHEDULING ENGINEER
+    href: mailto:hello@torq.ai
+
+  SECONDARY BUTTON: SHARE THESE RESULTS
+    onClick: encodes results in URL hash
+      const data = btoa(JSON.stringify({
+        annual:annualSaving,
+        weekly:weeklySaving,
+        profile:tourState.shopProfile
+      }))
+      window.location.hash = data
+    Shows: Link copied flash in --teal
+
+  Below --t4 11px mono centred:
+    Currently working with HMLV CNC shops.
+    Ontario and Ontario-adjacent markets.
+
+RESULTS FOOTER three columns:
+  Left: TORQ --amber 16px mono
+    Manufacturing Intelligence --t3 10px
+  Centre: Demo timestamp PrecisionWorks CNC --t4 10px
+  Right: RESTART DEMO secondary button small
+    onClick: resets tourState scrolls to top
+
+═══════════════════════════════════════════════════
+XII. NEVER BUILD THESE
+═══════════════════════════════════════════════════
+
+No hero image with tagline and large button
+No features list with bullet points
+No carousel or slider
+No modal overlay
+No fake testimonial
+No box-shadow anywhere ever
+No border-radius above 6px except pills 12px
+No purple or violet
+No stock photography
+No icon library CSS only icons
+No animation that is purely decorative
+No text: AI-powered, revolutionary, next-generation,
+  game-changing, transform, cutting-edge, innovative
+No Lorem ipsum
+No hardcoded invented data always pull from files
+No font below 10px
+No line-height below 1.4
+
+═══════════════════════════════════════════════════
+XIII. QUALITY CHECK
+═══════════════════════════════════════════════════
+
+Before declaring any section complete ask:
+  1. Would a CNC shop production manager on their
+     phone find this immediately legible and relevant?
+  2. Does every number trace to the data files?
+  3. Does every animation communicate data not decoration?
+  4. Does this look designed or generated?
+  5. Is amber visible somewhere in the viewport?
+  6. Does the NEXT button label tell me what is coming?
+
+The demo succeeds when the prospect thinks:
+  This is exactly my Monday morning.
+  They understand my world.
+  I want to know what my number is.
+
+═══════════════════════════════════════════════════
+XIV. BUILD ORDER — MANDATORY
+═══════════════════════════════════════════════════
+
+Step 1 now: HTML shell only.
+  All CSS variables in :root
+  Google Fonts loaded
+  All six data files as script tags in head:
+    data/work_orders.js
+    data/new_orders.js
+    data/machines.js
+    data/operators.js
+    data/similarity.js
+    data/actuals.js
+  Sticky header with live clock
+  Progress navigation with tourState
+  Eight section containers with IDs:
+    section-landing
+    section-overview
+    section-act1
+    section-act2
+    section-act3
+    section-act4
+    section-act5
+    section-results
+  tourState JS object initialised
+  IntersectionObserver scaffold for progress bar
+  Scroll snap proximity setup
+  Footer
+  Save as index.html
+  Show me shell and STOP.
+
+Build order after shell confirmation:
+  I say build landing — build only landing then stop
+  I say build overview — build only overview then stop
+  I say build act 1 — build only act 1 then stop
+  I say build act 2 — build only act 2 then stop
+  I say build act 3 — build only act 3 then stop
+  I say build act 4 — build only act 4 then stop
+  I say build act 5 — build only act 5 then stop
+  I say build results — build only results then stop
+
+After each section completed tell me:
+  Which data arrays you used by name
+  Which SVG filenames you referenced
+  Any assumptions needing my verification
+  One risk before the next section
+
+Begin with Step 1 now.
+Build the HTML shell, save as index.html,
+show me what you built, and stop completely.
